@@ -262,24 +262,6 @@
     window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setMode,150);});
   })();
 
-  /* ── Service rows: hover preview that trails the cursor (fine pointers) ── */
-  (function(){
-    if(!FINE)return;
-    var rows=document.querySelectorAll('[data-svc] .svc-row');
-    Array.prototype.forEach.call(rows,function(row){
-      var raf=0,x=0,dy=0;
-      function paint(){raf=0;row.style.setProperty('--pv-x',x+'px');row.style.setProperty('--pv-dy',dy+'px');}
-      row.addEventListener('mouseenter',function(){if(window.innerWidth>900)row.classList.add('is-pv');});
-      row.addEventListener('mouseleave',function(){row.classList.remove('is-pv');});
-      row.addEventListener('mousemove',function(e){
-        var r=row.getBoundingClientRect();
-        x=Math.max(170,Math.min(r.width-170,e.clientX-r.left+190));
-        dy=REDUCE?0:(e.clientY-(r.top+r.height/2))*.35;
-        if(!raf)raf=requestAnimationFrame(paint);
-      });
-    });
-  })();
-
   /* ── Mobile sticky CTA: after the hero, hidden again at the closing CTA ── */
   (function(){
     var bar=document.querySelector('[data-mcta]'),hero=document.querySelector('.hero'),end=document.querySelector('.close');
