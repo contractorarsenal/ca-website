@@ -7,28 +7,28 @@ Status keys. **Implementation**: `todo`, `in progress`, `done`. **Testing**: alw
 
 | Path | Kind | Purpose | Existing functionality | Required redesign | Primary CTA | Implementation | Testing |
 |---|---|---|---|---|---|---|---|
-| `/` (`index.html`) | Hand | Homepage, creative reference | Hero arc, blueprint build story, services, work, calculator, FAQ, close, newsletter | Polish only: real vs illustration labels, one-line calculator disclaimer, keep elevation outline through all states, shared footer/nav | Get My Free Demo | see Phase 4 | owner review |
-| `/work` | Hand + `CA:GEN work` | Portfolio | Directory with search/sort | Editorial alternating list, desktop/mobile toggle, trade filter, live + case-study links | Get My Free Demo | see Phase 5 | owner review |
+| `/` (`index.html`) | Hand | Homepage, creative reference | Hero arc, blueprint build story, services, work, calculator, FAQ, close, newsletter | Polish only: real vs illustration labels, one-line calculator disclaimer, keep elevation outline through all states, shared footer/nav | Get My Free Demo | done | owner review |
+| `/work` | Hand + `CA:GEN work` | Portfolio | Directory with search/sort | Editorial alternating list, desktop/mobile toggle, trade filter, live + case-study links | Get My Free Demo | done | owner review |
 | `/case-studies/*` (8) | Gen | Project presentations | Static pages, BreadcrumbList | Premium template, client accent, device toggle, sitemap tree, related, verified-only results | Trade-specific "Get My Free … Demo" | done (template) | owner review |
-| `/services` | Hand | Contractor Websites + services hub (`#all-services`) | Product page | Structure to finished site visual, design/hosting/maintenance/updates, all-services index | Get My Free Demo | see Phase 7 | owner review |
-| `/seo` | Hand | Search Visibility | Explainer | Search UI demo, service pages / locations / technical / internal linking | Get My Free Demo | see Phase 7 | owner review |
-| `/ai-search` | Hand | AI Search (AEO/GEO) | Explainer | Illustrative AI answer UI, explicit no-guarantee | Get My Free Demo | see Phase 7 | owner review |
-| `/google-business` | Hand | Google Business | Explainer | Service-area map + profile demo | Get My Free Demo | see Phase 7 | owner review |
-| `/lead-capture` | Hand | Lead Capture | Explainer | Interactive estimate demo (labelled demonstration, never submits) | Get My Free Demo | see Phase 7 | owner review |
-| `/pricing` | Hand | Plans + calculator | Plans, comparison, calculator, FAQ | Homepage style, monthly price visibility, mobile plan nav, plan-specific demo links; maths and terms unchanged | Get My Free Demo (`/demo?plan=`) | see Phase 8 | owner review |
-| `/demo` | Hand | Main conversion | Form (Web3Forms/UseBasin), plan radios, `?plan=` | Simpler layout, large inputs, "what happens next", confirmation; fields/endpoints/validation unchanged | Get My Free Demo | see Phase 9 | owner review |
-| `/about` | Hand | Founder story | Team modal, stats | Verified Jay story only | Get My Free Demo | see Phase 10 | owner review |
-| `/industries` | Hand + `CA:GEN industries` | Trades index | Static trade list | Template-driven rows, real examples | Get My Free Demo | see Phase 11 | owner review |
+| `/services` | Hand | Contractor Websites + services hub (`#all-services`) | Product page | Structure to finished site visual, design/hosting/maintenance/updates, all-services index | Get My Free Demo | done | owner review |
+| `/seo` | Hand | Search Visibility | Explainer | Search UI demo, service pages / locations / technical / internal linking | Get My Free Demo | done | owner review |
+| `/ai-search` | Hand | AI Search (AEO/GEO) | Explainer | Illustrative AI answer UI, explicit no-guarantee | Get My Free Demo | done | owner review |
+| `/google-business` | Hand | Google Business | Explainer | Service-area map + profile demo | Get My Free Demo | done | owner review |
+| `/lead-capture` | Hand | Lead Capture | Explainer | Interactive estimate demo (labelled demonstration, never submits) | Get My Free Demo | done | owner review |
+| `/pricing` | Hand | Plans + calculator | Plans, comparison, calculator, FAQ | Homepage style, monthly price visibility, mobile plan nav, plan-specific demo links; maths and terms unchanged | Get My Free Demo (`/demo?plan=`) | done | owner review |
+| `/demo` | Hand | Main conversion | Form (Web3Forms/UseBasin), plan radios, `?plan=` | Simpler layout, large inputs, "what happens next", confirmation; fields/endpoints/validation unchanged | Get My Free Demo | done | owner review |
+| `/about` | Hand | Founder story | Team modal, stats | Verified Jay story only | Get My Free Demo | done | owner review |
+| `/industries` | Hand + `CA:GEN industries` | Trades index | Static trade list | Template-driven rows, real examples | Get My Free Demo | done | owner review |
 | `/industries/*` | Gen | Trade pages | none yet | Template ready (`templates/industry`) | Get My Free Demo | template done, no records | owner review |
 | `/services/*` | Gen | Service landing pages | none yet | Template ready (`templates/service`) | Get My Free Demo | template done, no records | owner review |
-| `/service-areas/` | Hand + `CA:GEN locations` | City hub | Static rows | Generated rows | Get My Free Demo | see Phase 11 | owner review |
+| `/service-areas/` | Hand + `CA:GEN locations` | City hub | Static rows | Generated rows | Get My Free Demo | done | owner review |
 | `/service-areas/*` (6) | Gen | City pages | 8-section template | Location template: market, search demo, SEO/AEO/GEO, work, pricing, FAQ | Get My Free Demo | done (template) | owner review |
-| `/resources` | Hand + `CA:GEN library-featured`, `library` | Growth Library | Search popover, categories | Editorial publication; search kept working | Browse / Get My Free Demo | see Phase 12 | owner review |
+| `/resources` | Hand + `CA:GEN library-featured`, `library` | Growth Library | Search popover, categories | Editorial publication; search kept working | Browse / Get My Free Demo | done | owner review |
 | `/resources/*` (15) | Gen | Articles | Static, Article schema | Editorial article template, TOC, inline CTA, FAQ, related, Article/FAQ/Breadcrumb schema | Get My Free Demo | done (template) | owner review |
-| `/apply` | Hand | Application form | Form | Align styling only; fields unchanged | Submit | see Phase 16 | owner review |
-| `/partner` | Hand | Free CRM partner | Content | Align styling only | Partner CTA | see Phase 16 | owner review |
-| `/arsenal` | Hand | Arsenal 001 | Dark page, form | Align styling only; fields unchanged | Submit | see Phase 16 | owner review |
-| `/privacy`, `/terms` | Hand | Legal | Text | Styling only, no legal text changes | none | see Phase 16 | owner review |
+| `/apply` | Hand | Application form | Form | Align styling only; fields unchanged | Submit | done | owner review |
+| `/partner` | Hand | Free CRM partner | Content | Align styling only | Partner CTA | done | owner review |
+| `/arsenal` | Hand | Arsenal 001 | Dark page, form | Align styling only; fields unchanged | Submit | done | owner review |
+| `/privacy`, `/terms` | Hand | Legal | Text | Styling only, no legal text changes | none | done | owner review |
 | `/prez` | Hand (protected) | Sales presentation | Scroll deck | Preserved, untouched | Plan checkout | preserved | n/a |
 | `dotcomjay/` | Unrelated | Personal brand | n/a | Never touched | n/a | preserved | n/a |
 
@@ -40,6 +40,12 @@ Status keys. **Implementation**: `todo`, `in progress`, `done`. **Testing**: alw
 - `templates/shared/nav.html`, `footer.html`: single source of the nav and footer on every page.
 - `home.css` / `home.js`: homepage only (arc, build story, services, calculator).
 
-## Known gaps
+## Known gaps and owner decisions
 
-- `about.html` references `assets/team/jay-working.jpg`, which is not in the repo. Needs an approved photo from the owner.
+- No approved photo of Jay exists in the repo (the old `assets/team/jay-working.jpg` reference was broken). About uses a typographic placeholder until a photo is supplied.
+- About no longer shows the team cards (Andres, design team), the Eastlake line or the old stats, because they are not among the verified facts. Restore any that are approved.
+- `arsenal.html` still shows "3.2% acceptance, 25 members, 12 states, $24M+ combined revenue". Unverified; needs owner confirmation or removal.
+- `partner.html` keeps the existing phrase "a website built to rank".
+- Case studies have no background / challenge / approach text and no results: those sections render only when verified content is added to the records.
+- Growth Library per-category tag chips (SEO/AEO/GEO/LOCAL) were dropped.
+- Hermes is documented but not connected; GitHub branch protection on `main` is the real safeguard and must be enabled by the owner.

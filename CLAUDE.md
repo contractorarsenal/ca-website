@@ -23,6 +23,17 @@ Filename note: the ca-website repo tracks both `CLAUDE.md` and `Claude.MD`, but 
 
 V7 supersedes V6 below wherever the two disagree. V6's token system, header contrast rule, and copy rules still apply. Read this section first.
 
+## V8 REDESIGN (branch redesign/interactive-experience, supersedes V7/V6 where they disagree)
+
+- **Shared layer:** `site.css` + `site.js` load on every page via the `<!-- CA:HEAD -->` block, after `styles.css`. Shared components (`.ph` heroes, `.sec`, devices `.dev`, `.erows`, `.inc-grid`, cards, `.faq-wrap`, `.close`, `.mcta`, `.footer-mark`, article/case-study/location/hub/work layouts) live there; `home.css`/`home.js` are homepage-only. Don't re-add those rules to page `<style>` blocks.
+- **One nav, one footer:** `templates/shared/nav.html` and `footer.html` are the only source. The build copies them into every hand-built page between `<!-- CA:NAV -->`, `<!-- CA:FOOTER -->` markers. Edit the template, then run the build; never hand-edit a page's nav/footer. Nav order: Work / Services (dropdown: Contractor Websites, Search Visibility, AI Search, Google Business, Lead Capture, View All Services -> /services#all-services) / Pricing / Resources / About / Get a Free Demo. All nav/footer links are root-absolute.
+- **Content system:** `content/` (JSON + Markdown records), `templates/`, `scripts/content/` (zero-dependency Node CLI, see `HERMES-CONTENT.md`). `node scripts/content/build.mjs` regenerates the 15 articles, 8 case studies and 6 city pages (files carrying `<meta name="generator" content="ca-content-generated">`), the hub blocks `<!-- CA:GEN work|library|library-featured|locations|industries -->`, sitemap.xml and the llms.txt block. Edit records, not generated HTML. The build refuses to overwrite hand-built pages.
+- **Never served:** `.assetsignore` excludes `/content`, `/templates`, `/scripts`, `/docs`, `*.md`, `*.mjs`, `*.py`.
+- **Claims:** the validator flags percentages, dollar figures, guarantees, ranking/AI promises, numeric results and testimonials unless reviewed (`claims` in the record). Case-study results/testimonials need `verified: true` and a `source`.
+- **Labels:** real client screenshots say "Real client site"; every mock search/AI/map/lead UI says "Illustration" or "Demonstration". The lead-capture demo must never submit anywhere.
+- **Growth Library:** search popover still uses main.js hooks; the V6 per-category tag chips were dropped in V8.
+- **Hermes:** preview branches only, `approve.mjs` is owner-only, never pushes main. Setup is documented but not connected.
+
 ## WHAT CHANGED IN V7
 
 - **URLs are extensionless.** The canonical form is `https://contractorarsenal.com/pricing`, not `/pricing.html`. Canonicals, `og:url`, structured-data URLs, `sitemap.xml`, `llms.txt`, and every internal link use the clean form (`href="pricing"`, `href="../demo"`, `href="./"` for the homepage, `href="service-areas/"` for the hub). Files on disk keep their `.html` names. Cloudflare's default `html_handling` serves the clean URL; `_redirects` at the repo root gives each old `.html` address a 301. **When adding a page: use clean links, add a `_redirects` line, and add the clean URL to the sitemap.** Never write an internal `.html` link.
