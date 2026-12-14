@@ -33,7 +33,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.arsenal-hero{min-height:78vh;min-height:78dvh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + 40px) 24px 56px;text-align:center;background:var(--black);}
+/* Arsenal 001: dark hero kept; sections, rows and grids come from site.css. */
+.arsenal-hero{position:relative;overflow:hidden;min-height:78vh;min-height:78dvh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + var(--hero-gap-page)) 24px 64px;text-align:center;background:var(--black);}
+.arsenal-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle 380px at var(--lx,50%) var(--ly,40%),#000,transparent 75%);mask-image:radial-gradient(circle 380px at var(--lx,50%) var(--ly,40%),#000,transparent 75%);}
+.arsenal-hero > .wrap-narrow{position:relative;}
+.arsenal-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.92;letter-spacing:-.01em;color:var(--ink-inv);}
 @media(max-width:640px){.arsenal-hero{min-height:auto;}}
 .hero-type-wrap{display:inline-block;position:relative;white-space:nowrap;}
 .hero-type-text{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,4vw,3rem);color:var(--accent);letter-spacing:.01em;line-height:1.1;white-space:nowrap;}
@@ -57,20 +61,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 .events-tabs{display:flex;gap:.5rem;margin-bottom:2rem;}
 .events-tab{padding:.5rem 1.1rem;border-radius:var(--r-md);font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);}
+.events-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .events-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
 .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
 .events-grid-online{display:none;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
 .event-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:1.5rem;}
-.event-card h3{font-family:var(--display);font-size:1.3rem;color:var(--ink);margin:.5rem 0 .25rem;}
+.event-card h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.4rem;color:var(--ink);margin:.5rem 0 .25rem;}
 .event-location{font-size:.8rem;color:var(--muted);}
 .event-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin:.85rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--border-soft);}
 .event-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
 .event-coming-soon{font-size:.72rem;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;}
 
 /* FORM */
-.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;max-width:760px;margin:0 auto;}
+.form-card{background:var(--surface);border:1px solid var(--ink);box-shadow:0 30px 60px -40px rgba(0,0,0,.45);border-radius:var(--r-lg);overflow:hidden;max-width:760px;margin:0 auto;}
 .form-card-head{padding:1.75rem 2rem 1.5rem;background:var(--surface-2);border-bottom:1px solid var(--border-soft);}
-.form-card-head h3{font-family:var(--display);font-size:1.5rem;color:var(--ink);}
+.form-card-head h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.7rem;color:var(--ink);}
 .form-card-head p{font-size:.86rem;color:var(--muted);margin-top:.25rem;}
 .form-body{padding:1.75rem 2rem 2rem;}
 .form-section{margin-bottom:1.75rem;}
@@ -79,10 +84,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .form-row.trio{grid-template-columns:1fr 1fr 1fr;}
 .form-row.solo{grid-template-columns:1fr;}
 .form-field{display:flex;flex-direction:column;gap:.4rem;}
-.form-label{font-size:.72rem;font-weight:600;color:var(--ink-soft);}
+.form-label{font-size:.8rem;font-weight:700;color:var(--ink);}
 .form-label .req{color:var(--accent-deep);}
-.form-input{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);padding:.65rem .85rem;font-size:16px;color:var(--ink);font-family:var(--sans);width:100%;transition:border-color .15s;}
-.form-input:focus{outline:none;border-color:var(--accent);}
+.form-input{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem .95rem;font-size:16px;min-height:48px;color:var(--ink);font-family:var(--sans);width:100%;transition:border-color .15s;}
+.form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,39,39,.15);}
 select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath stroke='%239A9686' stroke-width='1.5' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer;}
 textarea.form-input{resize:vertical;min-height:96px;line-height:1.6;}
 
@@ -90,6 +95,7 @@ textarea.form-input{resize:vertical;min-height:96px;line-height:1.6;}
 .options-grid.three{grid-template-columns:1fr 1fr 1fr;}
 .option-label{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;font-size:.85rem;font-weight:500;color:var(--ink-soft);transition:all .15s;}
 .option-label:hover{border-color:var(--accent);}
+.option-label:has(input:focus-visible),.rev-label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
 .option-label input{display:none;}
 .option-label:has(input:checked){border-color:var(--accent);background:var(--accent-tint);color:var(--accent-deep);}
 .option-letter{width:20px;height:20px;border-radius:var(--r-sm);background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--muted);flex-shrink:0;}
@@ -187,10 +193,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="main">
 <!-- HERO -->
-<section class="arsenal-hero">
+<section class="arsenal-hero" data-light>
   <div class="wrap-narrow">
     <div class="eyebrow on-dark center">Arsenal 001 · Private Membership</div>
-    <h1 class="h-display on-dark">The inner circle for<br><span class="hero-type-wrap"><span class="hero-type-text" id="heroTypeText"></span><span class="hero-type-cursor"></span></span></h1>
+    <h1 class="arsenal-title">The inner circle for<br><span class="hero-type-wrap"><span class="hero-type-text" id="heroTypeText"></span><span class="hero-type-cursor"></span></span></h1>
     <p class="h-sub on-dark center" style="margin-top:1.25rem;">Arsenal 001 is a private network where contractors, builders, marketers, and ambitious operators connect, grow, and keep each other in the arsenal.</p>
     <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
       <a href="#apply" class="btn btn-accent">Apply for Membership</a>
@@ -206,7 +212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- WHY ARSENAL -->
-<section id="why" style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section id="why" class="sec sec--tint" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <div class="why-visual reveal">
       <div class="why-logo"><img src="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png" alt="Contractor Arsenal"></div>
@@ -215,8 +221,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="reveal reveal-d1">
       <div class="eyebrow">The Name</div>
-      <h2 class="h-display h-section">Why Arsenal?</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Arsenal 001 pays homage to Contractor Arsenal, which grew from our roots in building websites for tradespeople. The name goes deeper than that.</p>
+      <h2 class="sec-title" id="why-title">Why Arsenal?</h2>
+      <p class="sec-sub">Arsenal 001 pays homage to Contractor Arsenal, which grew from our roots in building websites for tradespeople. The name goes deeper than that.</p>
       <div class="why-list">
         <div class="why-item"><p><strong>Keep us in your arsenal.</strong> That's what we tell every contractor we work with. Have the right people, tools, and connections on standby, ready when you need them.</p></div>
         <div class="why-item"><p><strong>Keep each other in your arsenal.</strong> Arsenal 001 is built on the same idea: a curated network of operators you can call, refer, collaborate with, or lean on.</p></div>
@@ -227,31 +233,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- BENEFITS -->
-<section>
+<section class="sec" aria-labelledby="benefits-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">Member Benefits</div>
-      <h2 class="h-display h-section center">What you get as a member</h2>
-      <p class="h-sub center" style="margin-top:1.1rem;">A curated community of operators who are serious about growing and helping each other win.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Member Benefits</p>
+      <h2 class="sec-title" id="benefits-title">What you get as a member</h2>
+      <p class="sec-sub">A curated community of operators who are serious about growing and helping each other win.</p>
     </div>
-    <div class="card-grid grid-3">
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Private Referral Network</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Send and receive high-quality referrals from members across industries and markets.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Monthly Mastermind Calls</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Live group calls with top-performing members. Share what's working, get feedback.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">In-Person Events &amp; Retreats</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Annual meetups in cities across the country. Relationships that go beyond LinkedIn.</p></div>
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Business Growth Resources</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Templates, hiring guides, sales scripts, and playbooks from members doing $1M–$10M+.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Group Vendor Deals</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Collective buying power on software, materials, and services.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Accountability &amp; Growth</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Quarterly check-ins with members at your level or higher. Set goals publicly.</p></div>
-    </div>
+    <ul class="inc-grid">
+      <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Private Referral Network</h3><p>Send and receive high-quality referrals from members across industries and markets.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">02</span><h3>Monthly Mastermind Calls</h3><p>Live group calls with top-performing members. Share what's working, get feedback.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">03</span><h3>In-Person Events &amp; Retreats</h3><p>Annual meetups in cities across the country. Relationships that go beyond LinkedIn.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Business Growth Resources</h3><p>Templates, hiring guides, sales scripts, and playbooks from members doing $1M–$10M+.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">05</span><h3>Group Vendor Deals</h3><p>Collective buying power on software, materials, and services.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">06</span><h3>Accountability &amp; Growth</h3><p>Quarterly check-ins with members at your level or higher. Set goals publicly.</p></li>
+    </ul>
   </div>
 </section>
 
 <!-- EVENTS -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section class="sec sec--tint" aria-labelledby="events-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Upcoming Events</div>
-      <h2 class="h-display h-section">Get in the room</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">In-person meetups in key cities and monthly online calls.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Upcoming Events</p>
+      <h2 class="sec-title" id="events-title">Get in the room</h2>
+      <p class="sec-sub">In-person meetups in key cities and monthly online calls.</p>
     </div>
     <div class="events-tabs">
       <button class="events-tab active" onclick="switchTab('inperson',this)">In-Person</button>
@@ -323,12 +329,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- APPLICATION FORM -->
-<section id="apply">
+<section id="apply" class="sec" aria-labelledby="apply-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">Membership Application</div>
-      <h2 class="h-display h-section center">The first step into<br>the inner circle</h2>
-      <p class="h-sub center" style="margin-top:1.1rem;">Applications are reviewed personally. We look for serious operators who are growth-minded and genuinely want to contribute to the network.</p>
+    <div class="sec-head sec-head--center">
+      <p class="eyebrow center">Membership Application</p>
+      <h2 class="sec-title" id="apply-title">The first step into<br>the inner circle</h2>
+      <p class="sec-sub" style="margin-left:auto;margin-right:auto;">Applications are reviewed personally. We look for serious operators who are growth-minded and genuinely want to contribute to the network.</p>
     </div>
 
     <div class="form-card reveal">

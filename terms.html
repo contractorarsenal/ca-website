@@ -24,15 +24,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.content{max-width:720px;margin:0 auto;padding:calc(var(--nav-h) + 56px) 24px 80px;}
-.content h1{font-family:var(--display);font-size:clamp(2.2rem,4vw,3.2rem);color:var(--ink);margin-bottom:.4rem;}
-.last-updated{font-size:.84rem;color:var(--muted);margin-bottom:2.5rem;}
-.content h2{font-size:1.02rem;font-weight:700;color:var(--ink);margin:2rem 0 .75rem;}
-.content p{color:var(--ink-soft);margin-bottom:1rem;font-size:.92rem;line-height:1.75;}
-.content ul{color:var(--ink-soft);margin:0 0 1rem 1.25rem;font-size:.92rem;line-height:1.75;}
-.content ul li{margin-bottom:.4rem;}
-.content a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--accent-tint-2);}
-.content a:hover{border-color:var(--accent-deep);}
+/* Legal pages: shared .ph hero + .prose reading column from site.css. */
+.ph--legal .ph-title{font-size:clamp(2.6rem,6vw,5rem);max-width:none;}
+.legal{max-width:var(--content-reading);margin:0 auto;}
+.legal h2{font-size:clamp(1.35rem,2.2vw,1.7rem);margin-top:2.5rem;}
+.legal h2:first-child{margin-top:0;}
 </style>
 </head>
 <body>
@@ -99,9 +95,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<div class="content">
-  <h1>Terms of Service</h1>
-  <p class="last-updated">Last updated: March 15, 2026</p>
+<header class="ph ph--legal">
+  <div class="wrap">
+    <h1 class="ph-title">Terms of Service</h1>
+    <p class="ph-meta last-updated">Last updated: March 15, 2026</p>
+  </div>
+</header>
+<section class="sec">
+  <div class="wrap">
+<div class="legal prose">
 
   <h2>1. Agreement to Terms</h2>
   <p>By accessing or using the Contractor Arsenal website (contractorarsenal.com) or any of our services, you agree to be bound by these Terms of Service. If you do not agree, do not use our website or services.</p>
@@ -156,7 +158,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2>13. Contact</h2>
   <p>Questions about these Terms? Contact us via Instagram: <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">@contractorarsenal</a> or at <a href="https://contractorarsenal.com">contractorarsenal.com</a>.</p>
 </div>
-
+  </div>
+</section>
 </main>
 
 <!-- CA:FOOTER -->

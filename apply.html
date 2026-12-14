@@ -34,7 +34,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.apply-hero{padding:calc(var(--nav-h) + 48px) 0 64px;background:var(--surface-2);border-bottom:1px solid var(--border-soft);}
+/* Apply: shared .ph hero holds the pitch and the form side by side. */
+.ph--apply{background:var(--surface-2);}
+.ph--apply .ph-title{font-size:clamp(2.6rem,5.6vw,5.2rem);}
+.ph--apply .ph-sub{margin-bottom:1.5rem;}
 .apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
 .price-tag{display:inline-flex;align-items:baseline;gap:.4rem;background:var(--accent-tint);border:1px solid var(--accent-tint-2);color:var(--accent-deep);padding:.7rem 1.2rem;border-radius:var(--r-md);margin-bottom:1.5rem;}
 .price-tag .amount{font-family:var(--display);font-size:2.1rem;line-height:1;}
@@ -44,20 +47,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-includes li{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--ink-soft);}
 .hero-includes li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
 
-.form-card{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;}
-.form-card h2{font-family:var(--display);font-size:1.9rem;color:var(--ink);}
+.form-card{background:var(--canvas);border:1px solid var(--ink);border-radius:var(--r-lg);padding:2rem;box-shadow:0 30px 60px -40px rgba(0,0,0,.45);}
+.form-card h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;color:var(--ink);}
 .form-card p.form-intro{font-size:.86rem;color:var(--muted);margin:.4rem 0 1.5rem;}
 .form-group{margin-bottom:1.1rem;}
-.form-group label{display:block;font-size:.72rem;font-weight:600;color:var(--ink-soft);margin-bottom:.4rem;}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--ink);margin-bottom:.45rem;}
 .form-group input,.form-group select,.form-group textarea{
   width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
-  padding:.65rem .85rem;font-size:16px;color:var(--ink);font-family:var(--sans);transition:border-color .15s;
+  padding:.8rem .95rem;font-size:16px;min-height:48px;color:var(--ink);font-family:var(--sans);transition:border-color .15s;
 }
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,39,39,.15);}
 .form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A9686' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
 .form-group textarea{resize:vertical;min-height:90px;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.submit-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:.85rem;border-radius:var(--r-md);font-size:.92rem;font-weight:700;font-family:var(--sans);cursor:pointer;transition:background .15s;margin-top:.4rem;}
+.submit-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:1rem;min-height:52px;border-radius:var(--r-md);font-size:.92rem;font-weight:700;font-family:var(--sans);cursor:pointer;transition:background .15s;margin-top:.4rem;}
 .submit-btn:hover{background:var(--accent);}
 .submit-btn:disabled{opacity:.5;cursor:not-allowed;}
 .form-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:.85rem;}
@@ -67,19 +70,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 #successMsg p{color:var(--muted);font-size:.92rem;max-width:340px;margin:0 auto 1.25rem;}
 #successMsg a{display:inline-block;background:var(--ink);color:#fff;padding:.65rem 1.5rem;border-radius:var(--r-md);font-weight:600;font-size:.86rem;}
 
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:2.5rem;position:relative;}
-.timeline::before{content:'';position:absolute;top:22px;left:calc(12.5% + 4px);right:calc(12.5% + 4px);height:1px;background:var(--border);}
-.timeline-step{position:relative;z-index:1;}
-.timeline-num{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);margin-bottom:1rem;}
-.timeline-title{font-weight:700;font-size:.92rem;margin-bottom:.35rem;}
-.timeline-desc{font-size:.84rem;color:var(--muted);line-height:1.6;}
 @media(max-width:860px){
   .apply-grid{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
-  .timeline{grid-template-columns:1fr 1fr;}
-  .timeline::before{display:none;}
 }
-@media(max-width:480px){.timeline{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -146,12 +140,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="apply-hero">
+<section class="ph ph--apply" aria-labelledby="apply-title">
   <div class="wrap apply-grid">
     <div>
       <div class="eyebrow">Start Your Application</div>
-      <h1 class="h-display">Let's get your<br>site <em>working.</em></h1>
-      <p class="h-sub" style="margin:1rem 0 1.5rem;">Fill out the short form and we'll reach out within one business day to confirm your spot and kick things off.</p>
+      <h1 class="ph-title" id="apply-title">Let's get your<br>site <em>working.</em></h1>
+      <p class="ph-sub">Fill out the short form and we'll reach out within one business day to confirm your spot and kick things off.</p>
       <div class="price-tag"><span class="amount">$297</span><span class="period">/month</span><span class="note">Everything included</span></div>
       <ul class="hero-includes">
         <li>Custom contractor website, built for your trade</li>
@@ -239,17 +233,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- WHAT HAPPENS NEXT -->
-<section>
+<section class="sec" aria-labelledby="next-title">
   <div class="wrap">
-    <div class="eyebrow">After You Apply</div>
-    <h2 class="h-display h-section">What happens next.</h2>
-    <p class="h-sub" style="margin-top:1.1rem;">No long waits, no sales pitch marathon. Just a fast, clear process to get your site live.</p>
-    <div class="timeline">
-      <div class="timeline-step"><div class="timeline-num">1</div><div class="timeline-title">We Review</div><div class="timeline-desc">We look over your application and confirm it's a good fit. Usually same or next business day.</div></div>
-      <div class="timeline-step"><div class="timeline-num">2</div><div class="timeline-title">Quick Call</div><div class="timeline-desc">15–20 minutes to cover your trade, service area, and what you want your site to do.</div></div>
-      <div class="timeline-step"><div class="timeline-num">3</div><div class="timeline-title">We Build</div><div class="timeline-desc">Custom site built for your trade and market. No templates. We handle everything.</div></div>
-      <div class="timeline-step"><div class="timeline-num">4</div><div class="timeline-title">You Launch</div><div class="timeline-desc">Site goes live with lead forms active and pages search engines can read.</div></div>
+    <div class="sec-head">
+      <p class="eyebrow">After You Apply</p>
+      <h2 class="sec-title" id="next-title">What happens next.</h2>
+      <p class="sec-sub">No long waits, no sales pitch marathon. Just a fast, clear process to get your site live.</p>
     </div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">01</span><h3 class="erow-title">We Review</h3><p class="erow-text">We look over your application and confirm it's a good fit. Usually same or next business day.</p></li>
+      <li class="erow" data-rv><span class="erow-num">02</span><h3 class="erow-title">Quick Call</h3><p class="erow-text">15–20 minutes to cover your trade, service area, and what you want your site to do.</p></li>
+      <li class="erow" data-rv><span class="erow-num">03</span><h3 class="erow-title">We Build</h3><p class="erow-text">Custom site built for your trade and market. No templates. We handle everything.</p></li>
+      <li class="erow" data-rv><span class="erow-num">04</span><h3 class="erow-title">You Launch</h3><p class="erow-text">Site goes live with lead forms active and pages search engines can read.</p></li>
+    </ol>
   </div>
 </section>
 

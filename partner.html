@@ -30,10 +30,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.crm-hero{padding:calc(var(--nav-h) + 48px) 0 56px;background:var(--surface-2);border-bottom:1px solid var(--border-soft);}
-.crm-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
+/* Partner / free CRM page. Hero, sections, rows and close come from site.css. */
+.ph--crm .ph-split{align-items:center;}
+.crm-illus{margin-top:.9rem;}
 .crm-split-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
-.crm-mockup{background:var(--black);border-radius:var(--r-lg);padding:1.75rem;}
+.crm-mockup{background:var(--black);border:1px solid var(--ink);border-radius:var(--r-lg);padding:1.75rem;box-shadow:0 40px 70px -40px rgba(0,0,0,.55);}
 .crm-mockup-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
 .crm-mockup-title{font-size:.76rem;font-weight:700;color:var(--ink-inv);letter-spacing:.05em;text-transform:uppercase;}
 .crm-mockup-badge{background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;padding:.2rem .55rem;border-radius:var(--r-sm);letter-spacing:.04em;}
@@ -49,25 +50,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .crm-stat-num{font-family:var(--display);font-size:1.4rem;color:var(--ink-inv);}
 .crm-stat-label{font-size:.62rem;color:var(--muted-inv);font-weight:600;text-transform:uppercase;margin-top:.2rem;}
 
-.included-band{background:var(--accent-tint);padding:1rem 0;border-bottom:1px solid var(--border-soft);}
-.included-band-inner{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
-.included-band-label{font-weight:700;font-size:.82rem;color:var(--accent-deep);white-space:nowrap;}
-
 .crm-checklist{display:flex;flex-direction:column;gap:.65rem;}
 .crm-checklist li{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;color:var(--ink-soft);}
 .crm-checklist li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:.5rem;flex-shrink:0;}
 
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem;margin-top:2.5rem;position:relative;}
-.steps-grid::before{content:'';position:absolute;top:22px;left:calc(12.5% + 4px);right:calc(12.5% + 4px);height:1px;background:var(--border-inv);}
-.step-card{position:relative;z-index:1;}
-.step-num{width:40px;height:40px;border-radius:50%;background:var(--black);border:1.5px solid var(--border-inv);display:flex;align-items:center;justify-content:center;font-family:var(--display);color:var(--ink-inv);margin-bottom:1rem;}
+.sec--dark .erows{border-top-color:var(--border-inv);}
+.sec--dark .erow{border-bottom-color:var(--border-inv);}
+.sec--dark .erow-num{color:var(--red-hi);}
+.sec--dark .erow-title{color:var(--ink-inv);}
+.sec--dark .erow-text{color:var(--muted-inv);}
 @media(max-width:860px){
-  .crm-hero-grid{grid-template-columns:1fr;}
   .crm-split-grid{grid-template-columns:1fr;gap:2rem;}
-  .steps-grid{grid-template-columns:1fr 1fr;}
-  .steps-grid::before{display:none;}
 }
-@media(max-width:480px){.steps-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -133,18 +127,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="crm-hero">
-  <div class="wrap crm-hero-grid">
+<header class="ph ph--crm">
+  <div class="wrap ph-split">
     <div>
-      <div class="eyebrow">Included With Every Website</div>
-      <h1 class="h-display">Free contractor<br>CRM, <em>built in.</em></h1>
-      <p class="h-sub" style="margin:1rem 0 1.75rem;max-width:none;">Every $297/month Contractor Arsenal website includes access to a simple CRM to help you track leads, follow up faster, and keep jobs organized.</p>
-      <div class="btn-row">
-        <a href="demo" class="btn btn-primary">Get My Free Demo</a>
-        <a href="services" class="btn btn-outline">See What's Included</a>
+      <p class="eyebrow">Included With Every Website</p>
+      <h1 class="ph-title">Free contractor CRM, <em>built in.</em></h1>
+      <p class="ph-sub">Every $297/month Contractor Arsenal website includes access to a simple CRM to help you track leads, follow up faster, and keep jobs organized.</p>
+      <div class="hero-actions ph-actions">
+        <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="partner_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+        <a href="/services" class="btn btn-outline" data-cta="services" data-cta-location="partner_hero">See What's Included</a>
       </div>
     </div>
-    <div class="crm-mockup reveal">
+    <div>
+    <div class="crm-mockup" data-rv aria-label="Illustration of the CRM lead tracker with example leads">
       <div class="crm-mockup-header"><span class="crm-mockup-title">Lead Tracker</span><span class="crm-mockup-badge">LIVE</span></div>
       <div class="crm-leads">
         <div class="crm-lead"><div><div class="crm-lead-name">James M.</div><div class="crm-lead-detail">Roofing · Seattle, WA</div></div><span class="crm-lead-status status-new">New</span></div>
@@ -158,23 +153,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div><div class="crm-stat-num">3</div><div class="crm-stat-label">Closed This Week</div></div>
       </div>
     </div>
+    <p class="illus-tag crm-illus">Illustration · example leads, not real customers</p>
+    </div>
   </div>
-</section>
+</header>
 
-<div class="included-band">
-  <div class="wrap included-band-inner">
-    <span class="included-band-label">What's Included:</span>
-    <div class="tag-row"><span class="tag tag-accent">Lead Tracking</span><span class="tag tag-accent">Follow-Up Reminders</span><span class="tag tag-accent">Job Status Tracking</span><span class="tag tag-accent">Mobile-First Access</span></div>
-  </div>
-</div>
-
-<!-- WHAT IS SECTION -->
-<section>
+<!-- WHAT IT DOES -->
+<section class="sec" aria-labelledby="does-title">
   <div class="wrap crm-split-grid">
     <div>
-      <div class="eyebrow">What It Does</div>
-      <h2 class="h-display h-section">Stop losing leads between jobs.</h2>
-      <p class="h-sub" style="margin:.85rem 0 1.5rem;max-width:none;">Most contractors lose jobs not because they don't get leads, but because they forget to follow up. Our CRM keeps you on top of every inquiry.</p>
+      <p class="eyebrow">What It Does</p>
+      <h2 class="sec-title" id="does-title">Stop losing leads between jobs.</h2>
+      <p class="sec-sub" style="margin-bottom:1.5rem;">Most contractors lose jobs not because they don't get leads, but because they forget to follow up. Our CRM keeps you on top of every inquiry.</p>
       <ul class="crm-checklist">
         <li>See every lead that comes through your website in one place</li>
         <li>Mark leads as New, Follow-Up, or Closed</li>
@@ -183,10 +173,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li>Access everything from your phone, no desktop required</li>
       </ul>
     </div>
-    <div class="card">
-      <div class="eyebrow" style="margin-bottom:.75rem;">Built For Contractors</div>
-      <h3 style="font-family:var(--display);font-size:1.5rem;color:var(--ink);margin-bottom:.75rem;">Simple. Fast. Built for the field.</h3>
-      <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem;">This isn't Salesforce. It's not HubSpot. It's a lean, focused tool designed for contractors who are busy on job sites.</p>
+    <div class="loc-card" data-rv>
+      <p class="loc-card-label">Built For Contractors</p>
+      <h3 class="erow-title" style="margin-bottom:.75rem;">Simple. Fast. Built for the field.</h3>
+      <p style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1.25rem;">This isn't Salesforce. It's not HubSpot. It's a lean, focused tool designed for contractors who are busy on job sites.</p>
       <ul class="crm-checklist">
         <li>Works on any phone or tablet</li>
         <li>No training needed</li>
@@ -197,44 +187,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- FEATURES GRID -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<!-- FEATURES -->
+<section class="sec sec--tint" aria-labelledby="feat-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">Features</div>
-      <h2 class="h-display h-section center">Everything you need. Nothing you don't.</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Features</p>
+      <h2 class="sec-title" id="feat-title">Everything you need. Nothing you don't.</h2>
     </div>
-    <div class="card-grid grid-3">
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Lead Tracking</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Every form submission from your website lands directly in your CRM.</p></div>
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Customer Notes</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Add quick notes to any contact: project details, call summaries, pricing discussed.</p></div>
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Estimate Follow-Ups</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Tag leads that need a callback or quote follow-up. Never let a warm prospect go cold.</p></div>
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Job Status Tracking</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Move leads through your pipeline: New → Follow-Up → Booked → Closed.</p></div>
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Contact Management</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Full contact profiles with name, phone, email, and location.</p></div>
-      <div class="card"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Fast &amp; Mobile-First</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Designed to load fast and work perfectly on your phone.</p></div>
-    </div>
+    <ul class="inc-grid">
+      <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Lead Tracking</h3><p>Every form submission from your website lands directly in your CRM.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">02</span><h3>Customer Notes</h3><p>Add quick notes to any contact: project details, call summaries, pricing discussed.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">03</span><h3>Estimate Follow-Ups</h3><p>Tag leads that need a callback or quote follow-up. Never let a warm prospect go cold.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Job Status Tracking</h3><p>Move leads through your pipeline: New → Follow-Up → Booked → Closed.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">05</span><h3>Contact Management</h3><p>Full contact profiles with name, phone, email, and location.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">06</span><h3>Fast &amp; Mobile-First</h3><p>Designed to load fast and work perfectly on your phone.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- HOW IT FITS -->
-<section class="on-dark">
+<!-- HOW IT WORKS -->
+<section class="sec sec--dark" data-light aria-labelledby="how-title">
   <div class="wrap">
-    <div class="eyebrow on-dark">How It Works</div>
-    <h2 class="h-display h-section on-dark">From website lead to booked job.</h2>
-    <p class="h-sub on-dark" style="margin-top:1.1rem;max-width:none;">The CRM connects directly to your Contractor Arsenal website and keeps your pipeline moving.</p>
-    <div class="steps-grid">
-      <div class="step-card"><div class="step-num">1</div><h3 style="color:var(--ink-inv);font-size:.95rem;margin-bottom:.4rem;">Lead Comes In</h3><p style="color:var(--muted-inv);font-size:.85rem;line-height:1.6;">A homeowner fills out your website contact form. The lead appears instantly in your CRM.</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3 style="color:var(--ink-inv);font-size:.95rem;margin-bottom:.4rem;">You Get Notified</h3><p style="color:var(--muted-inv);font-size:.85rem;line-height:1.6;">Get an alert the moment a new lead hits. The contractor who replies first usually wins.</p></div>
-      <div class="step-card"><div class="step-num">3</div><h3 style="color:var(--ink-inv);font-size:.95rem;margin-bottom:.4rem;">Track The Conversation</h3><p style="color:var(--muted-inv);font-size:.85rem;line-height:1.6;">Add notes, set status, mark for follow-up. Your CRM remembers everything.</p></div>
-      <div class="step-card"><div class="step-num">4</div><h3 style="color:var(--ink-inv);font-size:.95rem;margin-bottom:.4rem;">Book The Job</h3><p style="color:var(--muted-inv);font-size:.85rem;line-height:1.6;">Move the lead to Closed. Your website brought in the job. Your CRM helped close it.</p></div>
+    <div class="sec-head">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="sec-title" id="how-title">From website lead to booked job.</h2>
+      <p class="sec-sub">The CRM connects directly to your Contractor Arsenal website and keeps your pipeline moving.</p>
     </div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">01</span><h3 class="erow-title">Lead Comes In</h3><p class="erow-text">A homeowner fills out your website contact form. The lead appears instantly in your CRM.</p></li>
+      <li class="erow" data-rv><span class="erow-num">02</span><h3 class="erow-title">You Get Notified</h3><p class="erow-text">Get an alert the moment a new lead hits. The contractor who replies first usually wins.</p></li>
+      <li class="erow" data-rv><span class="erow-num">03</span><h3 class="erow-title">Track The Conversation</h3><p class="erow-text">Add notes, set status, mark for follow-up. Your CRM remembers everything.</p></li>
+      <li class="erow" data-rv><span class="erow-num">04</span><h3 class="erow-title">Book The Job</h3><p class="erow-text">Move the lead to Closed. Your website brought in the job. Your CRM helped close it.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- PRICING CALLOUT -->
-<section>
+<section class="sec" aria-labelledby="price-title">
   <div class="wrap-narrow text-center">
-    <div class="eyebrow center">Pricing</div>
-    <h2 class="h-display h-section center">One price. Everything included.</h2>
+    <p class="eyebrow center">Pricing</p>
+    <h2 class="sec-title" id="price-title">One price. Everything included.</h2>
     <div class="pricing-panel" style="margin-top:2rem;text-align:left;">
       <div class="pricing-price" style="text-align:center;">$297<span>/month</span></div>
       <div class="tag-row" style="justify-content:center;margin:1.25rem 0 1.75rem;">
@@ -244,22 +236,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <span class="tag">Hosting &amp; Security</span>
         <span class="tag">Monthly Updates</span>
       </div>
-      <a href="demo" class="btn btn-primary btn-block">Get My Free Demo</a>
+      <a href="/demo" class="btn btn-primary btn-block" data-cta="demo" data-cta-location="partner_pricing">Get My Free Demo</a>
     </div>
   </div>
 </section>
 
-<section class="final-cta">
+<section class="close" data-light aria-labelledby="close-title">
   <div class="wrap">
-    <h2 class="h-display on-dark">Your website. Your leads.<br><em>Your CRM.</em></h2>
-    <p class="h-sub on-dark center">Get a website built to rank, a CRM to track every lead, and a system that actually brings in jobs.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Your website. Your leads. <em>Your CRM.</em></h2>
+    <p>Get a website built to rank, a CRM to track every lead, and a system that actually brings in jobs.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="partner_close">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/services" class="btn btn-ghost-dark" data-cta="services" data-cta-location="partner_close">See What's Included</a>
     </div>
   </div>
 </section>
-
 </main>
 
 <!-- CA:FOOTER -->
