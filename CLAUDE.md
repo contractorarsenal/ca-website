@@ -1,5 +1,26 @@
 # CONTRACTOR ARSENAL — V7 (CONTRACTOR ARSENAL 2.0)
 
+## TESTING AND BROWSER RULES (PERMANENT, set by the owner, override everything below)
+
+The owner does ALL testing and visual review personally. Automated browser runs previously launched many Chrome instances into the Dock.
+
+- Do not launch Chrome, Chromium, Safari or any other browser, headless or not.
+- Do not run Playwright, Puppeteer, Lighthouse, Chrome DevTools MCP or the Claude in Chrome tools.
+- Do not capture screenshots or screen recordings.
+- Do not run automated tests, and do not launch background testing processes.
+- Do not automatically open localhost.
+- Do not run additional verification unless the owner explicitly asks for it.
+
+Workflow for every change:
+1. Make the requested code changes.
+2. Reuse the existing development server whenever possible (`node /Volumes/AI-WORKSPACE/agents/ca-preview/preview.mjs /Volumes/AI-WORKSPACE/agents/ca-website-release-candidate 8911`, which serves only HTTP and opens no browser).
+3. Give the owner the localhost URL (http://localhost:8911/).
+4. Say exactly what changed.
+5. Wait for the owner's own testing and feedback.
+
+Filename note: the ca-website repo tracks both `CLAUDE.md` and `Claude.MD`, but the case-insensitive disk holds only one file (`CLAUDE.md`). Edit that one file in place; never rename it or `git rm` either entry. When committing it, stage the `CLAUDE.md` index entry explicitly (`git update-index --cacheinfo 100644,$(git hash-object -w CLAUDE.md),CLAUDE.md`, as `ca-preview/release-preview.sh` does) and never stage `Claude.MD`.
+
+
 V7 supersedes V6 below wherever the two disagree. V6's token system, header contrast rule, and copy rules still apply. Read this section first.
 
 ## WHAT CHANGED IN V7
