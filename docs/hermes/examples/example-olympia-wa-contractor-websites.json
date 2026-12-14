@@ -1,0 +1,35 @@
+{
+  "notes": "EXAMPLE ONLY. Shape of a location record. Market copy must be researched and written fresh for the real city, never copied from another city page. Do not list a client as local unless the owner confirms they are based there.",
+  "slug": "example-olympia-wa-contractor-websites",
+  "city": "Olympia",
+  "state": "WA",
+  "title": "Contractor Website Design Olympia, WA",
+  "description": "Custom contractor websites for companies serving Olympia and Thurston County. Built for how local homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Olympia contractors.",
+  "intro": "A fast, mobile-friendly website for contractors serving the state capital and the surrounding Thurston County communities.",
+  "summary": "Placeholder summary for the Service Areas hub. Replace with one researched sentence.",
+  "marketHeading": "Built for contractors competing in Olympia.",
+  "market": "Placeholder market context. Replace with researched, specific information about this market: housing stock, climate and the kinds of projects homeowners hire for. Do not reuse sentences from other city pages.",
+  "trades": ["Roofing", "Painting", "Landscaping", "Remodeling", "HVAC", "Plumbing", "Electrical", "General Contractors"],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how an Olympia homeowner might search, not a ranking guarantee.",
+  "searchExamples": ["roofer Olympia", "Olympia WA painter", "landscaping Olympia", "plumber Olympia WA", "remodeling contractor Olympia"],
+  "searchBody": "Placeholder. Explain the dedicated service pages and service-area structure we build, in words written for this city.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Olympia service area.",
+    "aeo": "Give clear, direct answers to the questions Olympia homeowners ask before they hire.",
+    "geo": "Make your business easy for AI tools to understand. No one can guarantee an AI tool will mention it."
+  },
+  "workHeading": "Selected Contractor Arsenal work.",
+  "workIntro": "Real websites we have built and manage across Washington.",
+  "work": [
+    { "slug": "refined-painting", "note": "A painting website built around project galleries and lead capture." }
+  ],
+  "faqHeading": "Olympia contractor website FAQs.",
+  "faq": [
+    { "q": "Do you only work with Olympia contractors?", "a": "No. We build and manage contractor websites for companies throughout Washington and beyond." }
+  ],
+  "relatedArticles": ["local-contractor-ranking", "why-contractor-not-showing-on-google-maps", "website-vs-google-business"],
+  "order": 99,
+  "status": "draft"
+}
