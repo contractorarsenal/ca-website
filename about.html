@@ -7,8 +7,8 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5PKHXQ2R');
-function openTeamModal(){document.getElementById('teamModal').classList.add('open');document.body.style.overflow='hidden';}
-function closeTeamModal(e){if(!e||e.target===document.getElementById('teamModal')){document.getElementById('teamModal').classList.remove('open');document.body.style.overflow='';}}
+function openTeamModal(){var m=document.getElementById('teamModal');if(!m)return;m.classList.add('open');document.body.style.overflow='hidden';}
+function closeTeamModal(e){var m=document.getElementById('teamModal');if(!m)return;if(!e||e.target===m){m.classList.remove('open');document.body.style.overflow='';}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTeamModal();});
 </script>
 <!-- End Google Tag Manager -->
@@ -41,52 +41,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTeamMod
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.page-hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
-.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
-.mission-quote{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;color:var(--ink);text-transform:uppercase;letter-spacing:.005em;border-left:3px solid var(--accent);padding-left:1.25rem;}
-.mission-body p{font-size:.97rem;color:var(--muted);line-height:1.8;margin-bottom:1.1rem;}
-.who-inner{max-width:760px;margin:0 auto;text-align:center;}
-.who-text{font-size:1.02rem;color:var(--muted);line-height:1.85;margin-top:1.5rem;}
-.who-text strong{color:var(--ink);}
-.team-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:1.75rem;transition:border-color .15s;cursor:pointer;}
-.team-card:hover{border-color:var(--border);}
-.team-card.placeholder{cursor:default;}
-.team-avatar{width:48px;height:48px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.1rem;color:var(--accent-deep);margin-bottom:1.1rem;}
-.team-name{font-size:1rem;font-weight:700;color:var(--ink);}
-.team-role{font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-deep);margin:.2rem 0;}
-.team-location{font-size:.8rem;color:var(--muted);margin-bottom:.75rem;}
-.team-bio{font-size:.86rem;color:var(--muted);line-height:1.65;}
-.team-modal-overlay{display:none;position:fixed;inset:0;background:rgba(21,19,15,.6);z-index:9000;align-items:center;justify-content:center;padding:1.5rem;}
-.team-modal-overlay.open{display:flex;}
-.team-modal{background:var(--surface);border-radius:var(--r-lg);padding:2.5rem;max-width:520px;width:100%;position:relative;}
-.team-modal-close{position:absolute;top:1.1rem;right:1.1rem;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--muted);}
-.team-modal-name{font-family:var(--display);font-size:1.9rem;color:var(--ink);}
-.team-modal-body p{font-size:.92rem;color:var(--muted);line-height:1.75;margin-top:.85rem;}
-.whop-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;}
-@media(max-width:860px){.page-hero-grid,.mission-grid,.whop-inner{grid-template-columns:1fr;}}
-
-/* ABOUT 2.0: real projects strip + founder block */
-.ab-works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;}
-.ab-work{display:block;border:1.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out),border-color .2s,box-shadow .3s;}
-.ab-works .ab-work:nth-child(2){transition-delay:.08s;}.ab-works .ab-work:nth-child(3){transition-delay:.16s;}.ab-works .ab-work:nth-child(4){transition-delay:.24s;}
-.ab-work.visible:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 18px 40px -26px rgba(0,0,0,.45);transition-delay:0s;transition-duration:.25s;}
-.ab-work img{display:block;width:100%;height:auto;aspect-ratio:1120/700;object-fit:cover;object-position:top;border-bottom:1px solid var(--border-soft);}
-.ab-work span{display:block;padding:.8rem .95rem .95rem;font-size:.78rem;color:var(--muted);line-height:1.4;}
-.ab-work b{display:block;font-family:var(--display);font-weight:800;font-size:1.1rem;text-transform:uppercase;color:var(--ink);line-height:1.1;margin-bottom:.15rem;}
-.founder{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;margin-top:2rem;border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.founder-mark{background:var(--black);display:flex;align-items:center;justify-content:center;min-height:260px;position:relative;}
-.founder-mark::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--accent);}
-.founder-mark span{font-family:var(--display);font-weight:800;font-size:5rem;color:#fff;letter-spacing:.02em;}
-.founder img,.founder video{display:block;width:100%;height:100%;object-fit:cover;}
-.founder-body{padding:2rem 2.25rem;}
-.founder-kicker{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.founder-name{font-family:var(--display);font-weight:800;font-size:2.4rem;text-transform:uppercase;line-height:1;color:var(--ink);margin:.35rem 0 .4rem;}
-.founder-meta{font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:1.1rem;}
-.founder-body p{font-size:.98rem;line-height:1.7;color:var(--ink-soft);margin-bottom:.9rem;max-width:640px;}
-.founder-link{display:inline-block;margin-top:.4rem;font-size:.88rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-@media(max-width:900px){.ab-works{grid-template-columns:1fr 1fr;}.founder{grid-template-columns:1fr;}.founder-mark{min-height:150px;}.founder-mark span{font-size:3.4rem;}.founder-body{padding:1.5rem;}}
-@media(max-width:420px){.ab-works{gap:.75rem;}.ab-work b{font-size:.95rem;}}
-@media(prefers-reduced-motion:reduce){.ab-work{transition:none;}.ab-work.visible:hover{transform:none;}}
+/* About: one founder story, told in four short chapters. Layout from site.css. */
+.ab-hero .ph-title{font-size:clamp(2.5rem,6.2vw,5.9rem);max-width:17ch;}
+.ab-sign{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;font-size:.92rem;color:var(--ink-soft);}
+.ab-sign b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1;color:var(--ink);}
+.ab-sign i{width:44px;height:44px;border-radius:50%;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;font:800 1.05rem/1 var(--display);font-style:normal;flex-shrink:0;box-shadow:inset 0 -3px 0 var(--accent);}
+.ab-then{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
+.ab-then .sec-head{position:sticky;top:calc(var(--nav-h) + 24px);margin-bottom:0;}
+.ab-bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(1rem,3vw,2.5rem);align-items:center;}
+.ab-side{border:1px solid var(--border-inv);border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2.2rem);}
+.ab-side small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red-hi);margin-bottom:.8rem;}
+.ab-side strong{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.4rem);line-height:.95;color:#fff;}
+.ab-side p{margin-top:.8rem;font-size:.95rem;line-height:1.6;color:var(--muted-inv);}
+.ab-side--now{border-color:var(--red-hi);}
+.ab-arrow{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--border-inv);display:flex;align-items:center;justify-content:center;color:var(--red-hi);}
+.ab-arrow svg{width:20px;height:20px;}
+.ab-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(2.5rem,5vw,3.5rem);background:var(--border-inv);border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;}
+.ab-today a{display:block;padding:1.4rem 1.4rem 1.6rem;background:var(--black);color:#ddd;transition:background .25s;}
+.ab-today a:hover{background:#171717;}
+.ab-today b{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.35rem;color:#fff;margin-bottom:.4rem;}
+.ab-today b svg{width:16px;height:16px;color:var(--red-hi);}
+.ab-today span{font-size:.9rem;line-height:1.55;}
+.ab-crm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding:1.4rem 1.6rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);}
+.ab-crm p{font-size:.95rem;color:var(--ink-soft);}
+.ab-crm strong{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;color:var(--ink);margin-right:.6rem;}
+@media(max-width:1000px){.ab-then{grid-template-columns:1fr;}.ab-then .sec-head{position:static;}.ab-bridge{grid-template-columns:1fr;}.ab-arrow{transform:rotate(90deg);justify-self:center;}.ab-today{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -153,184 +132,105 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="page-hero page-hero--left">
-  <div class="wrap page-hero-grid">
-    <div>
-      <div class="eyebrow">About Us</div>
-      <h1 class="h-display">We build websites<br>that win jobs <em>for contractors.</em></h1>
-      <p class="h-sub" style="margin-top:1.1rem;">We're not a generic web agency. We build specifically for contractors, trades, and local service businesses. We know what makes people call a contractor versus scroll past one.</p>
-      <div class="btn-row" style="margin-top:1.75rem;">
-        <a href="demo" class="btn btn-primary" data-cta="demo" data-cta-location="about_hero">Get My Free Demo</a>
-        <a href="work" class="btn btn-outline" data-cta="see_work" data-cta-location="about_hero">See Our Work</a>
-      </div>
-    </div>
-    <div class="card-grid grid-2 reveal">
-      <div class="card text-center"><div class="stat-num" style="font-family:var(--display);font-size:2rem;">8</div><div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">Client sites in our portfolio</div></div>
-      <div class="card text-center"><div class="stat-num" style="font-family:var(--display);font-size:2rem;">$0</div><div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">Setup fee</div></div>
-      <div class="card text-center"><div class="stat-num" style="font-family:var(--display);font-size:2rem;">48hr</div><div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">Launch after demo approval</div></div>
-      <div class="card text-center"><div class="stat-num" style="font-family:var(--display);font-size:2rem;">$297</div><div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">Starting monthly price</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- MISSION -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
-  <div class="wrap mission-grid">
-    <div>
-      <div class="mission-quote">"Your website should bring in jobs. Not just sit online."</div>
-    </div>
-    <div class="mission-body">
-      <p>Contractors are among the hardest-working people in any economy. They show up early, work late, and take real pride in what they build. But most of them have websites that don't reflect that. It costs them jobs every single week.</p>
-      <p>We started Contractor Arsenal because we kept seeing the same problem: great contractors losing business to competitors with better websites. Not because the competitor was better at the work. Just better online.</p>
-      <p>So we built a system that fixes that. A contractor website built to win jobs, for $297/month. Custom design, everything included, no big upfront cost.</p>
-    </div>
-  </div>
-</section>
-
-<!-- REAL PROJECTS -->
-<section>
+<header class="ph ab-hero" data-light>
   <div class="wrap">
-    <div class="section-head split">
-      <div>
-        <div class="eyebrow">What We Actually Make</div>
-        <h2 class="h-display h-section">Real contractors.<br>Real websites.</h2>
-      </div>
-      <a href="work" style="font-size:.88rem;font-weight:700;border-bottom:2px solid var(--accent);" data-cta="all_work" data-cta-location="about_projects">See all our work →</a>
+    <p class="eyebrow">About Contractor Arsenal</p>
+    <h1 class="ph-title">I used to help contractors finish the job. <em>Now I help them find the next one.</em></h1>
+    <div class="ab-sign"><i aria-hidden="true">J</i><span><b>Jay</b>Founder, Contractor Arsenal</span></div>
+    <div class="hero-actions ph-actions">
+      <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="about_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/work" class="btn btn-outline" data-cta="see_work" data-cta-location="about_hero">View Our Work</a>
     </div>
-    <div class="ab-works">
-      <a class="ab-work reveal" href="case-studies/refined-painting" data-cta="work_card" data-cta-location="about_projects" data-cta-label="Refined Painting">
-        <img src="assets/work/refined-painting-desktop.jpg" alt="Refined Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-        <span><b>Refined Painting</b>Painting · Seattle &amp; Eastside, WA</span>
-      </a>
-      <a class="ab-work reveal" href="case-studies/seattle-king-roofing" data-cta="work_card" data-cta-location="about_projects" data-cta-label="Seattle King Roofing">
-        <img src="assets/work/seattle-king-roofing-desktop.jpg" alt="Seattle King Roofing website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-        <span><b>Seattle King Roofing</b>Roofing · Everett, WA</span>
-      </a>
-      <a class="ab-work reveal" href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="about_projects" data-cta-label="Golden Oak Painting">
-        <img src="assets/work/golden-oak-painting-desktop.jpg" alt="Golden Oak Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-        <span><b>Golden Oak Painting</b>Painting · Bothell, WA</span>
-      </a>
-      <a class="ab-work reveal" href="https://agavewelding.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="about_projects" data-cta-label="Agave Welding">
-        <img src="assets/work/agave-welding-desktop.jpg" alt="Agave Welding website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-        <span><b>Agave Welding</b>Welding &amp; fabrication · Seattle, WA</span>
-      </a>
+  </div>
+</header>
+
+<section class="sec" aria-labelledby="then-title">
+  <div class="wrap ab-then">
+    <div class="sec-head">
+      <p class="eyebrow">Where it started</p>
+      <h2 class="sec-title" id="then-title">On the job, <em>before the website.</em></h2>
+      <p class="sec-sub">Contractor Arsenal did not start at a desk. It started on job sites.</p>
     </div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">01</span><h3 class="erow-title">Painting houses with my dad.</h3><p class="erow-text">I used to paint houses with my dad. That is where I learned what the work actually looks like up close.</p></li>
+      <li class="erow" data-rv><span class="erow-num">02</span><h3 class="erow-title">Alongside contractors.</h3><p class="erow-text">I worked alongside contractors and business owners, the people who run the crews, answer the phones and keep the schedule full.</p></li>
+      <li class="erow" data-rv><span class="erow-num">03</span><h3 class="erow-title">The work behind a project.</h3><p class="erow-text">I understand how much work goes into a project. A finished house is the part people see. Everything it took to get there is the part they don't.</p></li>
+      <li class="erow" data-rv><span class="erow-num">04</span><h3 class="erow-title">The next job matters.</h3><p class="erow-text">I understand how important it is to find the next job. Finishing one project well only matters if another one is waiting.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- VALUES -->
-<section>
+<section class="sec sec--dark" data-light aria-labelledby="now-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">How We Work</div>
-      <h2 class="h-display center">What we stand for.</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Today</p>
+      <h2 class="sec-title" id="now-title">Different tools. <em>Same goal.</em></h2>
+      <p class="sec-sub">Today Contractor Arsenal helps contractors present their work online and attract new opportunities.</p>
     </div>
-    <div class="card-grid grid-3">
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Contractor-First Always</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">We build exclusively for the trades. No retail clients, no restaurants, no random projects. Just contractors.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Results Over Aesthetics</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">A pretty website that doesn't rank or convert is worthless. We build for calls, estimates, and booked jobs.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Transparent Pricing</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">$297/month. Everything included. No hourly billing, no surprise invoices, no confusing packages.</p></div>
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Real Support</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">When you need a change, you email us, not a ticket system with a five-day response time.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">You Own Everything</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Once your build is paid in full, the site, the domain, and the content are yours. We never lock you into a platform you can't leave.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Fast. Not Someday Fast.</h3><p style="font-size:.88rem;color:var(--muted);line-height:1.65;">Fast launch after demo approval. No weeks of meetings, no long build timeline.</p></div>
+    <div class="ab-bridge">
+      <div class="ab-side" data-rv><small>Then</small><strong>Helping finish the job.</strong><p>On the house, with the crew, until the work was done.</p></div>
+      <span class="ab-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="ab-side ab-side--now" data-rv><small>Now</small><strong>Helping find the next one.</strong><p>A website that shows the work and makes it easy for the next customer to reach you.</p></div>
+    </div>
+    <div class="ab-today">
+      <a href="/services" data-cta="services" data-cta-location="about_today"><b>Contractor Websites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Custom sites that show your real work and explain what you do.</span></a>
+      <a href="/seo" data-cta="search_visibility" data-cta-location="about_today"><b>Search Visibility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Pages and structure that help customers find you when they search.</span></a>
+      <a href="/lead-capture" data-cta="lead_capture" data-cta-location="about_today"><b>Lead Capture <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><span>Calls and estimate requests that go straight to you.</span></a>
     </div>
   </div>
 </section>
 
-<!-- WHO WE ARE -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
-  <div class="wrap who-inner">
-    <div class="eyebrow center">Who We Are</div>
-    <h2 class="h-display h-section center">Based in Eastlake, Seattle.<br>Built for contractors everywhere.</h2>
-    <p class="who-text">We're a small, focused team based in the Eastlake neighborhood of Seattle, WA. <strong>Not a 50-person agency. Not a software company that does "a little bit of everything."</strong> We build contractor websites. That's what we do, and we've built it into a craft.<br><br>Every site we launch is handled by someone who actually knows the contractor industry: what makes people call, what makes them book, and what makes a site actually win jobs.<br><br>If your website isn't bringing in jobs, it's not doing its job. <strong>That's the problem we fix.</strong></p>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section>
+<section class="sec" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="eyebrow">The People</div>
-    <h2 class="h-display">Who you are<br>working with.</h2>
-    <div class="founder reveal">
-      <!--
-        FOUNDER MEDIA SLOT (intentionally empty until real assets are supplied).
-        Replace the .founder-mark block below with ONE of:
-          <img src="assets/team/jay-working.jpg" alt="Jay, founder of Contractor Arsenal, at work" width="900" height="1100" loading="lazy" decoding="async">
-          or a self-hosted, owner-approved <video> with poster, muted, playsinline, and controls.
-        Do not use stock or AI-generated photos here.
-      -->
-      <div class="founder-mark" aria-hidden="true"><span>JD</span></div>
-      <div class="founder-body">
-        <div class="founder-kicker">Founder</div>
-        <h3 class="founder-name">Jay</h3>
-        <div class="founder-meta">Founder / CEO · Eastlake, Seattle, WA</div>
-        <p>Jay started Contractor Arsenal with one idea: contractors deserve websites that actually bring in work, not just sit online and look average.</p>
-        <p>His background spans web design, marketing, software, sales, and contractor growth systems. He leads strategy, offer direction, client experience, and the vision behind every site Contractor Arsenal builds.</p>
-        <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer" class="founder-link" data-cta="instagram" data-cta-location="about_founder">See what we are working on, on Instagram →</a>
-      </div>
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">The work</p><h2 class="sec-title" id="work-title">Real contractors. <em>Real websites.</em></h2></div>
+      <a class="text-link" href="/work" data-cta="all_work" data-cta-location="about_projects">See all our work →</a>
     </div>
-    <div class="card-grid grid-2" style="margin-top:1.5rem;">
-      <div class="team-card placeholder reveal reveal-d1">
-        <div class="team-avatar">AN</div>
-        <div class="team-name">Andres</div>
-        <div class="team-role">Client Operations</div>
-        <div class="team-location">Pacific Northwest</div>
-        <p class="team-bio">Helps with onboarding, communication, client updates, asset collection, and project coordination.</p>
-      </div>
-      <div class="team-card placeholder reveal reveal-d2">
-        <div class="team-avatar" style="color:var(--faint);">✦</div>
-        <div class="team-name">Design &amp; Dev Team</div>
-        <div class="team-role">Build &amp; Development</div>
-        <div class="team-location">Remote</div>
-        <p class="team-bio">Builds the websites, landing pages, systems, and updates behind Contractor Arsenal.</p>
-      </div>
+    <div class="proj-grid">
+  <a class="proj-card" href="/case-studies/refined-painting" data-cta="case_study" data-cta-location="about_projects" data-cta-label="Refined Painting">
+    <span class="proj-card-shot"><img src="/assets/work/refined-painting-desktop-640.webp" alt="Refined Painting website built by Contractor Arsenal" width="640" height="400" loading="lazy" decoding="async"></span>
+    <span class="proj-card-body"><span class="proj-card-name">Refined Painting</span><span class="proj-card-meta">Painting · Seattle, WA</span></span>
+    <span class="proj-card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="proj-card" href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="about_projects" data-cta-label="Seattle King Roofing">
+    <span class="proj-card-shot"><img src="/assets/work/seattle-king-roofing-desktop-640.webp" alt="Seattle King Roofing website built by Contractor Arsenal" width="640" height="400" loading="lazy" decoding="async"></span>
+    <span class="proj-card-body"><span class="proj-card-name">Seattle King Roofing</span><span class="proj-card-meta">Roofing · Everett, WA</span></span>
+    <span class="proj-card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+  <a class="proj-card" href="/case-studies/golden-oak-painting" data-cta="case_study" data-cta-location="about_projects" data-cta-label="Golden Oak Painting">
+    <span class="proj-card-shot"><img src="/assets/work/golden-oak-painting-desktop-640.webp" alt="Golden Oak Painting website built by Contractor Arsenal" width="640" height="400" loading="lazy" decoding="async"></span>
+    <span class="proj-card-body"><span class="proj-card-name">Golden Oak Painting</span><span class="proj-card-meta">Painting · Bothell, WA</span></span>
+    <span class="proj-card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
     </div>
   </div>
 </section>
 
-<div class="team-modal-overlay" id="teamModal" onclick="closeTeamModal(event)">
-  <div class="team-modal">
-    <button class="team-modal-close" onclick="closeTeamModal()">&times;</button>
-    <div class="team-avatar" style="width:56px;height:56px;font-size:1.3rem;">JD</div>
-    <div class="team-modal-name">Jay</div>
-    <div class="team-role">Founder / CEO</div>
-    <div class="team-location">Eastlake, Seattle, WA</div>
-    <div class="team-modal-body">
-      <p>Jay started Contractor Arsenal with one idea: contractors deserve websites that actually bring in work, not just sit online and look average.</p>
-      <p>His background spans web design, marketing, software, sales, and contractor growth systems. He leads strategy, offer direction, client experience, and the vision behind every site Contractor Arsenal builds.</p>
-    </div>
-  </div>
-</div>
-
-<!-- WHOP PARTNER -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);">
-  <div class="wrap whop-inner">
-    <div>
-      <div class="eyebrow">Also From Us</div>
-      <h2 class="h-display h-section">A free CRM for contractors.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">We also offer a free contractor CRM. See what it includes and whether it fits how you run your business.</p>
-      <a href="partner" class="btn btn-outline" style="margin-top:1.25rem;">See Our Free CRM →</a>
-    </div>
-    <div class="card reveal">
-      <div style="display:flex;align-items:center;gap:.75rem;">
-        <span style="font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--ink);">Free contractor CRM</span>
-        <a href="partner" style="font-size:.84rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);margin-left:auto;">See it →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta">
+<section class="sec sec--tint" aria-label="Free contractor CRM">
   <div class="wrap">
-    <h2 class="h-display on-dark">Your website should<br>be winning you <em>jobs.</em></h2>
-    <p class="h-sub on-dark center">See the website built to win your next jobs. Free demo, no commitment.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
+    <div class="ab-crm">
+      <p><strong>Also from us</strong>A free contractor CRM. See what it includes and whether it fits how you run your business.</p>
+      <a class="text-link" href="/partner" data-cta="partner" data-cta-location="about_crm">See our free CRM →</a>
     </div>
   </div>
 </section>
 
+<section class="close" data-light aria-labelledby="close-title">
+  <div class="wrap">
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Let's find your <em>next job.</em></h2>
+    <p>Tell us about your company and we will build a free demo around your real work, services and market. You see it before you commit.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="about_close">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/work" class="btn btn-ghost-dark" data-cta="see_work" data-cta-location="about_close">View Our Work</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="about_mobile_bar">Get My Free Demo</a>
+</div>
 
 <!-- CA:FOOTER -->
 <footer class="footer">
