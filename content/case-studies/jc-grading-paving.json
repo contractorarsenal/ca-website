@@ -1,0 +1,87 @@
+{
+  "slug": "jc-grading-paving",
+  "name": "JC Grading & Paving Solution",
+  "seoTitle": "JC Grading & Paving Solution Website Case Study",
+  "description": "How Contractor Arsenal built the JC Grading & Paving Solution website: estimate requests from every page, eight service categories, project work, a financing page, and a three-step process.",
+  "trade": "Concrete, grading & paving",
+  "tradeKey": "concrete",
+  "tradeLabel": "Concrete, grading & paving",
+  "basedIn": "South Bay, CA",
+  "basedLabel": "Based in",
+  "serves": "South Bay & Peninsula, CA",
+  "liveUrl": "https://jcgradingpavingsolution.com/",
+  "domain": "jcgradingpavingsolution.com",
+  "summary": "A website for a South Bay, California grading, paving, and concrete contractor, built around project work, eight service categories, and estimate requests.",
+  "shots": "jc-grading-paving",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A paving site that keeps the estimate one click away.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Estimate request everywhere",
+      "text": "A request button stays in the header and leads to an estimate form on the contact page."
+    },
+    {
+      "title": "Eight services in a grid",
+      "text": "Grading, driveways, paving, flatwork, drainage, excavation, repairs, and commercial work are each called out."
+    },
+    {
+      "title": "Job-site footage",
+      "text": "The first screen runs real equipment footage behind the headline."
+    },
+    {
+      "title": "Project work",
+      "text": "A work section shows completed jobs."
+    },
+    {
+      "title": "Financing page",
+      "text": "Financing has its own page for customers weighing a larger project."
+    },
+    {
+      "title": "Three steps",
+      "text": "A short process section tells a customer what happens after they reach out."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Eight services on one services page.",
+  "structureIntro": "Each category links to its own part of the services page, so a customer goes straight to the work they need.",
+  "pages": [
+    "Grading",
+    "Driveways",
+    "Paving",
+    "Flatwork",
+    "Drainage",
+    "Excavation",
+    "Repairs",
+    "Commercial"
+  ],
+  "relatedProjects": [
+    "agave-welding",
+    "dgo-green",
+    "seattle-king-roofing"
+  ],
+  "demoLabel": "Get My Free Paving Demo →",
+  "order": 7,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#191718",
+    "#605751",
+    "#AA7359",
+    "#D7CEC6"
+  ],
+  "accent": "#C98A6B"
+}

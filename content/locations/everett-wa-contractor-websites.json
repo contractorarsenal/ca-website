@@ -1,0 +1,78 @@
+{
+  "slug": "everett-wa-contractor-websites",
+  "city": "Everett",
+  "state": "WA",
+  "title": "Contractor Website Design Everett, WA",
+  "description": "Custom contractor websites for companies competing in the Everett market. Built for how Everett homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Everett contractors.",
+  "intro": "A fast, mobile-friendly website for a growing Snohomish County market, built so commuting homeowners can reach you without the back-and-forth.",
+  "summary": "A growing Snohomish County market with steady new-build activity.",
+  "marketHeading": "Built for contractors competing in Everett.",
+  "market": "Everett sits in Snohomish County with an aerospace and manufacturing-adjacent economy, a growing suburb with plenty of new residential construction next to older, established neighborhoods. A lot of homeowners here commute toward Seattle, so they want a fast, mobile-friendly way to find and contact a local company without a lot of back-and-forth.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how an Everett homeowner might search, not a ranking guarantee.",
+  "searchExamples": [
+    "roofer Everett",
+    "Everett WA contractor",
+    "landscaping Everett",
+    "plumber Everett WA",
+    "remodeling contractor Everett"
+  ],
+  "searchBody": "We build dedicated service pages instead of one page trying to cover everything, your Everett service area built into the site's architecture, a Google Business Profile that reinforces your website rather than competing with it, and the technical foundation, schema, metadata, site speed, search engines actually read.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Everett service area.",
+    "aeo": "Give clear, direct answers to the questions Everett customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Built right here in Everett.",
+  "workIntro": "Real websites we've built and manage across Washington, including right here in Everett.",
+  "work": [
+    {
+      "slug": "seattle-king-roofing",
+      "note": "An Everett-based roofing company with dedicated service pages, service-area structure, lead capture, and project content."
+    },
+    {
+      "slug": "jc-grading-paving",
+      "note": "Website built around before/after project photos and fast estimate requests."
+    },
+    {
+      "slug": "golden-oak-painting",
+      "note": "Website built around project photos, service pages, and free quote requests."
+    }
+  ],
+  "faqHeading": "Everett contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you only work with Everett contractors?",
+      "a": "No. We build and manage contractor websites for companies throughout Washington and nationwide. Everett and the rest of Snohomish County are part of that, not the whole of it."
+    },
+    {
+      "q": "How much does a contractor website cost?",
+      "a": "Plans start at $297/month, which covers your custom website, hosting, search visibility structure, and ongoing support. No setup fee."
+    },
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Every site is built for search visibility from the start, traditional SEO, AI-generated answers, and AI search tools. We don't promise specific rankings, no legitimate agency can."
+    },
+    {
+      "q": "How long does a website take?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    },
+    {
+      "q": "Can you help with Google Business?",
+      "a": "Yes. We help your Google Business Profile and your website work together instead of competing with each other."
+    }
+  ],
+  "order": 5,
+  "status": "published"
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "jba-roofing",
+  "name": "JBA Roofing",
+  "seoTitle": "JBA Roofing Website Case Study",
+  "description": "Contractor Arsenal's work on the JBA Roofing website: development, technical SEO improvements, and service-area architecture for a roofer serving King, Snohomish, and Skagit Counties.",
+  "trade": "Roofing",
+  "tradeKey": "roofing",
+  "tradeLabel": "Roofing",
+  "basedIn": "Northwest Washington",
+  "basedLabel": "Region",
+  "serves": "King, Snohomish & Skagit Counties",
+  "liveUrl": "https://jbaroofpro.com/",
+  "domain": "jbaroofpro.com",
+  "summary": "Website development, technical SEO improvements, and service-area architecture for a roofing contractor serving King, Snohomish, and Skagit Counties.",
+  "shots": "jba-roofing",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built and Improved",
+  "builtHeading": "A roofing site organized around what the roof needs.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "A page per service",
+      "text": "Roof replacement, repair, inspection, cleaning, and maintenance each have their own page."
+    },
+    {
+      "title": "Service-area architecture",
+      "text": "A service areas section covers the three counties the company works in."
+    },
+    {
+      "title": "Technical SEO",
+      "text": "Structured data identifies the business as a roofing contractor for search engines."
+    },
+    {
+      "title": "Guided assessment",
+      "text": "A visitor picks replace, repair, maintain, or not sure, and the booking page opens with that need already selected."
+    },
+    {
+      "title": "Project pages",
+      "text": "Completed jobs have their own pages, not only a photo grid."
+    },
+    {
+      "title": "Call and book buttons",
+      "text": "A call button and a book an appointment button stay within reach across the site."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Five service pages.",
+  "structureIntro": "Each service has its own page, so a homeowner searching for a specific job lands on a page about that job.",
+  "pages": [
+    "Roof Replacement",
+    "Roof Repair",
+    "Roof Inspection",
+    "Roof Cleaning",
+    "Roof Maintenance"
+  ],
+  "relatedProjects": [
+    "seattle-king-roofing",
+    "highline-roofing",
+    "refined-painting"
+  ],
+  "demoLabel": "Get My Free Roofing Demo →",
+  "order": 5,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#0D0E0C",
+    "#3A3936",
+    "#957F56",
+    "#DECDAA"
+  ],
+  "accent": "#C9A86A"
+}

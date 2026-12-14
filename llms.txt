@@ -37,6 +37,37 @@ We deliver:
 - [Arsenal 001](https://contractorarsenal.com/arsenal) - Private contractor network membership
 - [Partner Network](https://contractorarsenal.com/partner) - Referral partner program
 
+<!-- CA:GEN content -->
+## Case Studies
+
+- [Seattle King Roofing](https://contractorarsenal.com/case-studies/seattle-king-roofing) - Roofing, Everett, WA. Live site: https://seattlekingroofing.com/
+- [Refined Painting](https://contractorarsenal.com/case-studies/refined-painting) - Painting, Seattle, WA. Live site: https://refinedpainting.co/
+- [Golden Oak Painting](https://contractorarsenal.com/case-studies/golden-oak-painting) - Painting, Bothell, WA. Live site: https://www.goldenoakpainting.com/
+- [Highline Roofing WA](https://contractorarsenal.com/case-studies/highline-roofing) - Roofing, Everett, WA. Live site: https://www.highlineroofingwa.com/
+- [JBA Roofing](https://contractorarsenal.com/case-studies/jba-roofing) - Roofing, Northwest Washington. Live site: https://jbaroofpro.com/
+- [DGO Green](https://contractorarsenal.com/case-studies/dgo-green) - Landscaping, Snohomish County, WA. Live site: https://contractorarsenal.github.io/DGOGREEN/
+- [JC Grading & Paving Solution](https://contractorarsenal.com/case-studies/jc-grading-paving) - Concrete, grading & paving, South Bay, CA. Live site: https://jcgradingpavingsolution.com/
+- [Agave Welding](https://contractorarsenal.com/case-studies/agave-welding) - Welding & fabrication, Seattle, WA. Live site: https://agavewelding.com/
+
+## Growth Library Guides
+
+- [Google Ads vs. Local Services Ads: What's the Difference for Contractors](https://contractorarsenal.com/resources/google-ads-vs-local-services-ads) - Google Ads and Local Services Ads are two different programs for contractors. Here's how setup, cost, and lead delivery actually differ between them.
+- [How Google Decides Which Contractor Shows Up Locally](https://contractorarsenal.com/resources/local-contractor-ranking) - A straightforward explanation of relevance, location, website structure, Google Business, reviews, and authority.
+- [How to Optimize Your Google Business Profile as a Contractor](https://contractorarsenal.com/resources/google-business-profile-optimization) - A practical checklist for setting up and maintaining a Google Business Profile that actually helps a contractor get found and get calls.
+- [Should Your Contractor Business Run Google Ads?](https://contractorarsenal.com/resources/should-contractors-run-google-ads) - An honest breakdown of when Google Ads makes sense for a contractor, when it's a waste of money, and what has to be true on your website first.
+- [The Painting Contractor Website Checklist](https://contractorarsenal.com/resources/painting-contractor-website-checklist) - A practical checklist for painting contractor websites: the service pages, before/after photos, and lead capture that actually earn the job.
+- [The Roofing Contractor Website Checklist](https://contractorarsenal.com/resources/roofing-contractor-website-checklist) - A practical checklist for roofing contractor websites: the service pages, trust signals, storm response, and lead capture that actually matter.
+- [Website vs. Google Business Profile: Why You Need Both](https://contractorarsenal.com/resources/website-vs-google-business) - How your website and Google Business Profile serve different purposes, and how the two reinforce each other.
+- [What Homeowners Actually Look For Before They Call](https://contractorarsenal.com/resources/what-homeowners-look-for) - Reviews, real project photos, service clarity, licensing, and what happens after they submit a form. What actually earns trust before the phone rings.
+- [What Is AEO? How AI Assistants Choose Which Contractor to Mention](https://contractorarsenal.com/resources/what-is-aeo-answer-engine-optimization) - AEO explained in plain terms: how voice assistants and AI answer engines decide which contractor to mention, and what actually influences it.
+- [What Is GEO? Getting Mentioned by ChatGPT and AI Search Tools](https://contractorarsenal.com/resources/what-is-geo-generative-engine-optimization) - GEO explained for contractors: how to structure your business information so generative AI tools like ChatGPT can accurately cite or mention you.
+- [What Should Be on a Contractor Homepage?](https://contractorarsenal.com/resources/contractor-homepage) - What every contractor homepage needs to answer before a customer decides who to call: services, trust, location, and a clear way to contact you.
+- [Why Cheap Contractor Websites Usually Stop Working](https://contractorarsenal.com/resources/cheap-contractor-websites) - Why the lowest-cost website option often becomes expensive once updates, SEO, hosting, and support are actually needed.
+- [Why Click-to-Call Placement Changes Conversion Rates](https://contractorarsenal.com/resources/click-to-call-placement) - Why your phone number and call button need to be obvious, especially on mobile, and where they usually get buried.
+- [Why Your Contractor Business Isn't Showing Up on Google Maps](https://contractorarsenal.com/resources/why-contractor-not-showing-on-google-maps) - A step-by-step check for contractors who can't find their business on Google Maps: verification, suspensions, service-area setup, distance, categories, and reviews.
+- [Why Your Roofing Website Needs Separate Service Pages](https://contractorarsenal.com/resources/roofing-service-pages) - Why roof repair, roof replacement, and commercial roofing shouldn't all be buried on one page, and how that structure helps you rank.
+<!-- /CA:GEN content -->
+
 ## Pricing
 
 - Monthly plan: $297/month, includes website, local SEO, hosting, and ongoing support

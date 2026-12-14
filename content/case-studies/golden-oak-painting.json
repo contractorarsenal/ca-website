@@ -1,0 +1,87 @@
+{
+  "slug": "golden-oak-painting",
+  "name": "Golden Oak Painting",
+  "seoTitle": "Golden Oak Painting Website Case Study",
+  "description": "How Contractor Arsenal built the Golden Oak Painting website: call and estimate buttons up front, a city-by-city service area, a pricing section, project photos, and answers to common questions.",
+  "trade": "Painting",
+  "tradeKey": "painting",
+  "tradeLabel": "Painting",
+  "basedIn": "Bothell, WA",
+  "basedLabel": "Based in",
+  "serves": "Snohomish & King County",
+  "liveUrl": "https://www.goldenoakpainting.com/",
+  "domain": "goldenoakpainting.com",
+  "summary": "A painting website for a Bothell contractor serving Snohomish and King County, built around project photos, services, and free estimate requests.",
+  "shots": "golden-oak-painting",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A painting site built to start the estimate conversation.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Call and estimate first",
+      "text": "A phone button and a free estimate button sit in the first screen and stay in the header."
+    },
+    {
+      "title": "Estimate preview",
+      "text": "The first screen shows a sample estimate conversation, so a visitor can see what asking for a quote looks like."
+    },
+    {
+      "title": "Service area by city",
+      "text": "A section lists the cities served across Snohomish and King County, each one named."
+    },
+    {
+      "title": "Pricing explained",
+      "text": "A section takes on how much painting costs, the question most homeowners arrive with."
+    },
+    {
+      "title": "Work on display",
+      "text": "Project photos have their own section, so the finished work is easy to find."
+    },
+    {
+      "title": "Questions answered",
+      "text": "A frequently asked questions section covers what people want to know before they call."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Four core services.",
+  "structureIntro": "The services are named plainly, in the words homeowners use when they search.",
+  "pages": [
+    "Interior Painting",
+    "Exterior Painting",
+    "Cabinet Painting",
+    "Deck Staining"
+  ],
+  "relatedProjects": [
+    "refined-painting",
+    "highline-roofing",
+    "dgo-green"
+  ],
+  "demoLabel": "Get My Free Painting Demo →",
+  "order": 3,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#122417",
+    "#787A62",
+    "#8D9381",
+    "#D9D7C1"
+  ],
+  "accent": "#B9B98F"
+}

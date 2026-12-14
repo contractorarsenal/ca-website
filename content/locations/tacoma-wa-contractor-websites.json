@@ -1,0 +1,78 @@
+{
+  "slug": "tacoma-wa-contractor-websites",
+  "city": "Tacoma",
+  "state": "WA",
+  "title": "Contractor Website Design Tacoma, WA",
+  "description": "Custom contractor websites for companies competing in the Tacoma market. Built for how Tacoma homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Tacoma contractors.",
+  "intro": "A website that earns trust in a value-conscious market, where reputation and reviews do a lot of the convincing before someone picks up the phone.",
+  "summary": "A mix of older housing stock and steady new construction.",
+  "marketHeading": "Built for contractors competing in Tacoma.",
+  "market": "Tacoma's housing stock is a mix, older homes throughout the city driving steady repair and renovation work, plus newer construction in developing areas. It's generally a more value-conscious market than Seattle, and word of mouth, reviews, and community reputation carry real weight here.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how a Tacoma homeowner might search, not a promise of where you'll rank.",
+  "searchExamples": [
+    "roofer Tacoma",
+    "Tacoma painting contractor",
+    "concrete contractor Tacoma",
+    "HVAC repair Tacoma",
+    "general contractor Tacoma WA"
+  ],
+  "searchBody": "That's dedicated service pages instead of a single page trying to do everything, your Tacoma service area built into the site's structure, a Google Business Profile that backs up your website instead of competing with it, and the technical groundwork, schema, metadata, site speed, that search engines rely on.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Tacoma service area.",
+    "aeo": "Give clear, direct answers to the questions Tacoma customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Selected Contractor Arsenal work.",
+  "workIntro": "Real websites we've built and manage across Washington and beyond.",
+  "work": [
+    {
+      "slug": "highline-roofing",
+      "note": "Website built around storm damage response, roof replacement, and fast estimate requests."
+    },
+    {
+      "slug": "jc-grading-paving",
+      "note": "Website built around before/after project photos and fast estimate requests."
+    },
+    {
+      "slug": "golden-oak-painting",
+      "note": "Website built around project photos, service pages, and free quote requests."
+    }
+  ],
+  "faqHeading": "Tacoma contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you only build websites for Tacoma contractors?",
+      "a": "No. We build and manage contractor websites for companies across Washington and nationwide. Tacoma is one of the markets we work in, not the only one."
+    },
+    {
+      "q": "Can you help with Google Business?",
+      "a": "Yes. We help your Google Business Profile and your website reinforce each other instead of pulling in different directions."
+    },
+    {
+      "q": "How much does a contractor website cost?",
+      "a": "Plans start at $297/month, covering your custom website, hosting, search visibility, and ongoing support, no setup fee."
+    },
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Search visibility is built into every site, traditional SEO, AI-generated answers, and AI search tools. We don't promise specific rankings, no legitimate agency can."
+    },
+    {
+      "q": "How long does a website take to launch?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    }
+  ],
+  "order": 3,
+  "status": "published"
+}

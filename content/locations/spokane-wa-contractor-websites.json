@@ -1,0 +1,78 @@
+{
+  "slug": "spokane-wa-contractor-websites",
+  "city": "Spokane",
+  "state": "WA",
+  "title": "Contractor Website Design Spokane, WA",
+  "description": "Custom contractor websites for companies competing in the Spokane market. Built for how Eastern Washington homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Spokane contractors.",
+  "intro": "Contractor websites built around how customers in your market search, compare, and contact local companies.",
+  "summary": "Eastern Washington's climate and market work differently than the coast.",
+  "marketHeading": "Built for contractors competing in Spokane.",
+  "market": "Spokane runs on a different climate than the coast, colder winters, hotter and drier summers, bigger temperature swings, and that matters directly for roofing, HVAC, and insulation work. It's also a more regional market, serving the surrounding towns as much as the city itself, and generally less saturated online than the Seattle metro. A real website can stand out here.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how a Spokane homeowner might search, not a ranking guarantee.",
+  "searchExamples": [
+    "roofer Spokane",
+    "Spokane HVAC contractor",
+    "snow damage roof repair Spokane",
+    "landscaping company Spokane",
+    "electrician Spokane WA"
+  ],
+  "searchBody": "That's dedicated service pages instead of one page trying to cover everything, your Spokane and Eastern Washington service area built into the site's structure, a Google Business Profile that reinforces your website instead of competing with it, and the technical foundation, schema, metadata, site speed, that search engines actually read.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Spokane service area.",
+    "aeo": "Give clear, direct answers to the questions Spokane customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Selected Contractor Arsenal work.",
+  "workIntro": "Real websites we've built and manage across Washington and beyond.",
+  "work": [
+    {
+      "slug": "highline-roofing",
+      "note": "Website built around storm damage response, roof replacement, and fast estimate requests."
+    },
+    {
+      "slug": "jc-grading-paving",
+      "note": "Website built around before/after project photos and fast estimate requests."
+    },
+    {
+      "slug": "golden-oak-painting",
+      "note": "Website built around project photos, service pages, and free quote requests."
+    }
+  ],
+  "faqHeading": "Spokane contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Every site is built for search visibility from the start, traditional SEO, AI-generated answers, and AI search tools. We don't promise specific rankings, no legitimate agency can."
+    },
+    {
+      "q": "Do you only work with Spokane contractors?",
+      "a": "No. We build and manage contractor websites for companies across Washington and nationwide. Spokane and Eastern Washington are one part of the markets we serve."
+    },
+    {
+      "q": "How much does a contractor website cost?",
+      "a": "Plans start at $297/month, which includes your custom website, hosting, search visibility structure, and ongoing support. No setup fee."
+    },
+    {
+      "q": "Can you help with Google Business?",
+      "a": "Yes. We make sure your Google Business Profile and your website reinforce each other instead of competing."
+    },
+    {
+      "q": "How long does a website take to launch?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    }
+  ],
+  "order": 4,
+  "status": "published"
+}

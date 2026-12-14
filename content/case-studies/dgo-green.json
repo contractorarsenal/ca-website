@@ -1,0 +1,84 @@
+{
+  "slug": "dgo-green",
+  "name": "DGO Green",
+  "seoTitle": "DGO Green Website Case Study",
+  "description": "How Contractor Arsenal built the DGO Green landscaping website: a single page with an estimate form in the first screen, click-to-call, services, and answers to common questions.",
+  "trade": "Landscaping",
+  "tradeKey": "landscaping",
+  "tradeLabel": "Landscaping",
+  "basedIn": "Snohomish County, WA",
+  "basedLabel": "Based in",
+  "serves": "Snohomish County",
+  "liveUrl": "https://contractorarsenal.github.io/DGOGREEN/",
+  "domain": "DGO Green Landscaping",
+  "summary": "A one-page landscaping website for a family-owned Snohomish County company, built around its services, an estimate form in the first screen, and click-to-call.",
+  "shots": "dgo-green",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "One page that gets straight to the estimate.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Estimate form in the first screen",
+      "text": "A short free estimate form sits beside the headline, so a visitor can ask without scrolling."
+    },
+    {
+      "title": "Call button in the header",
+      "text": "A call button stays at the top of the page next to the estimate button."
+    },
+    {
+      "title": "Services in one place",
+      "text": "Custom designs, lawn care, irrigation, and retaining walls are laid out in a single services section."
+    },
+    {
+      "title": "The family behind it",
+      "text": "An about section introduces the business as family-owned and local."
+    },
+    {
+      "title": "Questions answered",
+      "text": "A short FAQ covers what people ask before they request an estimate."
+    },
+    {
+      "title": "A second way to reach out",
+      "text": "A contact section at the bottom repeats the form for visitors who read all the way down."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "One page, in the order a customer reads it.",
+  "structureIntro": "A small company does not always need a large site. This one puts everything on a single page and keeps the estimate form within reach.",
+  "pages": [
+    "Headline and estimate form",
+    "Services",
+    "About the company",
+    "FAQ",
+    "Contact"
+  ],
+  "relatedProjects": [
+    "golden-oak-painting",
+    "jc-grading-paving",
+    "agave-welding"
+  ],
+  "demoLabel": "Get My Free Landscaping Demo →",
+  "order": 6,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#0F1C14",
+    "#1E3527",
+    "#C49A3E",
+    "#C4C48E"
+  ],
+  "accent": "#C49A3E"
+}

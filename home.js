@@ -8,13 +8,7 @@
   var FINE=mm('(hover:hover) and (pointer:fine)');
   var hasIO='IntersectionObserver' in window;
 
-  /* ── Reveal ([data-rv]) ── */
-  (function(){
-    var els=document.querySelectorAll('[data-rv]');
-    if(!hasIO||REDUCE){Array.prototype.forEach.call(els,function(el){el.classList.add('is-in','visible');});return;}
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in','visible');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
-    Array.prototype.forEach.call(els,function(el){io.observe(el);});
-  })();
+  /* Reveal ([data-rv]) now lives in site.js, shared by every page. */
 
   /* ── Hero portfolio arc ──
      pos is a float index; cards sit on a shallow curve around it. Dragging

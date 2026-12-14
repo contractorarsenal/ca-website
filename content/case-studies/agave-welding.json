@@ -1,0 +1,89 @@
+{
+  "slug": "agave-welding",
+  "name": "Agave Welding",
+  "seoTitle": "Agave Welding Website Case Study",
+  "description": "How Contractor Arsenal built the Agave Welding website: quote requests up front, six welding services, location pages for Seattle and the Puget Sound, and a project portfolio.",
+  "trade": "Welding & fabrication",
+  "tradeKey": "welding",
+  "tradeLabel": "Welding & fabrication",
+  "basedIn": "Seattle, WA",
+  "basedLabel": "Based in",
+  "serves": "Seattle & the Puget Sound",
+  "liveUrl": "https://agavewelding.com/",
+  "domain": "agavewelding.com",
+  "summary": "A website for a Seattle welding and fabrication contractor serving the Puget Sound, built around a work portfolio, six services, location pages, and direct quote requests.",
+  "shots": "agave-welding",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A welding site built around the quote request.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Quote request first",
+      "text": "A request quote button and a call button sit in the first screen, with a quote form on the contact page."
+    },
+    {
+      "title": "Six services",
+      "text": "Structural welding, custom fabrication, railings and handrails, repairs, mobile welding, and commercial projects."
+    },
+    {
+      "title": "Location pages",
+      "text": "Seattle, Bellevue, Everett, Tacoma, Edmonds, and Snohomish County each have their own page."
+    },
+    {
+      "title": "Project portfolio",
+      "text": "A section shows projects built across Seattle and the Puget Sound."
+    },
+    {
+      "title": "Credentials stated",
+      "text": "The company states its licensing and certification in the first screen, where a customer looks for it."
+    },
+    {
+      "title": "Answers before you call",
+      "text": "A questions section handles the common ones up front."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "A page for each area served.",
+  "structureIntro": "Each area the company works in has its own page, instead of one line listing city names.",
+  "pages": [
+    "Seattle",
+    "Bellevue",
+    "Everett",
+    "Tacoma",
+    "Edmonds",
+    "Snohomish County"
+  ],
+  "relatedProjects": [
+    "refined-painting",
+    "jc-grading-paving",
+    "seattle-king-roofing"
+  ],
+  "demoLabel": "Get My Free Welding Demo →",
+  "order": 8,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#1A2327",
+    "#2D383E",
+    "#6E6E65",
+    "#E3CEAA"
+  ],
+  "accent": "#E3CEAA"
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "highline-roofing",
+  "name": "Highline Roofing WA",
+  "seoTitle": "Highline Roofing WA Website Case Study",
+  "description": "How Contractor Arsenal built the Highline Roofing WA website: estimate requests up front, six roofing services, before-and-after work, and a stated Snohomish County service area.",
+  "trade": "Roofing",
+  "tradeKey": "roofing",
+  "tradeLabel": "Roofing",
+  "basedIn": "Everett, WA",
+  "basedLabel": "Based in",
+  "serves": "Snohomish County",
+  "liveUrl": "https://www.highlineroofingwa.com/",
+  "domain": "highlineroofingwa.com",
+  "summary": "A roofing website for an Everett contractor serving Snohomish County, built around roof replacement, repair, storm damage response, and fast estimate requests.",
+  "shots": "highline-roofing",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A roofing site built around the estimate request.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Estimate request first",
+      "text": "A free estimate button and a call button sit in the first screen and repeat down the page."
+    },
+    {
+      "title": "Services spelled out",
+      "text": "Roof replacement, repair, inspection, maintenance, emergency roofing, and storm damage repair are each described on the services page."
+    },
+    {
+      "title": "Before and after",
+      "text": "A before-and-after section and a projects section show completed roofs in Everett."
+    },
+    {
+      "title": "Service area stated",
+      "text": "A section names Everett and the nearby Snohomish County communities the company serves."
+    },
+    {
+      "title": "Straight answers",
+      "text": "A questions section covers what homeowners ask, marked up so search engines can read each question and answer."
+    },
+    {
+      "title": "Reviews and gallery",
+      "text": "A dedicated page collects customer reviews and project photos in one place."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Six roofing services, named plainly.",
+  "structureIntro": "The services are listed in the words a homeowner would search for, so the job they need is easy to find.",
+  "pages": [
+    "Roof Replacement",
+    "Roof Repair",
+    "Roof Inspection",
+    "Roof Maintenance",
+    "Emergency Roofing",
+    "Storm Damage Repair"
+  ],
+  "relatedProjects": [
+    "seattle-king-roofing",
+    "jba-roofing",
+    "golden-oak-painting"
+  ],
+  "demoLabel": "Get My Free Roofing Demo →",
+  "order": 4,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#132642",
+    "#2F3C4E",
+    "#6A6A6B",
+    "#EFBF84"
+  ],
+  "accent": "#EFBF84"
+}

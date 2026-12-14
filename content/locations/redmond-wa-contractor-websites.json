@@ -1,0 +1,78 @@
+{
+  "slug": "redmond-wa-contractor-websites",
+  "city": "Redmond",
+  "state": "WA",
+  "title": "Contractor Website Design Redmond, WA",
+  "description": "Custom contractor websites for companies competing in the Redmond market. Built for how Redmond homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Redmond contractors.",
+  "intro": "A website built for Redmond homeowners who take their time, compare a few companies, and expect a site that looks as sharp as the job you'll do.",
+  "summary": "A distinct Eastside market from Bellevue, its own competitive set.",
+  "marketHeading": "Built for contractors competing in Redmond.",
+  "market": "Redmond is its own Eastside market, not an extension of Bellevue. It has its own downtown, its own competitive set, and a high-end residential base shaped in part by the tech campuses nearby. Homeowners here tend to research thoroughly and compare a few companies before committing to a project.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how a Redmond homeowner might search, not a ranking promise.",
+  "searchExamples": [
+    "roofer Redmond",
+    "Redmond WA contractor",
+    "kitchen remodel Redmond",
+    "landscaping Redmond WA",
+    "electrician Redmond WA"
+  ],
+  "searchBody": "That's dedicated service pages instead of one page trying to cover everything, your Redmond service area built into the site's architecture, a Google Business Profile that works alongside your website instead of competing with it, and the technical foundation, schema, metadata, site speed, that search engines actually read.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Redmond service area.",
+    "aeo": "Give clear, direct answers to the questions Redmond customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Selected Contractor Arsenal work.",
+  "workIntro": "Real websites we've built and manage across Washington and beyond.",
+  "work": [
+    {
+      "slug": "highline-roofing",
+      "note": "Website built around storm damage response, roof replacement, and fast estimate requests."
+    },
+    {
+      "slug": "jc-grading-paving",
+      "note": "Website built around before/after project photos and fast estimate requests."
+    },
+    {
+      "slug": "golden-oak-painting",
+      "note": "Website built around project photos, service pages, and free quote requests."
+    }
+  ],
+  "faqHeading": "Redmond contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you only work with Redmond contractors?",
+      "a": "No. We build and manage contractor websites for companies throughout Washington and nationwide. Redmond is one of several Eastside markets we work in."
+    },
+    {
+      "q": "Can you help with our Google Business Profile?",
+      "a": "Yes. We make sure your Google Business Profile and your website reinforce each other instead of competing."
+    },
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Every site is built with search visibility in mind, traditional SEO, AI-generated answers, and AI search tools included. We don't promise specific rankings, no legitimate agency can."
+    },
+    {
+      "q": "How much does a contractor website cost?",
+      "a": "Plans start at $297/month, covering your custom website, hosting, the search visibility structure built into the site, and ongoing support. No setup fee."
+    },
+    {
+      "q": "How long does a website take to launch?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    }
+  ],
+  "order": 6,
+  "status": "published"
+}

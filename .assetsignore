@@ -7,3 +7,13 @@
 .env.*
 node_modules
 worker
+# Source, tooling and internal docs: never served (content system, Hermes)
+content
+templates
+scripts
+docs
+*.md
+*.MD
+*.mjs
+*.py
+package.json
