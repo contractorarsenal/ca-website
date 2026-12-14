@@ -32,55 +32,114 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- /CA:HEAD -->
 <link rel="stylesheet" href="value-calc.css">
 <style>
-.page-hero .h-sub{margin:1rem auto 0;}
+/* Pricing page. Shared parts (ph, sec, faq, close, mcta) come from site.css. */
+.pr-fine{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem;list-style:none;}
+.pr-fine li{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;padding:.5rem .8rem;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-soft);}
+.pr-fine li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);}
 
-/* PRICING 2.0: comparison table */
-.cmp-wrap{position:relative;overflow-x:auto;border:1.5px solid var(--ink);border-radius:var(--r-lg);background:var(--surface);-webkit-overflow-scrolling:touch;}
+/* plan switcher (phones) */
+.pr-tabs{display:none;position:sticky;top:calc(var(--nav-h) + 8px);z-index:5;gap:2px;padding:3px;margin:0 0 1rem;border:1px solid var(--ink);border-radius:var(--r-pill);background:var(--surface);box-shadow:0 10px 24px -18px rgba(0,0,0,.5);}
+.pr-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:.35rem .25rem;border-radius:var(--r-pill);font-size:.8rem;font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.1;}
+.pr-tabs a small{font-size:.7rem;font-weight:600;color:var(--muted);}
+.pr-tabs a[aria-current="true"]{background:var(--ink);color:#fff;}
+.pr-tabs a[aria-current="true"] small{color:#cfcfcf;}
+.pr-tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* plan cards */
+.pr-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch;list-style:none;}
+.pr-plan{position:relative;display:flex;padding:clamp(1.5rem,2.6vw,2.1rem);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);scroll-margin-top:calc(var(--nav-h) + 90px);transition:border-color .25s,box-shadow .35s var(--ease-out),transform .35s var(--ease-out);}
+.pr-plan > article{display:flex;flex-direction:column;flex:1;min-width:0;}
+.pr-plan:hover{border-color:var(--ink);box-shadow:0 26px 50px -36px rgba(0,0,0,.5);}
+.pr-plan--pop{background:var(--black);color:#fff;border-color:var(--black);margin-top:-14px;box-shadow:0 40px 70px -40px rgba(0,0,0,.65);}
+.pr-plan--pop:hover{border-color:var(--black);}
+.pr-plan--pop::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent);border-radius:var(--r-lg) var(--r-lg) 0 0;}
+.pr-badge{position:absolute;top:-13px;left:clamp(1.5rem,2.6vw,2.1rem);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:.4rem .7rem;border-radius:var(--r-pill);}
+.pr-name{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.55rem;line-height:1;color:inherit;}
+.pr-price{display:flex;align-items:baseline;gap:.35rem;margin:1.1rem 0 .2rem;}
+.pr-price b{font-family:var(--display);font-weight:800;font-size:clamp(3.6rem,6vw,4.8rem);line-height:.85;letter-spacing:-.01em;}
+.pr-price span{font-size:1rem;font-weight:700;color:var(--muted);}
+.pr-plan--pop .pr-price span{color:#bdbdbd;}
+.pr-bill{font-size:.8rem;font-weight:600;color:var(--muted);}
+.pr-plan--pop .pr-bill{color:#bdbdbd;}
+.pr-for{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border-soft);font-size:.92rem;line-height:1.6;color:var(--ink-soft);}
+.pr-plan--pop .pr-for{border-color:var(--border-inv);color:#d6d6d6;}
+.pr-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin:1.25rem 0 1.75rem;flex:1;}
+.pr-list li{position:relative;padding-left:1.6rem;font-size:.92rem;line-height:1.45;}
+.pr-list li::before{content:'';position:absolute;left:2px;top:.32em;width:11px;height:6px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg);}
+.pr-plan--pop .pr-list li::before{border-color:var(--red-hi);}
+.pr-plan .btn{width:100%;justify-content:center;padding:1rem 1.2rem;}
+.pr-plan--pop .btn-accent{box-shadow:0 14px 30px -16px rgba(217,39,39,.8);}
+.pr-plan--pop .btn-accent:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.pr-foot{margin-top:2.25rem;font-size:.9rem;color:var(--muted);text-align:center;}
+.pr-foot a{font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
+
+/* how it works (dark) */
+.pr-how{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border-inv);}
+.pr-how li{padding:1.75rem 1.5rem 0 0;}
+.pr-how li + li{padding-left:1.5rem;border-left:1px solid var(--border-inv);}
+.pr-how-n{font-family:var(--display);font-weight:800;font-size:.9rem;letter-spacing:.08em;color:var(--red-hi);}
+.pr-how h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.55rem;line-height:1;color:#fff;margin:.6rem 0 .7rem;}
+.pr-how p{font-size:.93rem;line-height:1.65;color:var(--muted-inv);}
+
+/* comparison table */
+.cmp-switch{display:none;gap:2px;padding:3px;margin-bottom:.9rem;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);}
+.cmp-switch button{flex:1;min-height:44px;font:800 .82rem/1 var(--sans);border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink-soft);cursor:pointer;}
+.cmp-switch button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.cmp-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.cmp-wrap{position:relative;overflow-x:auto;border:1px solid var(--ink);border-radius:var(--r-lg);background:var(--surface);-webkit-overflow-scrolling:touch;}
 .cmp-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:.88rem;}
-.cmp th,.cmp td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-soft);line-height:1.45;}
-.cmp thead th{font-family:var(--display);font-weight:800;font-size:1.15rem;text-transform:uppercase;color:var(--ink);background:var(--surface-2);border-bottom:1.5px solid var(--ink);vertical-align:bottom;}
-.cmp thead th span:not(.sr-only){display:block;font-family:var(--sans);font-size:.62rem;font-weight:800;letter-spacing:.06em;color:var(--accent);margin-top:.15rem;}
-.cmp tbody th{font-weight:700;color:var(--ink);width:24%;background:var(--surface);}
+.cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:.9rem;}
+.cmp th,.cmp td{padding:.95rem 1.1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-soft);line-height:1.45;}
+.cmp thead th{position:sticky;top:0;font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--ink);background:var(--surface-2);border-bottom:1px solid var(--ink);vertical-align:bottom;}
+.cmp thead th span:not(.sr-only){display:block;font-family:var(--sans);font-size:.64rem;font-weight:800;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem;}
+.cmp tbody th{font-weight:700;color:var(--ink);width:24%;}
 .cmp td{color:var(--ink-soft);width:25.33%;}
-.cmp td b{font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--ink);}
+.cmp td b{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--ink);}
 .cmp td:nth-child(3),.cmp thead th.is-pop{background:var(--accent-tint);}
 .cmp-y::before{content:'';display:inline-block;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg) translateY(-2px);}
 .cmp tbody tr:hover th,.cmp tbody tr:hover td{background-color:var(--surface-2);}
 .cmp tbody tr:hover td:nth-child(3){background-color:var(--accent-tint-2);}
 .cmp tfoot td,.cmp tfoot th{border-bottom:0;padding-top:1.1rem;padding-bottom:1.2rem;}
 .cmp tfoot .btn{white-space:nowrap;}
+.cmp-hint{display:none;margin-top:.6rem;font-size:.78rem;color:var(--muted);}
 
-/* PRICING 2.0: plan-card polish, recommendation highlight, how-it-works */
-#tiers .plan{transition:background .2s var(--ease-out),box-shadow .3s var(--ease-out),transform .3s var(--ease-out);}
-#tiers .plan::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out);}
-#tiers .plan:hover{box-shadow:0 22px 46px -30px rgba(0,0,0,.4);}
-#tiers .plan-price{transition:color .2s;}
-#tiers .plan-list li{line-height:1.5;}
-.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;}
-.how-cell{padding:1.75rem 1.5rem 1.9rem;border-right:1px solid var(--border-inv);opacity:0;transform:translateY(12px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out),background .2s;}
-.how-cell:last-child{border-right:0;}
-.how-grid.visible .how-cell{opacity:1;transform:none;}
-.how-grid .how-cell:nth-child(2){transition-delay:.1s;}.how-grid .how-cell:nth-child(3){transition-delay:.2s;}.how-grid .how-cell:nth-child(4){transition-delay:.3s;}
-.how-cell:hover{background:rgba(255,255,255,.04);}
-.how-cell .idx{font-family:var(--display);font-weight:800;font-size:.82rem;letter-spacing:.08em;color:var(--accent);}
-.how-cell h3{font-family:var(--display);font-weight:800;font-size:1.45rem;text-transform:uppercase;line-height:1.05;color:#fff;margin:.5rem 0 .65rem;}
-.how-cell p{font-size:.9rem;line-height:1.6;color:var(--muted-inv);}
-html:not(.js-motion) .how-cell{opacity:1;transform:none;}
-.cmp-hint{display:none;margin-top:.6rem;font-size:.76rem;color:var(--muted);}
-/* comparison table: keep the feature column in view while scrolling sideways on phones */
-@media(max-width:760px){
-  .cmp{min-width:640px;font-size:.84rem;}
-  .cmp tbody th,.cmp thead th:first-child,.cmp tfoot th{position:sticky;left:0;z-index:1;width:118px;min-width:118px;max-width:118px;box-shadow:1px 0 0 var(--border);}
-  .cmp tbody th{background:var(--surface);}
-  .cmp thead th:first-child{background:var(--surface-2);}
-  .cmp tfoot th{background:var(--surface);}
-  .cmp th,.cmp td{padding:.7rem .75rem;}
-  .cmp-hint{display:block;}
+/* calculator framing */
+.pr-calc .vc-note{max-width:none;margin-top:1.1rem;}
+
+/* phones */
+@media(max-width:900px){
+  .pr-how{grid-template-columns:1fr 1fr;}
+  .pr-how li:nth-child(3){padding-left:0;border-left:0;}
+  .pr-how li{padding-bottom:1.5rem;}
 }
-@media(max-width:900px){.how-grid{grid-template-columns:1fr 1fr;}.how-cell:nth-child(2){border-right:0;}.how-cell:nth-child(-n+2){border-bottom:1px solid var(--border-inv);}}
-@media(max-width:520px){.how-grid{grid-template-columns:1fr;}.how-cell{border-right:0;border-bottom:1px solid var(--border-inv);}.how-cell:last-child{border-bottom:0;}}
-@media(prefers-reduced-motion:reduce){#tiers .plan,#tiers .plan::before,.how-cell{transition:none;}.how-cell{opacity:1;transform:none;}}
+@media(max-width:860px){
+  html.js .pr-tabs{display:flex;}
+  .pr-plans{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:1.2rem var(--page-padding) 1rem;margin:0 calc(var(--page-padding) * -1);scroll-padding:0 var(--page-padding);scrollbar-width:none;}
+  .pr-plans::-webkit-scrollbar{display:none;}
+  .pr-plan{flex:0 0 86%;scroll-snap-align:start;}
+  .pr-plan--pop{margin-top:0;}
+}
+@media(max-width:760px){
+  .cmp{min-width:640px;font-size:.86rem;}
+  .cmp tbody th,.cmp thead th:first-child,.cmp tfoot th{position:sticky;left:0;z-index:1;width:118px;min-width:118px;max-width:118px;box-shadow:1px 0 0 var(--border);background:var(--surface);}
+  .cmp thead th:first-child{background:var(--surface-2);z-index:2;}
+  .cmp th,.cmp td{padding:.75rem .8rem;}
+  .cmp-hint{display:block;}
+  html.js .cmp-switch{display:flex;}
+  .cmp[data-show]{min-width:0;}
+  .cmp[data-show] tbody th,.cmp[data-show] thead th:first-child,.cmp[data-show] tfoot th{width:42%;min-width:0;max-width:none;position:static;box-shadow:none;}
+  .cmp[data-show="2"] :is(th,td):is(:nth-child(3),:nth-child(4)),
+  .cmp[data-show="3"] :is(th,td):is(:nth-child(2),:nth-child(4)),
+  .cmp[data-show="4"] :is(th,td):is(:nth-child(2),:nth-child(3)){display:none;}
+  .cmp[data-show] ~ .cmp-hint,.cmp-wrap:has(.cmp[data-show]) + .cmp-hint{display:none;}
+  .cmp[data-show] td{width:auto;}
+}
+@media(max-width:520px){
+  .pr-how{grid-template-columns:1fr;}
+  .pr-how li,.pr-how li + li{padding-left:0;border-left:0;}
+  .pr-how li + li{border-top:1px solid var(--border-inv);padding-top:1.4rem;}
+}
+@media(prefers-reduced-motion:reduce){.pr-plan{transition:none;}.pr-plans{scroll-behavior:auto;}}
 </style>
 </head>
 <body>
@@ -148,95 +207,137 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Pricing</div>
-    <h1 class="h-display center">Plans that scale<br>with your business.</h1>
-    <p class="h-sub center">Pricing changes with the size and growth needs of the website, not a flat page count.</p>
+<header class="ph" data-light>
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1 class="ph-title">Plans that scale with <em>your business.</em></h1>
+    <p class="ph-sub">Pricing changes with the size and growth needs of the website, not a flat page count. Every plan is one monthly price, starting at $297 a month.</p>
+    <ul class="pr-fine">
+      <li>No setup fee</li>
+      <li>Hosting &amp; SSL included on every plan</li>
+      <li>Free demo before you commit</li>
+    </ul>
+  </div>
+</header>
+
+<!-- PLANS -->
+<section class="sec" id="tiers" aria-labelledby="plans-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="plans-title">Plans</h2>
+    <nav class="pr-tabs" aria-label="Jump to a plan" data-pr-tabs>
+      <a href="#plan-growth-card" data-pr-tab="plan-growth-card">Growth<small>$297/mo</small></a>
+      <a href="#plan-growth-plus-card" data-pr-tab="plan-growth-plus-card" aria-current="true">Growth+<small>$497/mo</small></a>
+      <a href="#plan-pro-card" data-pr-tab="plan-pro-card">Pro<small>$997/mo</small></a>
+    </nav>
+    <ul class="pr-plans" data-pr-plans>
+      <li class="pr-plan" id="plan-growth-card" data-rv>
+        <article aria-labelledby="plan-growth">
+          <h3 class="pr-name" id="plan-growth">Contractor Growth</h3>
+          <p class="pr-price"><b>$297</b><span>/mo</span></p>
+          <p class="pr-bill">Billed monthly. No setup fee.</p>
+          <p class="pr-for">Our core offer. Best for contractors who need a focused, professional website: home, services, about, projects, contact.</p>
+          <ul class="pr-list">
+            <li>Custom design for your trade</li>
+            <li>Mobile optimization</li>
+            <li>Built for Google</li>
+            <li>Contact forms &amp; click-to-call</li>
+            <li>Hosting &amp; SSL</li>
+            <li>Support &amp; ongoing updates</li>
+          </ul>
+          <a href="/demo?plan=growth" class="btn btn-outline" data-cta="demo" data-cta-location="pricing_plans" data-cta-label="Growth">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </li>
+      <li class="pr-plan pr-plan--pop" id="plan-growth-plus-card" data-rv style="--rv-d:.08s">
+        <article aria-labelledby="plan-growth-plus">
+          <span class="pr-badge">Most Popular</span>
+          <h3 class="pr-name" id="plan-growth-plus">Contractor Growth+</h3>
+          <p class="pr-price"><b>$497</b><span>/mo</span></p>
+          <p class="pr-bill">Billed monthly. No setup fee.</p>
+          <p class="pr-for">For contractors who need a larger site and a stronger organic presence, typically more than five pages or a deeper service structure.</p>
+          <ul class="pr-list">
+            <li>Everything in Growth</li>
+            <li>Expanded service pages</li>
+            <li>Deeper local SEO structure</li>
+            <li>Additional content &amp; pages</li>
+            <li>Expanded project/case study architecture</li>
+            <li>More advanced lead paths</li>
+          </ul>
+          <a href="/demo?plan=growth-plus" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="pricing_plans" data-cta-label="Growth+">Get My Free Growth+ Demo <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </li>
+      <li class="pr-plan" id="plan-pro-card" data-rv style="--rv-d:.16s">
+        <article aria-labelledby="plan-pro">
+          <h3 class="pr-name" id="plan-pro">Contractor Pro</h3>
+          <p class="pr-price"><b>$997</b><span>/mo</span></p>
+          <p class="pr-bill">Billed monthly. No setup fee.</p>
+          <p class="pr-for">For larger companies that need significantly more content, pages, service areas, and ongoing optimization, usually beyond 10 pages.</p>
+          <ul class="pr-list">
+            <li>Everything in Growth+</li>
+            <li>Expanded service architecture</li>
+            <li>Multiple city / service-area strategies</li>
+            <li>Larger content footprint</li>
+            <li>More ongoing site improvements</li>
+            <li>Priority website support</li>
+          </ul>
+          <a href="/demo?plan=pro" class="btn btn-outline" data-cta="demo" data-cta-location="pricing_plans" data-cta-label="Pro">Get My Free Pro Demo <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </li>
+    </ul>
+    <p class="pr-foot">Not sure which one fits? <a href="/demo" data-cta="demo" data-cta-location="pricing_unsure">Get My Free Demo</a> first and we will tell you honestly which plan makes sense.</p>
   </div>
 </section>
 
-<!-- PLANS -->
-<section id="tiers" style="padding-top:24px;">
+<!-- WHAT EVERY PLAN INCLUDES -->
+<section class="sec sec--tint" id="included" aria-labelledby="inc-title">
   <div class="wrap">
-    <div class="plans">
-      <article class="plan reveal" aria-labelledby="plan-growth">
-        <div class="plan-head"><h2 class="plan-name" id="plan-growth">Contractor Growth</h2></div>
-        <div class="plan-price">$297<span>/mo</span></div>
-        <p class="plan-for">Our core offer. Best for contractors who need a focused, professional website: home, services, about, projects, contact.</p>
-        <ul class="plan-list">
-          <li>Custom design for your trade</li>
-          <li>Mobile optimization</li>
-          <li>Built for Google</li>
-          <li>Contact forms &amp; click-to-call</li>
-          <li>Hosting &amp; SSL</li>
-          <li>Support &amp; ongoing updates</li>
-        </ul>
-        <a href="demo?plan=growth" class="btn btn-outline btn-block" data-cta="demo" data-cta-location="pricing_plans">Get My Free Demo <span class="plan-arrow" aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="plan plan--featured reveal reveal-d1" aria-labelledby="plan-growth-plus">
-        <div class="plan-head"><h2 class="plan-name" id="plan-growth-plus">Contractor Growth+</h2><span class="plan-badge">Most Popular</span></div>
-        <div class="plan-price">$497<span>/mo</span></div>
-        <p class="plan-for">For contractors who need a larger site and a stronger organic presence, typically more than five pages or a deeper service structure.</p>
-        <ul class="plan-list">
-          <li>Everything in Growth</li>
-          <li>Expanded service pages</li>
-          <li>Deeper local SEO structure</li>
-          <li>Additional content &amp; pages</li>
-          <li>Expanded project/case study architecture</li>
-          <li>More advanced lead paths</li>
-        </ul>
-        <a href="demo?plan=growth-plus" class="btn btn-primary btn-block" data-cta="demo" data-cta-location="pricing_plans">Get My Free Growth+ Demo <span class="plan-arrow" aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="plan reveal reveal-d2" aria-labelledby="plan-pro">
-        <div class="plan-head"><h2 class="plan-name" id="plan-pro">Contractor Pro</h2></div>
-        <div class="plan-price">$997<span>/mo</span></div>
-        <p class="plan-for">For larger companies that need significantly more content, pages, service areas, and ongoing optimization, usually beyond 10 pages.</p>
-        <ul class="plan-list">
-          <li>Everything in Growth+</li>
-          <li>Expanded service architecture</li>
-          <li>Multiple city / service-area strategies</li>
-          <li>Larger content footprint</li>
-          <li>More ongoing site improvements</li>
-          <li>Priority website support</li>
-        </ul>
-        <a href="demo?plan=pro" class="btn btn-outline btn-block" data-cta="demo" data-cta-location="pricing_plans">Get My Free Pro Demo <span class="plan-arrow" aria-hidden="true">→</span></a>
-      </article>
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">On Every Plan</p><h2 class="sec-title" id="inc-title">What you get, <em>whichever plan.</em></h2></div>
+      <p class="sec-sub">Every plan starts with the same custom website, hosting, and support. The higher plans add more pages, more service areas, and more ongoing work.</p>
     </div>
-    <div class="plans-fine"><span>No setup fee</span><span>Hosting &amp; SSL included on every plan</span><span>Free demo before you commit</span></div>
+    <ul class="inc-grid">
+      <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Custom design</h3><p>Designed for your trade and your company. Not a template.</p></li>
+      <li class="inc-item" data-rv style="--rv-d:.05s"><span class="inc-num">02</span><h3>Mobile optimization</h3><p>Built for the phone first, where most homeowners find you.</p></li>
+      <li class="inc-item" data-rv style="--rv-d:.1s"><span class="inc-num">03</span><h3>Built for Google</h3><p>Structured so search engines can clearly understand what you do and where you work.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Forms &amp; click-to-call</h3><p>Calling you or requesting an estimate is one tap away.</p></li>
+      <li class="inc-item" data-rv style="--rv-d:.05s"><span class="inc-num">05</span><h3>Hosting &amp; SSL</h3><p>Hosted and secured for you. No separate hosting bill.</p></li>
+      <li class="inc-item" data-rv style="--rv-d:.1s"><span class="inc-num">06</span><h3>Support &amp; updates</h3><p>Need something changed? We handle it.</p></li>
+    </ul>
+    <p class="inc-foot"><span>No setup fee. Free demo before you commit.</span><a href="/services" data-cta="services" data-cta-location="pricing_included">See everything a website includes →</a></p>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section id="how-it-works" style="background:var(--black);">
+<section class="sec sec--dark" id="how-it-works" data-light aria-labelledby="how-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:640px;">
-      <div class="eyebrow on-dark">Before You Pick a Plan</div>
-      <h2 class="h-display on-dark h-section">How this works,<br>start to finish.</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Before You Pick a Plan</p>
+      <h2 class="sec-title" id="how-title">How this works, <em>start to finish.</em></h2>
     </div>
-    <div class="how-grid reveal">
-      <div class="how-cell"><span class="idx">01</span><h3>The free demo</h3><p>Send us the basics. We build a demo around your real company, services, and market. No payment required and no obligation.</p></div>
-      <div class="how-cell"><span class="idx">02</span><h3>When you sign up</h3><p>You pick the plan that fits. Monthly billing starts when you sign up, and there is no setup fee. Your site launches within 48 hours after you review and approve your demo.</p></div>
-      <div class="how-cell"><span class="idx">03</span><h3>Every month</h3><p>Hosting, SSL, website updates, and support are included on every plan. Need something changed? We handle it.</p></div>
-      <div class="how-cell"><span class="idx">04</span><h3>If it is not for you</h3><p>No long-term contract. You can cancel with 30 days' written notice, and once your build is paid in full, the site, the domain, and the content are yours.</p></div>
-    </div>
+    <ol class="pr-how">
+      <li data-rv><span class="pr-how-n">01</span><h3>The free demo</h3><p>Send us the basics. We build a demo around your real company, services, and market. No payment required and no obligation.</p></li>
+      <li data-rv style="--rv-d:.08s"><span class="pr-how-n">02</span><h3>When you sign up</h3><p>You pick the plan that fits. Monthly billing starts when you sign up, and there is no setup fee. Your site launches within 48 hours after you review and approve your demo.</p></li>
+      <li data-rv style="--rv-d:.16s"><span class="pr-how-n">03</span><h3>Every month</h3><p>Hosting, SSL, website updates, and support are included on every plan. Need something changed? We handle it.</p></li>
+      <li data-rv style="--rv-d:.24s"><span class="pr-how-n">04</span><h3>If it is not for you</h3><p>No long-term contract. You can cancel with 30 days' written notice, and once your build is paid in full, the site, the domain, and the content are yours.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- PLAN COMPARISON -->
-<section id="compare-plans" style="background:var(--surface);">
+<section class="sec" id="compare-plans" aria-labelledby="cmp-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:680px;">
-      <div class="eyebrow">Side By Side</div>
-      <h2 class="h-display h-section">What changes as you move up.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">Every plan starts with the same custom website, hosting, and support. The higher plans add more pages, more service areas, and more ongoing work.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Side By Side</p>
+      <h2 class="sec-title" id="cmp-title">What changes as <em>you move up.</em></h2>
     </div>
-    <div class="cmp-wrap reveal" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens">
-      <table class="cmp">
+    <div class="cmp-switch" role="group" aria-label="Show one plan in the table" data-cmp-switch>
+      <button type="button" aria-pressed="false" data-cmp-col="2">Growth</button>
+      <button type="button" aria-pressed="true" data-cmp-col="3">Growth+</button>
+      <button type="button" aria-pressed="false" data-cmp-col="4">Pro</button>
+    </div>
+    <div class="cmp-wrap" tabindex="0" role="region" aria-label="Plan comparison table, scrolls sideways on small screens" data-rv>
+      <table class="cmp" data-cmp>
         <thead>
-          <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Growth</th><th scope="col" class="is-pop">Growth+<span>Most Popular</span></th><th scope="col">Pro</th></tr>
+          <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Growth</th><th scope="col" class="is-pop"><span>Most Popular</span>Growth+</th><th scope="col">Pro</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Monthly price</th><td><b>$297</b></td><td><b>$497</b></td><td><b>$997</b></td></tr>
@@ -257,9 +358,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </tbody>
         <tfoot>
           <tr><th scope="row"><span class="sr-only">Start</span></th>
-            <td><a href="demo?plan=growth" class="btn btn-outline btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Growth">Get My Free Demo</a></td>
-            <td><a href="demo?plan=growth-plus" class="btn btn-primary btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Growth+">Get My Free Growth+ Demo</a></td>
-            <td><a href="demo?plan=pro" class="btn btn-outline btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Pro">Get My Free Pro Demo</a></td></tr>
+            <td><a href="/demo?plan=growth" class="btn btn-outline btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Growth">Get My Free Demo</a></td>
+            <td><a href="/demo?plan=growth-plus" class="btn btn-primary btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Growth+">Get My Free Growth+ Demo</a></td>
+            <td><a href="/demo?plan=pro" class="btn btn-outline btn-sm" data-cta="demo" data-cta-location="pricing_compare" data-cta-label="Pro">Get My Free Pro Demo</a></td></tr>
         </tfoot>
       </table>
     </div>
@@ -268,14 +369,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- WEBSITE VALUE ILLUSTRATION -->
-<section id="value" style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section class="sec sec--tint pr-calc" id="value" aria-labelledby="value-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:700px;">
-      <div class="eyebrow">Run Your Own Numbers</div>
-      <h2 class="h-display h-section">What would the website have to bring in to be worth it?</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">Put in what a typical job is worth, how many inquiries a year you think could come through your website, and how many of those you usually close. Everything below is figured over one year. This is your math, not our promise.</p>
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">Run Your Own Numbers</p><h2 class="sec-title" id="value-title">What would the website have to <em>bring in?</em></h2></div>
+      <p class="sec-sub">Move the sliders to your own numbers. Everything is figured over one year.</p>
     </div>
-    <div class="vc reveal" data-vc>
+    <div class="vc" data-rv data-vc>
       <div class="vc-in">
         <span class="vc-tag">Hypothetical example · one year</span>
         <div class="vc-field">
@@ -285,12 +385,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="vc-field">
           <label for="vc-inq">Website inquiries received per year <output for="vc-inq" data-vc-inq-out>24 inquiries</output></label>
           <input type="range" id="vc-inq" data-vc-inq min="0" max="200" step="1" value="24">
-          <small>Calls and estimate requests that come through the website. An inquiry is not a job.</small>
+          <small>Calls and estimate requests from the website. An inquiry is not a job.</small>
         </div>
         <div class="vc-field">
           <label for="vc-rate">Lead closing rate <output for="vc-rate" data-vc-rate-out>50%</output></label>
           <input type="range" id="vc-rate" data-vc-rate min="0" max="100" step="1" value="50">
-          <small>The share of inquiries you turn into completed jobs. Use your own number. It depends on your pricing, response time, and follow-up.</small>
+          <small>The share of inquiries you turn into completed jobs. Use your own number.</small>
         </div>
         <fieldset class="vc-field">
           <legend>Website plan</legend>
@@ -320,7 +420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ol>
       </div>
     </div>
-    <div class="vc-compare reveal">
+    <div class="vc-compare" data-rv>
       <div class="vc-compare-head">Same inputs on each plan</div>
       <div class="vc-compare-scroll">
         <table>
@@ -333,22 +433,96 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </table>
       </div>
     </div>
-    <p class="vc-note"><strong>This is a hypothetical example, not a result.</strong> The numbers come from what you enter, not from a Contractor Arsenal client, and no website can guarantee inquiries or jobs. Estimated jobs won is simply your inquiries multiplied by your closing rate. When that is not a whole number it is shown as a decimal, because it is an average and not a count of guaranteed jobs. Your actual results depend on how well you convert the inquiries you get. <strong>The comparison is gross revenue divided by the subscription.</strong> It is not profit and it is not a return figure: materials, labor, overhead, advertising spend, and taxes are not subtracted. Our plans have no setup fee, so none is counted here.</p>
+    <p class="vc-note">Hypothetical estimates based on your inputs. Actual results may vary. Figures reflect gross revenue before expenses.</p>
   </div>
 </section>
 
-<section class="final-cta">
-  <div class="wrap">
-    <h2 class="h-display on-dark">Not sure which plan<br>fits your <em>business?</em></h2>
-    <p class="h-sub on-dark center">Get a free demo first. We'll tell you honestly which plan makes sense.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent" data-cta="demo" data-cta-location="pricing_final">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
+<!-- PRICING FAQ -->
+<section class="sec" id="pricing-faq" aria-labelledby="faq-title">
+  <div class="wrap faq-wrap">
+    <div class="section-head"><p class="eyebrow">Pricing FAQ</p><h2 class="sec-title" id="faq-title">Straight answers on <em>cost.</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a1" id="pfaq-q1">Is there a setup fee or upfront cost?</button>
+        <div class="faq-a" id="pfaq-a1" role="region" aria-labelledby="pfaq-q1"><div class="faq-a-inner">No setup fee. Monthly billing starts when you sign up. We offer a free demo first so you can see exactly what you're getting before you commit.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a2" id="pfaq-q2">What exactly is included?</button>
+        <div class="faq-a" id="pfaq-a2" role="region" aria-labelledby="pfaq-q2"><div class="faq-a-inner">Your plan covers your custom website, mobile-first design, a site built for Google, service pages, lead capture forms, click-to-call buttons, hosting and SSL, website updates, a site built to match your Google Business Profile, and ongoing improvements over time. Nothing extra. No hidden fees.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a3" id="pfaq-q3">Which plan is right for me?</button>
+        <div class="faq-a" id="pfaq-a3" role="region" aria-labelledby="pfaq-q3"><div class="faq-a-inner">Growth fits a focused, professional website: home, services, about, projects, contact. Growth+ fits a larger site with a deeper service structure, typically more than five pages. Pro fits larger companies that need more content, pages, and service areas, usually beyond 10 pages. If you are not sure, get a free demo first and we will tell you honestly which plan makes sense.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a4" id="pfaq-q4">How fast will my site go live?</button>
+        <div class="faq-a" id="pfaq-a4" role="region" aria-labelledby="pfaq-q4"><div class="faq-a-inner">Your site launches within 48 hours after you review and approve your demo. No waiting weeks for a developer.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a5" id="pfaq-q5">Can I cancel anytime?</button>
+        <div class="faq-a" id="pfaq-a5" role="region" aria-labelledby="pfaq-q5"><div class="faq-a-inner">Yes. There's no long-term contract locking you in. You can cancel with 30 days' written notice.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a6" id="pfaq-q6">Do I own the website?</button>
+        <div class="faq-a" id="pfaq-a6" role="region" aria-labelledby="pfaq-q6"><div class="faq-a-inner">Yes. Once your build is paid in full, the site, the domain, and all assets are yours. We never hold your site hostage or lock you into a platform you can't leave.</div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" aria-controls="pfaq-a7" id="pfaq-q7">Is the calculator a promise of results?</button>
+        <div class="faq-a" id="pfaq-a7" role="region" aria-labelledby="pfaq-q7"><div class="faq-a-inner">No. It only multiplies the numbers you enter. It does not use data from a Contractor Arsenal client, no website can guarantee inquiries or jobs, and the figures are gross revenue, not profit: materials, labor, overhead, advertising, and taxes are not subtracted.</div></div>
+      </div>
     </div>
   </div>
 </section>
 
+<section class="close" data-light aria-labelledby="close-title">
+  <div class="wrap">
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Not sure which plan fits? <em>See it first.</em></h2>
+    <p>Get a free demo first. We'll tell you honestly which plan makes sense.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="pricing_final">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/services" class="btn btn-ghost-dark" data-cta="services" data-cta-location="pricing_final">See What's Included</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="pricing_mobile_bar">Get My Free Demo</a>
+</div>
+<script>
+/* Pricing: phone plan tabs scroll the plan row sideways; comparison switch
+   shows one plan column at a time on phones. Both are enhancements only. */
+(function(){
+  var row=document.querySelector('[data-pr-plans]'),tabs=document.querySelector('[data-pr-tabs]');
+  if(row&&tabs){
+    var links=Array.prototype.slice.call(tabs.querySelectorAll('[data-pr-tab]'));
+    function mark(id){links.forEach(function(a){if(a.getAttribute('data-pr-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+    links.forEach(function(a){a.addEventListener('click',function(e){
+      var card=document.getElementById(a.getAttribute('data-pr-tab'));
+      if(!card||row.scrollWidth<=row.clientWidth)return;
+      e.preventDefault();
+      row.scrollTo({left:card.offsetLeft-row.offsetLeft-parseFloat(getComputedStyle(row).paddingLeft||0),behavior:'smooth'});
+      mark(card.id);
+    });});
+    var t=0;
+    row.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
+      var best=null,d=1e9,rl=row.getBoundingClientRect().left;
+      Array.prototype.forEach.call(row.children,function(c){var x=Math.abs(c.getBoundingClientRect().left-rl);if(x<d){d=x;best=c;}});
+      if(best)mark(best.id);
+    },80);},{passive:true});
+    // On phones, start the row on the most popular plan.
+    if(row.scrollWidth>row.clientWidth){var pop=document.getElementById('plan-growth-plus-card');if(pop)row.scrollLeft=pop.offsetLeft-row.offsetLeft-parseFloat(getComputedStyle(row).paddingLeft||0);}
+  }
+  var sw=document.querySelector('[data-cmp-switch]'),table=document.querySelector('[data-cmp]');
+  if(sw&&table){
+    var btns=Array.prototype.slice.call(sw.querySelectorAll('[data-cmp-col]'));
+    function show(col){table.setAttribute('data-show',col);btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cmp-col')===col?'true':'false');});}
+    btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-cmp-col'));});});
+    show('3');
+  }
+})();
+</script>
 
 <!-- CA:FOOTER -->
 <footer class="footer">
