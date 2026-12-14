@@ -31,40 +31,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.page-hero .h-sub{margin:1rem auto 0;}
-
-/* PORTFOLIO: visual project cards (work.html) */
-.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem;}
-.pf{display:flex;flex-direction:column;border:1.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out),border-color .2s,box-shadow .3s;}
-.pf-grid .pf:nth-child(even){transition-delay:.1s;}
-.pf.visible:hover,.pf:focus-within{border-color:var(--ink);box-shadow:0 20px 44px -28px rgba(0,0,0,.45);transition-delay:0s;}
-.pf-shot{position:relative;display:block;aspect-ratio:1120/700;overflow:hidden;background:#161616;border-bottom:1px solid var(--border-soft);}
-.pf-desk{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s var(--ease-out);}
-.pf-phone{position:absolute;right:4.5%;bottom:-14%;width:19%;border:1.5px solid var(--ink);border-radius:14px;background:var(--black);padding:4px;box-shadow:0 18px 36px -14px rgba(0,0,0,.6);transition:transform .5s var(--ease-out);}
-.pf-phone img{display:block;width:100%;height:auto;border-radius:10px;}
-.pf-open{position:absolute;left:1rem;bottom:1rem;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;padding:.5rem .85rem;border-radius:var(--r-md);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s var(--ease-out);}
-.pf-shot:hover .pf-desk,.pf-shot:focus-visible .pf-desk{transform:scale(1.035);}
-.pf-shot:hover .pf-phone,.pf-shot:focus-visible .pf-phone{transform:translateY(-12%);}
-.pf-shot:hover .pf-open,.pf-shot:focus-visible .pf-open{opacity:1;transform:none;}
-.pf-shot:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
-.pf-body{display:flex;flex-direction:column;gap:.5rem;flex:1;padding:1.4rem 1.5rem 1.5rem;}
-.pf-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;}
-.pf-name{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.05;text-transform:uppercase;color:var(--ink);}
-.pf-meta{font-size:.82rem;font-weight:600;color:var(--muted);}
-.pf-desc{font-size:.92rem;color:var(--ink-soft);line-height:1.6;}
-.pf-built{list-style:none;padding:0;margin:.35rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;}
-.pf-built li{font-size:.74rem;font-weight:700;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-sm);padding:.3rem .55rem;}
-.pf-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:auto;padding-top:1rem;}
-.pf-case{font-size:.84rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-.pf-grid.is-swap .pf{animation:pf-in .38s var(--ease-out) both;}
-@keyframes pf-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
-.pf-band{margin-top:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem 2rem;background:var(--black);border-radius:var(--r-lg);padding:2rem 2.25rem;}
-.pf-band h2{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;text-transform:uppercase;color:#fff;}
-.pf-band h2 em{font-style:normal;color:var(--accent);}
-.pf-band p{margin-top:.5rem;font-size:.92rem;color:var(--muted-inv);max-width:560px;line-height:1.55;}
-@media(max-width:860px){.pf-grid{grid-template-columns:1fr;gap:1.25rem;}.pf-name{font-size:1.4rem;}.pf-grid .pf:nth-child(even){transition-delay:0s;}}
-@media(hover:none){.pf-open{display:none;}}
-@media(prefers-reduced-motion:reduce){.pf,.pf-desk,.pf-phone,.pf-open{transition:none;}.pf-grid.is-swap .pf{animation:none;}.pf-shot:hover .pf-desk,.pf-shot:hover .pf-phone{transform:none;}}
+/* Work page: stat line under the hero. Everything else comes from site.css. */
+.wk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--ink);}
+.wk-stats div{padding:1rem 1rem 0 0;}
+.wk-stats dt{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;color:var(--ink);}
+.wk-stats dd{margin-top:.35rem;font-size:.82rem;color:var(--muted);}
+@media(max-width:720px){.wk-stats{grid-template-columns:1fr 1fr;row-gap:1rem;}}
 </style>
 </head>
 <body>
@@ -131,228 +103,195 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Our Work</div>
-    <h1 class="h-display center">Real sites.<br>Real <em>contractors.</em></h1>
-    <p class="h-sub center">Contractor websites designed, launched, and managed by Contractor Arsenal. Every one built from scratch for the trade, the market, and the customer.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
-      <a href="demo" class="btn btn-primary" data-cta="demo" data-cta-location="work_hero">Get My Free Demo</a>
-      <a href="pricing" class="btn btn-outline" data-cta="pricing" data-cta-location="work_hero">See Pricing</a>
+<header class="ph" data-light>
+  <div class="wrap">
+    <p class="eyebrow">Our Work</p>
+    <h1 class="ph-title">Different businesses. <em>Different websites.</em></h1>
+    <p class="ph-sub">Every site below is live and was built from scratch for one contractor: their trade, their market and the way their customers decide. Open a case study to see how it was put together, or visit the real site.</p>
+    <div class="hero-actions ph-actions">
+      <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="work_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/pricing" class="btn btn-outline" data-cta="pricing" data-cta-location="work_hero">See Pricing</a>
     </div>
+    <dl class="wk-stats">
+      <div><dt>8</dt><dd>Live client websites</dd></div>
+      <div><dt>5</dt><dd>Trades in the portfolio</dd></div>
+      <div><dt>48hr</dt><dd>Launch after demo approval</dd></div>
+      <div><dt>$297</dt><dd>Starting monthly price</dd></div>
+    </dl>
   </div>
-</section>
+</header>
 
-<div class="stat-strip">
-  <div class="wrap stat-row">
-    <div class="stat-item"><span class="stat-num">48hr</span><span class="stat-label">Launch after demo approval</span></div>
-    <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">Client sites shown below</span></div>
-    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Trades in our portfolio</span></div>
-    <div class="stat-item"><span class="stat-num">$297</span><span class="stat-label">Starting monthly price</span></div>
-  </div>
+<section class="sec" id="directory" aria-labelledby="wk-list-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="wk-list-title">Client websites</h2>
+    <p class="sr-only" aria-live="polite" data-wk-status></p>
+<!-- CA:GEN work -->
+<div class="wk-filter" role="group" aria-label="Filter projects by trade" data-wk-filter hidden>
+  <button type="button" aria-pressed="true" data-wk="all">All <span>8</span></button>
+  <button type="button" aria-pressed="false" data-wk="roofing">Roofing <span>3</span></button>
+  <button type="button" aria-pressed="false" data-wk="painting">Painting <span>2</span></button>
+  <button type="button" aria-pressed="false" data-wk="landscaping">Landscaping <span>1</span></button>
+  <button type="button" aria-pressed="false" data-wk="concrete">Concrete &amp; paving <span>1</span></button>
+  <button type="button" aria-pressed="false" data-wk="welding">Welding <span>1</span></button>
 </div>
-
-<section id="directory" style="padding-top:56px;">
-  <div class="wrap">
-    <div data-directory>
-      <div class="dir-filter-bar">
-        <button class="dir-filter-pill active" data-filter="all">All</button>
-        <button class="dir-filter-pill" data-filter="roofing">Roofing</button>
-        <button class="dir-filter-pill" data-filter="painting">Painting</button>
-        <button class="dir-filter-pill" data-filter="landscaping">Landscaping</button>
-        <button class="dir-filter-pill" data-filter="concrete">Concrete &amp; Paving</button>
-        <button class="dir-filter-pill" data-filter="welding">Welding</button>
-      </div>
-      <div class="dir-toolbar">
-        <div class="dir-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search contractor websites…" data-dir-search aria-label="Search contractor websites">
-        </div>
-        <select class="dir-sort" data-dir-sort aria-label="Sort directory">
-          <option value="order">Recently Launched</option>
-          <option value="name">Company Name (A–Z)</option>
-        </select>
-      </div>
-      <div class="dir-results-count" data-dir-count>8 websites</div>
-
-      <div class="pf-grid" data-pf-grid>
-        <article class="pf reveal" data-row data-trade="roofing" data-name="Seattle King Roofing" data-order="1">
-          <a class="pf-shot" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the Seattle King Roofing live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="Seattle King Roofing">
-            <img class="pf-desk" src="assets/work/seattle-king-roofing-desktop.jpg" alt="Seattle King Roofing website on desktop" width="1120" height="700" loading="eager" decoding="async">
-            <span class="pf-phone"><img src="assets/work/seattle-king-roofing-mobile.jpg" alt="Seattle King Roofing website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">Seattle King Roofing</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Roofing contractor · Everett, WA · King &amp; Snohomish Counties</div>
-            <p class="pf-desc">Contractor website for an Everett-based roofing company serving King and Snohomish Counties, with dedicated service pages, service-area structure, lead capture, and project content.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Service pages</li><li>Service-area structure</li><li>Lead capture</li><li>Project content</li></ul>
-            <span class="sr-only">Roofing SEO Lead Capture</span>
-            <div class="pf-actions">
-              <a href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="Seattle King Roofing">View Live Site ↗</a>
-            <a href="case-studies/seattle-king-roofing" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="Seattle King Roofing">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="roofing" data-name="Highline Roofing WA" data-order="2">
-          <a class="pf-shot" href="https://www.highlineroofingwa.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the Highline Roofing WA live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="Highline Roofing WA">
-            <img class="pf-desk" src="assets/work/highline-roofing-desktop.jpg" alt="Highline Roofing WA website on desktop" width="1120" height="700" loading="eager" decoding="async">
-            <span class="pf-phone"><img src="assets/work/highline-roofing-mobile.jpg" alt="Highline Roofing WA website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">Highline Roofing WA</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Roofing contractor · Everett, WA · Snohomish County</div>
-            <p class="pf-desc">Website built around storm damage response, roof replacement, and fast estimate requests.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Storm damage response</li><li>Roof replacement</li><li>Estimate requests</li></ul>
-            <span class="sr-only">Roofing SEO Lead Capture</span>
-            <div class="pf-actions">
-              <a href="https://www.highlineroofingwa.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="Highline Roofing WA">View Live Site ↗</a>
-            <a href="case-studies/highline-roofing" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="Highline Roofing WA">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="painting" data-name="Golden Oak Painting" data-order="3">
-          <a class="pf-shot" href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the Golden Oak Painting live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="Golden Oak Painting">
-            <img class="pf-desk" src="assets/work/golden-oak-painting-desktop.jpg" alt="Golden Oak Painting website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/golden-oak-painting-mobile.jpg" alt="Golden Oak Painting website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">Golden Oak Painting</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Painting contractor · Bothell, WA · Snohomish &amp; King County</div>
-            <p class="pf-desc">Website built around project photos, service pages, and free quote requests.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Project photos</li><li>Service pages</li><li>Quote requests</li></ul>
-            <span class="sr-only">Painting SEO Lead Capture</span>
-            <div class="pf-actions">
-              <a href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="Golden Oak Painting">View Live Site ↗</a>
-            <a href="case-studies/golden-oak-painting" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="Golden Oak Painting">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="landscaping" data-name="DGO Green" data-order="4">
-          <a class="pf-shot" href="https://contractorarsenal.github.io/DGOGREEN/" target="_blank" rel="noopener noreferrer" aria-label="Open the DGO Green live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="DGO Green">
-            <img class="pf-desk" src="assets/work/dgo-green-desktop.jpg" alt="DGO Green website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/dgo-green-mobile.jpg" alt="DGO Green website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">DGO Green</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Landscaping &amp; lawn care · Snohomish County, WA</div>
-            <p class="pf-desc">Website built around design, installation, and ongoing maintenance plans.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Design</li><li>Installation</li><li>Maintenance plans</li></ul>
-            <span class="sr-only">Landscaping SEO</span>
-            <div class="pf-actions">
-              <a href="https://contractorarsenal.github.io/DGOGREEN/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="DGO Green">View Live Site ↗</a>
-            <a href="case-studies/dgo-green" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="DGO Green">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="concrete" data-name="JC Grading &amp; Paving Solution" data-order="5">
-          <a class="pf-shot" href="https://jcgradingpavingsolution.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the JC Grading &amp; Paving Solution live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="JC Grading &amp; Paving Solution">
-            <img class="pf-desk" src="assets/work/jc-grading-paving-desktop.jpg" alt="JC Grading &amp; Paving Solution website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/jc-grading-paving-mobile.jpg" alt="JC Grading &amp; Paving Solution website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">JC Grading &amp; Paving Solution</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Concrete, grading &amp; paving · South Bay, CA</div>
-            <p class="pf-desc">Website built around before/after project photos and fast estimate requests.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Before/after photos</li><li>Estimate requests</li></ul>
-            <span class="sr-only">Concrete Lead Capture</span>
-            <div class="pf-actions">
-              <a href="https://jcgradingpavingsolution.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="JC Grading &amp; Paving Solution">View Live Site ↗</a>
-            <a href="case-studies/jc-grading-paving" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="JC Grading &amp; Paving Solution">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="welding" data-name="Agave Welding" data-order="6">
-          <a class="pf-shot" href="https://agavewelding.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the Agave Welding live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="Agave Welding">
-            <img class="pf-desk" src="assets/work/agave-welding-desktop.jpg" alt="Agave Welding website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/agave-welding-mobile.jpg" alt="Agave Welding website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">Agave Welding</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Custom fabrication, gates &amp; structural welding · Seattle, WA</div>
-            <p class="pf-desc">Website built around a work portfolio and direct quote requests.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Work portfolio</li><li>Quote requests</li></ul>
-            <span class="sr-only">Welding SEO</span>
-            <div class="pf-actions">
-              <a href="https://agavewelding.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="Agave Welding">View Live Site ↗</a>
-            <a href="case-studies/agave-welding" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="Agave Welding">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="painting" data-name="Refined Painting" data-order="7">
-          <a class="pf-shot" href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer" aria-label="Open the Refined Painting live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="Refined Painting">
-            <img class="pf-desk" src="assets/work/refined-painting-desktop.jpg" alt="Refined Painting website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/refined-painting-mobile.jpg" alt="Refined Painting website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">Refined Painting</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Painting contractor · Seattle &amp; Eastside, WA</div>
-            <p class="pf-desc">Website built around project galleries, mobile-optimized video, lead capture enhancements, and local SEO for a Seattle and Eastside painting contractor.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Project galleries</li><li>Mobile video</li><li>Lead capture</li><li>Local search</li></ul>
-            <span class="sr-only">Painting SEO Lead Capture</span>
-            <div class="pf-actions">
-              <a href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="Refined Painting">View Live Site ↗</a>
-            <a href="case-studies/refined-painting" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="Refined Painting">Read case study →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pf reveal" data-row data-trade="roofing" data-name="JBA Roofing" data-order="8">
-          <a class="pf-shot" href="https://jbaroofpro.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the JBA Roofing live website" data-cta="work_card" data-cta-location="work_grid_image" data-cta-label="JBA Roofing">
-            <img class="pf-desk" src="assets/work/jba-roofing-desktop.jpg" alt="JBA Roofing website on desktop" width="1120" height="700" loading="lazy" decoding="async">
-            <span class="pf-phone"><img src="assets/work/jba-roofing-mobile.jpg" alt="JBA Roofing website on a phone" width="400" height="865" loading="lazy" decoding="async"></span>
-            <span class="pf-open" aria-hidden="true">Open live site ↗</span>
-          </a>
-          <div class="pf-body">
-            <div class="pf-top"><h2 class="pf-name">JBA Roofing</h2><span class="tag tag-live"><span class="live-dot live-dot-on-accent"></span>Live</span></div>
-            <div class="pf-meta">Roofing contractor · King, Snohomish &amp; Skagit Counties, WA</div>
-            <p class="pf-desc">Roofing website development with technical SEO improvements and service-area architecture for a contractor serving King, Snohomish, and Skagit Counties.</p>
-            <ul class="pf-built" aria-label="What the site is built around"><li>Website development</li><li>Technical SEO</li><li>Service-area architecture</li></ul>
-            <span class="sr-only">Roofing SEO Service Areas</span>
-            <div class="pf-actions">
-              <a href="https://jbaroofpro.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-cta="work_card" data-cta-location="work_grid" data-cta-label="JBA Roofing">View Live Site ↗</a>
-            <a href="case-studies/jba-roofing" class="pf-case" data-cta="case_study" data-cta-location="work_grid" data-cta-label="JBA Roofing">Read case study →</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="dir-empty" data-dir-empty style="display:none;">No websites match that search. <a href="demo">Get a free demo built for your trade →</a></div>
+<ol class="wk-list" data-wk-list>
+  <li class="wk" data-wk-item="roofing" style="--client:#6F9FC0">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="Seattle King Roofing preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/seattle-king-roofing" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>seattlekingroofing.com</span></span><picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/seattle-king-roofing-desktop-1120.webp" alt="" width="1120" height="700" fetchpriority="high" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-mobile-240.webp 240w, /assets/work/seattle-king-roofing-mobile.webp 400w" sizes="200px"><img src="/assets/work/seattle-king-roofing-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
     </div>
-    <div class="pf-band reveal">
-      <div>
-        <h2>Your company <em>next.</em></h2>
-        <p>Want to see a demo built for your specific trade and city? We build it around your real company, services, and market before you commit.</p>
-      </div>
-      <a href="demo" class="btn btn-accent" data-cta="demo" data-cta-location="work_band">Get My Free Demo →</a>
+    <div class="wk-copy">
+      <p class="wk-idx">01 · Roofing</p>
+      <h2 class="wk-name"><a href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="Seattle King Roofing">Seattle King Roofing</a></h2>
+      <p class="wk-meta">Based in Everett, WA · Serves King &amp; Snohomish Counties</p>
+      <p class="wk-desc">A roofing website for an Everett-based contractor serving King and Snohomish Counties, built around dedicated service pages, service areas, and a short inspection request.</p>
+      <ul class="wk-feats"><li>Two-step inspection form</li><li>A page per service</li><li>Service-area structure</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="Seattle King Roofing">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="Seattle King Roofing">Live site ↗</a></div>
     </div>
+  </li>
+  <li class="wk wk--flip" data-wk-item="painting" style="--client:#5CC2CD">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="Refined Painting preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/refined-painting" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>refinedpainting.co</span></span><picture><source type="image/webp" srcset="/assets/work/refined-painting-desktop-640.webp 640w, /assets/work/refined-painting-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/refined-painting-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/refined-painting-mobile-240.webp 240w, /assets/work/refined-painting-mobile.webp 400w" sizes="200px"><img src="/assets/work/refined-painting-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">02 · Painting</p>
+      <h2 class="wk-name"><a href="/case-studies/refined-painting" data-cta="case_study" data-cta-location="work_list" data-cta-label="Refined Painting">Refined Painting</a></h2>
+      <p class="wk-meta">Based in Seattle, WA · Serves Seattle &amp; the Eastside</p>
+      <p class="wk-desc">A painting website for a Seattle and Eastside contractor, built around project galleries, mobile-optimized video, lead capture, and local search.</p>
+      <ul class="wk-feats"><li>Video up front</li><li>Project galleries</li><li>A page per service</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/refined-painting" data-cta="case_study" data-cta-location="work_list" data-cta-label="Refined Painting">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="Refined Painting">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk" data-wk-item="painting" style="--client:#B9B98F">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="Golden Oak Painting preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/golden-oak-painting" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>goldenoakpainting.com</span></span><picture><source type="image/webp" srcset="/assets/work/golden-oak-painting-desktop-640.webp 640w, /assets/work/golden-oak-painting-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/golden-oak-painting-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/golden-oak-painting-mobile-240.webp 240w, /assets/work/golden-oak-painting-mobile.webp 400w" sizes="200px"><img src="/assets/work/golden-oak-painting-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">03 · Painting</p>
+      <h2 class="wk-name"><a href="/case-studies/golden-oak-painting" data-cta="case_study" data-cta-location="work_list" data-cta-label="Golden Oak Painting">Golden Oak Painting</a></h2>
+      <p class="wk-meta">Based in Bothell, WA · Serves Snohomish &amp; King County</p>
+      <p class="wk-desc">A painting website for a Bothell contractor serving Snohomish and King County, built around project photos, services, and free estimate requests.</p>
+      <ul class="wk-feats"><li>Call and estimate first</li><li>Estimate preview</li><li>Service area by city</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/golden-oak-painting" data-cta="case_study" data-cta-location="work_list" data-cta-label="Golden Oak Painting">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="Golden Oak Painting">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk wk--flip" data-wk-item="roofing" style="--client:#EFBF84">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="Highline Roofing WA preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/highline-roofing" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>highlineroofingwa.com</span></span><picture><source type="image/webp" srcset="/assets/work/highline-roofing-desktop-640.webp 640w, /assets/work/highline-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/highline-roofing-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/highline-roofing-mobile-240.webp 240w, /assets/work/highline-roofing-mobile.webp 400w" sizes="200px"><img src="/assets/work/highline-roofing-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">04 · Roofing</p>
+      <h2 class="wk-name"><a href="/case-studies/highline-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="Highline Roofing WA">Highline Roofing WA</a></h2>
+      <p class="wk-meta">Based in Everett, WA · Serves Snohomish County</p>
+      <p class="wk-desc">A roofing website for an Everett contractor serving Snohomish County, built around roof replacement, repair, storm damage response, and fast estimate requests.</p>
+      <ul class="wk-feats"><li>Estimate request first</li><li>Services spelled out</li><li>Before and after</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/highline-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="Highline Roofing WA">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://www.highlineroofingwa.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="Highline Roofing WA">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk" data-wk-item="roofing" style="--client:#C9A86A">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="JBA Roofing preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/jba-roofing" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>jbaroofpro.com</span></span><picture><source type="image/webp" srcset="/assets/work/jba-roofing-desktop-640.webp 640w, /assets/work/jba-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/jba-roofing-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/jba-roofing-mobile-240.webp 240w, /assets/work/jba-roofing-mobile.webp 400w" sizes="200px"><img src="/assets/work/jba-roofing-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">05 · Roofing</p>
+      <h2 class="wk-name"><a href="/case-studies/jba-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="JBA Roofing">JBA Roofing</a></h2>
+      <p class="wk-meta">Northwest Washington · Serves King, Snohomish &amp; Skagit Counties</p>
+      <p class="wk-desc">Website development, technical SEO improvements, and service-area architecture for a roofing contractor serving King, Snohomish, and Skagit Counties.</p>
+      <ul class="wk-feats"><li>A page per service</li><li>Service-area architecture</li><li>Technical SEO</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/jba-roofing" data-cta="case_study" data-cta-location="work_list" data-cta-label="JBA Roofing">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://jbaroofpro.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="JBA Roofing">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk wk--flip" data-wk-item="landscaping" style="--client:#C49A3E">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="DGO Green preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/dgo-green" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>DGO Green Landscaping</span></span><picture><source type="image/webp" srcset="/assets/work/dgo-green-desktop-640.webp 640w, /assets/work/dgo-green-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/dgo-green-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/dgo-green-mobile-240.webp 240w, /assets/work/dgo-green-mobile.webp 400w" sizes="200px"><img src="/assets/work/dgo-green-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">06 · Landscaping</p>
+      <h2 class="wk-name"><a href="/case-studies/dgo-green" data-cta="case_study" data-cta-location="work_list" data-cta-label="DGO Green">DGO Green</a></h2>
+      <p class="wk-meta">Based in Snohomish County, WA · Serves Snohomish County</p>
+      <p class="wk-desc">A one-page landscaping website for a family-owned Snohomish County company, built around its services, an estimate form in the first screen, and click-to-call.</p>
+      <ul class="wk-feats"><li>Estimate form in the first screen</li><li>Call button in the header</li><li>Services in one place</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/dgo-green" data-cta="case_study" data-cta-location="work_list" data-cta-label="DGO Green">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://contractorarsenal.github.io/DGOGREEN/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="DGO Green">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk" data-wk-item="concrete" style="--client:#C98A6B">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="JC Grading &amp; Paving Solution preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/jc-grading-paving" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>jcgradingpavingsolution.com</span></span><picture><source type="image/webp" srcset="/assets/work/jc-grading-paving-desktop-640.webp 640w, /assets/work/jc-grading-paving-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/jc-grading-paving-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/jc-grading-paving-mobile-240.webp 240w, /assets/work/jc-grading-paving-mobile.webp 400w" sizes="200px"><img src="/assets/work/jc-grading-paving-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">07 · Concrete, grading &amp; paving</p>
+      <h2 class="wk-name"><a href="/case-studies/jc-grading-paving" data-cta="case_study" data-cta-location="work_list" data-cta-label="JC Grading &amp; Paving Solution">JC Grading &amp; Paving Solution</a></h2>
+      <p class="wk-meta">Based in South Bay, CA · Serves South Bay &amp; Peninsula, CA</p>
+      <p class="wk-desc">A website for a South Bay, California grading, paving, and concrete contractor, built around project work, eight service categories, and estimate requests.</p>
+      <ul class="wk-feats"><li>Estimate request everywhere</li><li>Eight services in a grid</li><li>Job-site footage</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/jc-grading-paving" data-cta="case_study" data-cta-location="work_list" data-cta-label="JC Grading &amp; Paving Solution">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://jcgradingpavingsolution.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="JC Grading &amp; Paving Solution">Live site ↗</a></div>
+    </div>
+  </li>
+  <li class="wk wk--flip" data-wk-item="welding" style="--client:#E3CEAA">
+    <div class="wk-media dev dev--toggle" data-dev data-view="desktop">
+      <div class="dev-switch" role="group" aria-label="Agave Welding preview size"><button type="button" aria-pressed="true" data-dev-btn="desktop">Desktop</button><button type="button" aria-pressed="false" data-dev-btn="mobile">Mobile</button></div>
+      <a class="dev-stage" href="/case-studies/agave-welding" tabindex="-1" aria-hidden="true">
+        <span class="dev-desk"><span class="dev-bar"><i></i><i></i><i></i><span>agavewelding.com</span></span><picture><source type="image/webp" srcset="/assets/work/agave-welding-desktop-640.webp 640w, /assets/work/agave-welding-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 720px"><img src="/assets/work/agave-welding-desktop-1120.webp" alt="" width="1120" height="700" loading="lazy" decoding="async"></picture></span>
+        <span class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/agave-welding-mobile-240.webp 240w, /assets/work/agave-welding-mobile.webp 400w" sizes="200px"><img src="/assets/work/agave-welding-mobile.webp" alt="" width="400" height="865" loading="lazy" decoding="async"></picture></span>
+      </a>
+    </div>
+    <div class="wk-copy">
+      <p class="wk-idx">08 · Welding &amp; fabrication</p>
+      <h2 class="wk-name"><a href="/case-studies/agave-welding" data-cta="case_study" data-cta-location="work_list" data-cta-label="Agave Welding">Agave Welding</a></h2>
+      <p class="wk-meta">Based in Seattle, WA · Serves Seattle &amp; the Puget Sound</p>
+      <p class="wk-desc">A website for a Seattle welding and fabrication contractor serving the Puget Sound, built around a work portfolio, six services, location pages, and direct quote requests.</p>
+      <ul class="wk-feats"><li>Quote request first</li><li>Six services</li><li>Location pages</li></ul>
+      <div class="wk-links"><a class="btn btn-primary" href="/case-studies/agave-welding" data-cta="case_study" data-cta-location="work_list" data-cta-label="Agave Welding">View case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://agavewelding.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="work_list" data-cta-label="Agave Welding">Live site ↗</a></div>
+    </div>
+  </li>
+</ol>
+<!-- /CA:GEN work -->
   </div>
 </section>
 
-<section class="final-cta">
+<section class="close" data-light aria-labelledby="close-title">
   <div class="wrap">
-    <h2 class="h-display on-dark">Your site could be<br><em>next.</em></h2>
-    <p class="h-sub on-dark center">Get a free custom demo built for your trade and city. See exactly what your site will look like before you commit.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Let's build <em>yours.</em></h2>
+    <p>Tell us about your company and we will build a free demo around your real services, trade and market. You see it before you commit.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="work_close">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/services" class="btn btn-ghost-dark" data-cta="services" data-cta-location="work_close">Explore Services</a>
     </div>
   </div>
 </section>
-
 </main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="work_mobile_bar">Get My Free Demo</a>
+</div>
 
 <!-- CA:FOOTER -->
 <footer class="footer">
@@ -441,14 +380,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>
-<script>
-(function(){
-  var grid=document.querySelector('[data-pf-grid]');if(!grid)return;
-  function swap(){grid.classList.remove('is-swap');void grid.offsetWidth;grid.classList.add('is-swap');}
-  document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',swap);});
-  var s=document.querySelector('[data-dir-sort]');if(s)s.addEventListener('change',swap);
-})();
-</script>
 <script>
 (function(){
   document.addEventListener('click',function(e){

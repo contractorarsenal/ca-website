@@ -352,8 +352,9 @@ html:not(.js) .faq-a{max-height:none;}
 .lib-row[hidden],.lib-cat[hidden]{display:none;}
 
 /* ── work list ── */
-.wk-filter{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:clamp(2.5rem,5vw,4rem);}
+.wk-filter{flex-wrap:wrap;gap:.45rem;margin-bottom:clamp(2.5rem,5vw,4rem);}
 .wk-filter:not([hidden]){display:flex;}
+.wk-filter[hidden]{display:none;}
 .wk-filter button{font:700 .85rem/1 var(--sans);padding:.7rem 1rem;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-soft);cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
 .wk-filter button span{color:var(--faint);margin-left:.25rem;}
 .wk-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
