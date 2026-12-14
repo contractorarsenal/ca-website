@@ -31,137 +31,85 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-.page-hero .h-sub{margin:1rem auto 0;max-width:620px;}
-.honesty-list{display:flex;flex-direction:column;gap:.85rem;}
-.honesty-list li{display:flex;gap:.75rem;font-size:.92rem;color:var(--ink-soft);line-height:1.6;}
-.honesty-list li::before{content:'';width:8px;height:2px;background:var(--faint);margin-top:.55rem;flex-shrink:0;}
+/* Google Business page */
+.gb-demo{position:relative;}
+.gb-demo .illus-tag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.9);}
+.gb-map{display:block;width:100%;height:auto;border:1px solid var(--ink);border-radius:var(--r-lg);background:#EEF0EC;}
+.gb-map .road{stroke:#fff;stroke-width:7;fill:none;stroke-linecap:round;}
+.gb-map .road-s{stroke:#fff;stroke-width:3.5;fill:none;}
+.gb-map .water{fill:#C9DCE6;}
+.gb-map .area{fill:rgba(217,39,39,.12);stroke:#D92727;stroke-width:2;stroke-dasharray:7 5;}
+.gb-map .dot{fill:#121212;}
+.gb-map .lbl{font:700 13px Inter,system-ui,sans-serif;fill:#121212;}
+.gb-map .lbl-s{font:600 10px Inter,system-ui,sans-serif;fill:#D92727;letter-spacing:.06em;}
+html.js .gb-demo[data-rv] .area{stroke-dashoffset:300;}
+html.js .gb-demo.is-in .area{animation:gbDraw 1.6s var(--ease-out) forwards;}
+@keyframes gbDraw{to{stroke-dashoffset:0;}}
+.gb-card{position:relative;margin:-22% 0 0 auto;width:min(82%,340px);background:#fff;border:1px solid var(--ink);border-radius:var(--r-lg);padding:1.1rem 1.2rem;box-shadow:0 30px 50px -30px rgba(0,0,0,.45);font-size:.85rem;}
+.gb-card h3{font-size:1.15rem;font-weight:800;color:var(--ink);}
+.gb-card-cat{color:var(--muted);font-size:.8rem;margin-bottom:.7rem;}
+.gb-card dl{display:grid;grid-template-columns:5.2rem 1fr;gap:.35rem .5rem;}
+.gb-card dt{font-weight:700;color:var(--muted);font-size:.76rem;}
+.gb-card dd{color:var(--ink);}
+.gb-btns{display:flex;gap:.4rem;margin-top:.9rem;}
+.gb-btns span{flex:1;text-align:center;font-weight:700;font-size:.75rem;padding:.5rem .3rem;border:1px solid var(--border);border-radius:var(--r-pill);color:#1a3fa8;}
+.gb-card-note{margin-top:.75rem;font-size:.72rem;color:var(--muted);}
 
-/* SEARCH -> SEO -> QUESTION -> AEO -> AI -> GEO journey visual */
-.journey-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch;margin:2.5rem 0;}
-.journey-node{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;}
-.journey-label{display:inline-block;font-family:var(--display);font-weight:800;font-size:.78rem;letter-spacing:.06em;color:#fff;background:var(--accent);padding:.25rem .6rem;border-radius:var(--r-sm);margin-bottom:.9rem;}
-.journey-action{font-family:monospace;font-size:.84rem;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.55rem .75rem;margin-bottom:.75rem;}
-.journey-desc{font-size:.84rem;color:var(--muted);line-height:1.55;}
-.journey-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--border);padding:0 .35rem;}
-@media(max-width:860px){
-  .journey-strip{grid-template-columns:1fr;gap:1rem;}
-  .journey-arrow{transform:rotate(90deg);padding:.1rem 0;}
-}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;}
+.vs-col{padding:clamp(1.4rem,3vw,2rem);background:var(--surface);}
+.vs-col + .vs-col{border-left:1px solid var(--ink);background:var(--ink);color:#fff;}
+.vs-col h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.8rem;line-height:1;margin-bottom:1rem;}
+.vs-col ul{list-style:none;}
+.vs-col li{padding:.7rem 0;border-top:1px solid var(--border);font-size:.95rem;}
+.vs-col + .vs-col li{border-color:var(--border-inv);color:#e2e2e2;}
 
-.concept-block{padding:2.5rem 0;border-top:1px solid var(--border-soft);}
-.concept-block:first-of-type{border-top:none;padding-top:0;}
-.concept-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.9rem;}
-.concept-tag{font-family:var(--display);font-weight:800;font-size:.82rem;letter-spacing:.05em;color:#fff;background:var(--ink);padding:.3rem .65rem;border-radius:var(--r-sm);flex-shrink:0;}
-.concept-head h3{font-family:var(--display);font-weight:700;font-size:1.5rem;text-transform:uppercase;color:var(--ink);}
-.concept-def{font-size:.98rem;color:var(--ink-soft);line-height:1.65;max-width:680px;margin-bottom:1.4rem;}
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.25rem;}
-.concept-label{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:.6rem;}
-.concept-examples{display:flex;flex-direction:column;gap:.5rem;}
-.concept-example{font-family:monospace;font-size:.82rem;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.5rem .7rem;}
-.concept-work ul{display:flex;flex-direction:column;gap:.4rem;}
-.concept-work li{display:flex;align-items:flex-start;gap:.55rem;font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
-.concept-work li::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;margin-top:.4rem;flex-shrink:0;}
-.concept-honest{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:var(--r-md);padding:.9rem 1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
-.concept-honest strong{color:var(--ink);}
-.concept-more{display:inline-block;margin-top:1rem;font-size:.86rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-@media(max-width:700px){.concept-grid{grid-template-columns:1fr;gap:1.25rem;}}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.six > div{background:var(--surface);padding:1.4rem;}
+.six b{font-family:var(--display);font-weight:800;color:var(--accent);letter-spacing:.06em;}
+.six h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.5rem;margin:.4rem 0 .5rem;}
+.six p{font-size:.9rem;line-height:1.55;color:var(--ink-soft);}
 
-/* SEARCH VISIBILITY 2.0: AI answer illustration + Google Business */
-.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center;}
-.ai-needs{list-style:none;padding:0;margin:1.75rem 0 0;display:flex;flex-direction:column;gap:.85rem;}
-.ai-needs li{position:relative;padding-left:1.3rem;font-size:.95rem;line-height:1.55;color:var(--muted-inv);}
-.ai-needs li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--accent);}
-.ai-needs b{color:#fff;}
-.ai-demo{background:#161616;border:1px solid var(--border-inv);border-radius:var(--r-lg);padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;}
-.ai-tag,.gb-tag{align-self:flex-start;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:var(--r-sm);padding:.28rem .5rem;}
-.ai-tag{color:var(--muted-inv);border:1px solid var(--border-inv);}
-.ai-demo span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem;}
-.ai-q{background:#222;border-radius:var(--r-md);padding:1rem 1.1rem;font-size:1rem;line-height:1.5;color:#fff;font-weight:600;}
-.ai-chips{display:flex;flex-wrap:wrap;gap:.4rem;}
-.ai-chips i{font-style:normal;font-size:.76rem;font-weight:600;color:var(--ink-inv);border:1px solid var(--border-inv);border-radius:var(--r-pill);padding:.32rem .7rem;opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);}
-.ai-demo.visible .ai-chips i{opacity:1;transform:none;}
-.ai-chips i:nth-child(2){transition-delay:.15s;}.ai-chips i:nth-child(3){transition-delay:.3s;}.ai-chips i:nth-child(4){transition-delay:.45s;}.ai-chips i:nth-child(5){transition-delay:.6s;}
-.ai-a{border-top:1px solid var(--border-inv);padding-top:1.1rem;}
-.ai-lines{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.9rem;}
-.ai-lines b{display:block;height:9px;border-radius:2px;background:rgba(255,255,255,.16);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out);}
-.ai-lines b:nth-child(1){width:92%;transition-delay:.8s;}.ai-lines b:nth-child(2){width:78%;transition-delay:.95s;}.ai-lines b:nth-child(3){width:86%;transition-delay:1.1s;}.ai-lines b:nth-child(4){width:54%;transition-delay:1.25s;}
-.ai-demo.visible .ai-lines b{transform:scaleX(1);}
-.ai-a p{font-size:.84rem;line-height:1.55;color:var(--muted-inv);}
-.gb-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2rem;align-items:start;}
-.gb-card{border:1.5px solid var(--ink);border-radius:var(--r-lg);padding:1.5rem;background:var(--surface);box-shadow:0 22px 50px -34px rgba(0,0,0,.4);}
-.gb-tag{color:var(--muted);border:1px solid var(--border);margin-bottom:1rem;display:inline-block;}
-.gb-name{font-family:var(--display);font-weight:800;font-size:1.7rem;text-transform:uppercase;line-height:1;color:var(--ink);}
-.gb-cat{font-size:.86rem;font-weight:700;color:var(--accent-deep);margin-top:.35rem;}
-.gb-rows{margin:1.1rem 0 0;border-top:1px solid var(--border-soft);}
-.gb-rows div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--border-soft);font-size:.84rem;}
-.gb-rows dt{color:var(--muted);font-weight:600;flex-shrink:0;}
-.gb-rows dd{margin:0;color:var(--ink);font-weight:600;text-align:right;}
-.gb-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1.1rem;}
-.gb-photos span{aspect-ratio:1;border-radius:var(--r-sm);background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface-3) 6px 12px);border:1px solid var(--border-soft);}
-.gb-photos-label{margin-top:.5rem;font-size:.74rem;color:var(--muted);}
-.gb-items{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.gb-item{padding:1.35rem 1.4rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .2s;}
-.gb-item:nth-child(2n){border-right:0;}
-.gb-item:nth-last-child(-n+2){border-bottom:0;}
-.gb-item:hover{background:var(--surface-2);}
-.gb-item .idx{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:var(--accent);}
-.gb-item h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05;margin:.35rem 0 .45rem;color:var(--ink);}
-.gb-item p{font-size:.87rem;line-height:1.55;color:var(--ink-soft);}
-.gb-how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem;margin-top:2rem;padding:1.6rem 1.75rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 var(--r-lg) var(--r-lg) 0;}
-.gb-how h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;margin-bottom:.6rem;color:var(--ink);}
-.gb-how p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);}
-.gb-links{display:flex;flex-direction:column;gap:.7rem;justify-content:center;}
-.gb-links a{font-size:.9rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);align-self:flex-start;}
-html:not(.js-motion) .ai-chips i{opacity:1;transform:none;}
-html:not(.js-motion) .ai-lines b{transform:scaleX(1);}
-@media(max-width:900px){.ai-grid,.gb-grid,.gb-how{grid-template-columns:1fr;gap:1.75rem;}}
-@media(max-width:520px){.gb-items{grid-template-columns:1fr;}.gb-item{border-right:0;border-bottom:1px solid var(--border) !important;}.gb-item:last-child{border-bottom:0 !important;}.gb-rows div{flex-direction:column;gap:.15rem;}.gb-rows dd{text-align:left;}}
-@media(prefers-reduced-motion:reduce){.ai-chips i,.ai-lines b{transition:none;opacity:1;transform:none;}.ai-lines b{transform:scaleX(1);}}
+.rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 1.5rem;}
+.rank div{border-top:3px solid var(--red-hi);padding-top:.9rem;}
+.rank strong{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1;color:#fff;}
+.rank span{font-size:.88rem;color:#bdbdbd;}
+.guide-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem;}
+.guide-links a{font-weight:700;font-size:.88rem;padding:.65rem 1rem;border:1px solid var(--border-inv);border-radius:var(--r-md);color:#fff;}
+.guide-links a:hover{border-color:var(--red-hi);color:var(--red-hi);}
+@media(max-width:1000px){.six{grid-template-columns:1fr 1fr;}}
+@media(max-width:720px){.vs{grid-template-columns:1fr;}.vs-col + .vs-col{border-left:0;border-top:1px solid var(--ink);}.six,.rank{grid-template-columns:1fr;}.gb-card{margin:-10% auto 0;width:92%;}}
+@media(prefers-reduced-motion:reduce){html.js .gb-demo[data-rv] .area{stroke-dashoffset:0;animation:none;}}
 
-/* SERVICE PAGES: shared components */
-.sv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:start;}
-.sv-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem;}
-.sv-list li{position:relative;padding-left:1.35rem;font-size:.96rem;line-height:1.6;color:var(--ink-soft);}
-.sv-list li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent);}
-.sv-list b{color:var(--ink);}
-.on-dark .sv-list li{color:var(--muted-inv);}.on-dark .sv-list b{color:#fff;}
-.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.sv-cell{padding:1.5rem 1.45rem 1.6rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0;transition:background .2s;}
-.sv-cell:hover{background:var(--surface-2);}
-.sv-cell .idx{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:var(--accent);}
-.sv-cell h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05;margin:.4rem 0 .5rem;color:var(--ink);}
-.sv-cell p{font-size:.88rem;line-height:1.58;color:var(--ink-soft);}
-.sv-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
-.sv-ex-card{border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.35rem 1.4rem 1.5rem;background:var(--surface);}
-.sv-ex-tag{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
-.sv-ex-q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.5;color:var(--ink);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.7rem .8rem;margin:.6rem 0 .9rem;}
-.sv-ex-card p{font-size:.88rem;line-height:1.58;color:var(--ink-soft);}
-.sv-ex-card p b{color:var(--ink);}
-.sv-proof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.sv-proof-shot{display:block;background:#161616;border-right:1px solid var(--border-soft);overflow:hidden;}
-.sv-proof-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease-out);}
-.sv-proof:hover .sv-proof-shot img{transform:scale(1.03);}
-.sv-proof-body{padding:2rem 2.1rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;}
-.sv-proof-kicker{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.sv-proof-body h3{font-family:var(--display);font-weight:800;font-size:1.9rem;text-transform:uppercase;line-height:1;color:var(--ink);}
-.sv-proof-body p{font-size:.94rem;line-height:1.62;color:var(--ink-soft);}
-.sv-proof-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:.3rem;}
-.sv-proof-links a{font-size:.86rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-.sv-note{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 var(--r-lg) var(--r-lg) 0;padding:1.4rem 1.6rem;font-size:.94rem;line-height:1.65;color:var(--ink-soft);}
-.sv-note strong{color:var(--ink);}
-.sv-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}
-.sv-rel{display:block;border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.2rem 1.25rem 1.3rem;background:var(--surface);transition:border-color .2s,transform .25s var(--ease-out);}
-.sv-rel:hover{border-color:var(--ink);transform:translateY(-3px);}
-.sv-rel span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.sv-rel b{display:block;font-family:var(--display);font-weight:800;font-size:1.2rem;text-transform:uppercase;line-height:1.05;color:var(--ink);margin:.35rem 0 .4rem;}
-.sv-rel i{display:block;font-style:normal;font-size:.84rem;line-height:1.5;color:var(--ink-soft);}
-.sv-cmp{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;}
-.sv-cmp > div{padding:1.6rem 1.7rem;}
-.sv-cmp > div:first-child{border-right:1px solid var(--border);background:var(--surface-2);}
-.sv-cmp h3{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--ink);margin-bottom:.9rem;}
-@media(max-width:900px){.sv-split,.sv-proof{grid-template-columns:1fr;gap:1.75rem;}.sv-proof{gap:0;}.sv-proof-shot{border-right:0;border-bottom:1px solid var(--border-soft);}.sv-grid,.sv-ex{grid-template-columns:1fr 1fr;}.sv-related{grid-template-columns:1fr 1fr;}.sv-proof-body{padding:1.5rem;}}
-@media(max-width:560px){.sv-grid,.sv-ex,.sv-cmp{grid-template-columns:1fr;}.sv-cmp > div:first-child{border-right:0;border-bottom:1px solid var(--border);}.sv-related{grid-template-columns:1fr;}}
-@media(prefers-reduced-motion:reduce){.sv-rel,.sv-proof-shot img,.sv-cell{transition:none;}.sv-rel:hover{transform:none;}.sv-proof:hover .sv-proof-shot img{transform:none;}}
+/* related services */
+.rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}
+.rel-card{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.4rem 1.3rem 3.2rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);transition:border-color .25s,transform .4s var(--ease-out);}
+.rel-eye{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+.rel-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.45rem;line-height:1;color:var(--ink);}
+.rel-desc{font-size:.88rem;line-height:1.5;color:var(--ink-soft);}
+.rel-go{position:absolute;left:1.3rem;bottom:1.1rem;color:var(--ink);transition:transform .3s var(--ease-out),color .2s;}
+.rel-go svg{width:18px;height:18px;}
+.rel-card:hover{border-color:var(--ink);transform:translateY(-3px);}
+.rel-card:hover .rel-go{color:var(--accent);transform:translateX(4px);}
+/* shared bits for these pages */
+.no-promise{margin-top:2rem;padding:1.1rem 1.3rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:var(--r-md);font-size:.92rem;line-height:1.6;color:var(--ink-soft);}
+.no-promise strong{color:var(--ink);}
+.sec--dark .no-promise{background:rgba(255,255,255,.04);color:#cfcfcf;}
+.sec--dark .no-promise strong{color:#fff;}
+.real-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;}
+.real-split h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,4vw,3.2rem);line-height:.9;margin:.5rem 0 .9rem;}
+.real-split p{color:var(--ink-soft);line-height:1.65;}
+.real-meta{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+.real-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+.ilist{list-style:none;border-top:1px solid var(--ink);}
+.ilist li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:.75rem;padding:1.05rem 0;border-bottom:var(--rule);font-size:.98rem;line-height:1.55;color:var(--ink-soft);}
+.ilist li::before{content:'';width:10px;height:10px;margin-top:.45rem;border:2px solid var(--accent);border-radius:50%;}
+.ilist strong{color:var(--ink);}
+.sec--dark .ilist{border-color:var(--border-inv);}
+.sec--dark .ilist li{border-color:var(--border-inv);color:#cfcfcf;}
+.sec--dark .ilist strong{color:#fff;}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
+@media(max-width:1000px){.rel-grid{grid-template-columns:1fr 1fr;}.real-split,.two{grid-template-columns:1fr;}}
+@media(max-width:560px){.rel-grid{grid-template-columns:1fr;}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I still need a website if I have a Google Business Profile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The profile gets you seen in the map results. The website is where a customer checks your services, your work, and your service area before calling. They do different jobs."}}, {"@type": "Question", "name": "Should I show my address on my profile?", "acceptedAnswer": {"@type": "Answer", "text": "Only if customers come to that location and it is staffed during your stated hours. Google's guidelines say a business that goes to its customers should remove the address and list service areas instead."}}, {"@type": "Question", "name": "How many service areas can I list?", "acceptedAnswer": {"@type": "Answer", "text": "Google allows up to 20, set by city or postal code, and says the whole area should stay within about two hours of driving from where you are based. You cannot set a radius."}}, {"@type": "Question", "name": "Can you guarantee I show up in the map results?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google says there is no way to request or pay for a better local ranking. Anyone promising a map position is promising something Google says does not exist."}}, {"@type": "Question", "name": "What does Contractor Arsenal do with my profile?", "acceptedAnswer": {"@type": "Answer", "text": "We build your website to agree with it: the same business name, phone number, services, and service areas, on pages search systems can read. Tell us about your profile when you request your demo."}}]}
@@ -232,203 +180,209 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Google Business</div>
-    <h1 class="h-display center">Google Business<br>for <em>contractors.</em></h1>
-    <p class="h-sub center">When a homeowner searches "roofer near me," the map results often show before any website. Your Google Business Profile is what appears there. We build your website so the profile and the site say the same thing.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
-      <a href="demo" class="btn btn-primary" data-cta="demo" data-cta-location="gb_hero">Get My Free Demo</a>
-      <a href="resources/why-contractor-not-showing-on-google-maps" class="btn btn-outline" data-cta="secondary" data-cta-location="gb_hero">Not Showing on Maps?</a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head" style="max-width:700px;">
-      <div class="eyebrow">What It Is</div>
-      <h2 class="h-display h-section">A free listing Google controls,<br>and a website you own.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">A Google Business Profile is the box with your name, phone number, hours, reviews, and photos that shows in Google Search and Maps. It is not your website, and it does not replace one.</p>
-    </div>
-    <div class="sv-cmp reveal">
-      <div><h3>Your Google profile</h3><ul class="sv-list"><li>Shows in the map results</li><li>Reviews, hours, and a call button at a glance</li><li>Lives on Google, under Google's rules</li><li>Short by design, with no room for detail</li></ul></div>
-      <div><h3>Your website</h3><ul class="sv-list"><li>Explains each service in depth</li><li>Shows your real project work</li><li>Yours to control, with no outside rules on layout</li><li>Where the customer decides to call</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
-  <div class="wrap sv-split">
+<header class="ph" data-light>
+  <div class="wrap ph-split">
     <div>
-      <div class="eyebrow">The Problem</div>
-      <h2 class="h-display h-section">Set up once. Never looked at again.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">Most contractor profiles were created years ago and left alone. Meanwhile the services changed, the phone number changed, or the website now says something different. Google and customers both notice when the two disagree.</p>
+      <p class="eyebrow">Google Business</p>
+      <h1 class="ph-title">Google Business <em>for contractors.</em></h1>
+      <p class="ph-sub">When a homeowner searches "roofer near me," the map results often show before any website. Your Google Business Profile is what appears there. We build your website so the profile and the site say the same thing.</p>
+    <div class="hero-actions ph-actions">
+      <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="gb_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/resources/why-contractor-not-showing-on-google-maps" class="btn btn-outline" data-cta="secondary" data-cta-location="gb_hero">Not Showing on Maps?</a>
     </div>
-    <ul class="sv-list reveal">
-      <li><b>The profile lists services the website never mentions,</b> or the other way around.</li>
-      <li><b>A broad category</b> like "Contractor" where a specific one would fit.</li>
-      <li><b>A home address on display</b> for a business that goes to its customers.</li>
-      <li><b>Old hours, an old phone number,</b> or reviews nobody replied to.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head" style="max-width:700px;">
-      <div class="eyebrow">What Matters On a Profile</div>
-      <h2 class="h-display h-section">Six things worth getting right.</h2>
     </div>
-    <div class="gb-grid">
-      <div class="gb-card reveal" aria-label="Example of a Google Business Profile">
-        <div class="gb-tag">Example profile · sample business</div>
-        <div class="gb-name">Sample Roofing Co.</div>
-        <div class="gb-cat">Roofing contractor</div>
-        <dl class="gb-rows">
-          <div><dt>Service area</dt><dd>Everett · Lynnwood · Bothell</dd></div>
-          <div><dt>Hours</dt><dd>Mon to Fri, 7 AM to 5 PM</dd></div>
-          <div><dt>Phone</dt><dd>(425) 555-0100</dd></div>
-          <div><dt>Services</dt><dd>Roof repair · Roof replacement · Inspections</dd></div>
-          <div><dt>Reviews</dt><dd>Your real customer reviews</dd></div>
+    <div class="gb-demo" data-rv aria-label="Illustration of a service-area map and a sample Google Business Profile">
+      <span class="illus-tag">Illustration · sample business</span>
+      <svg class="gb-map" viewBox="0 0 420 320" aria-hidden="true">
+        <path class="water" d="M0 0h70c-10 40 10 70-5 110s-20 90-10 130 0 80 0 80H0z"/>
+        <path class="road" d="M110 0c10 80 20 170 15 320"/>
+        <path class="road" d="M0 210c140-20 260-10 420-40"/>
+        <path class="road-s" d="M200 0c-10 90 30 160 120 320"/>
+        <path class="road-s" d="M90 100c90 10 200 0 330 25"/>
+        <path class="area" d="M95 40c80-30 190-20 250 20 40 40 30 130-5 190-60 50-170 55-230 20-40-40-55-170-15-230z"/>
+        <circle class="dot" cx="170" cy="78" r="6"/><text class="lbl" x="182" y="83">Everett</text>
+        <circle class="dot" cx="140" cy="190" r="6"/><text class="lbl" x="152" y="195">Lynnwood</text>
+        <circle class="dot" cx="268" cy="214" r="6"/><text class="lbl" x="280" y="219">Bothell</text>
+        <text class="lbl-s" x="230" y="128">SERVICE AREA</text>
+      </svg>
+      <div class="gb-card">
+        <h3>Sample Roofing Co.</h3>
+        <p class="gb-card-cat">Roofing contractor</p>
+        <dl>
+          <dt>Service area</dt><dd>Everett · Lynnwood · Bothell</dd>
+          <dt>Hours</dt><dd>Mon to Fri, 7 AM to 5 PM</dd>
+          <dt>Phone</dt><dd>(425) 555-0100</dd>
+          <dt>Services</dt><dd>Roof repair · Roof replacement · Inspections</dd>
+          <dt>Reviews</dt><dd>Your real customer reviews</dd>
+          <dt>Photos</dt><dd>Your own finished jobs</dd>
         </dl>
-        <div class="gb-photos" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="gb-photos-label">Photos of your own finished jobs</div>
-      </div>
-      <div class="gb-items reveal">
-        <div class="gb-item"><span class="idx">01</span><h3>Category</h3><p>The primary category tells Google what kind of business you are. Google says to use as few as possible and pick the most specific one that is true.</p></div>
-        <div class="gb-item"><span class="idx">02</span><h3>Services</h3><p>The services on your profile should use the same names as the service pages on your website.</p></div>
-        <div class="gb-item"><span class="idx">03</span><h3>Service areas</h3><p>If you go to the customer, you list the cities or postal codes you serve instead of showing an address. Up to 20 areas.</p></div>
-        <div class="gb-item"><span class="idx">04</span><h3>Reviews</h3><p>Google counts reviews toward how well known you are. Ask after every good job and reply to each one in your own words.</p></div>
-        <div class="gb-item"><span class="idx">05</span><h3>Photos</h3><p>Real photos of your crew and finished work. Homeowners can tell stock photos from the real thing.</p></div>
-        <div class="gb-item"><span class="idx">06</span><h3>Consistency</h3><p>Name, phone, hours, and services should read the same on your profile and on your site.</p></div>
+        <div class="gb-btns" aria-hidden="true"><span>Website</span><span>Call</span><span>Directions</span></div>
+        <p class="gb-card-note">No street address shown: a business that goes to its customers lists the areas it serves.</p>
       </div>
     </div>
-    <div class="gb-how reveal">
-      <div>
-        <h3>How Google picks who shows up locally</h3>
-        <p>Google says local results come down mainly to three things: <strong>relevance</strong> (do you match the search), <strong>distance</strong> (how close you are to the person searching), and <strong>prominence</strong> (how well known you are, including reviews). It also says there is no way to request or pay for a better local ranking, so no one can promise you a spot on the map.</p>
-      </div>
-      <div class="gb-links">
-        <a href="resources/why-contractor-not-showing-on-google-maps" data-cta="resource" data-cta-location="seo_google_business">Not showing up on Google Maps? →</a>
-        <a href="resources/google-business-profile-optimization" data-cta="resource" data-cta-location="seo_google_business">How to set up your profile →</a>
-        <a href="resources/local-contractor-ranking" data-cta="resource" data-cta-location="seo_google_business">How local ranking works →</a>
-        <a href="resources/website-vs-google-business" data-cta="resource" data-cta-location="seo_google_business">Website vs. profile: why both →</a>
-      </div>
+  </div>
+</header>
+
+<section class="sec" aria-labelledby="is-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">What it is</p><h2 class="sec-title" id="is-title">A free listing Google controls, <em>and a website you own.</em></h2><p class="sec-sub">A Google Business Profile is the box with your name, phone number, hours, reviews and photos that shows in Google Search and Maps. It is not your website, and it does not replace one.</p></div>
+    <div class="vs" data-rv>
+      <div class="vs-col"><h3>Your Google profile</h3><ul><li>Shows in the map results</li><li>Reviews, hours and a call button at a glance</li><li>Lives on Google, under Google's rules</li><li>Short by design, with no room for detail</li></ul></div>
+      <div class="vs-col"><h3>Your website</h3><ul><li>Explains each service in depth</li><li>Shows your real project work</li><li>Yours to control, with no outside rules on layout</li><li>Where the customer decides to call</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="on-dark">
-  <div class="wrap sv-split">
-    <div>
-      <div class="eyebrow on-dark">Common Mistakes</div>
-      <h2 class="h-display on-dark h-section">What gets a profile ignored, or suspended.</h2>
-      <p class="h-sub on-dark" style="margin-top:1.1rem;">These come straight from Google's guidelines for representing a business. Most are attempts to look bigger or closer than you are.</p>
-    </div>
-    <ul class="sv-list reveal">
-      <li><b>Keywords or a city in the business name.</b> The name should be your real-world name, as it appears on your trucks and paperwork.</li>
-      <li><b>A virtual office or P.O. box as the address.</b> These are not eligible.</li>
-      <li><b>More than one profile for the same business.</b> A service-area business gets one profile for its whole area.</li>
-      <li><b>Using categories as keywords.</b> Categories describe what the business is, not everything it offers.</li>
-      <li><b>Leaving verification unfinished.</b> An unverified profile cannot be edited or managed.</li>
+<section class="sec sec--tint" aria-labelledby="prob-title">
+  <div class="wrap two">
+    <div class="sec-head"><p class="eyebrow">The problem</p><h2 class="sec-title" id="prob-title">Set up once. <em>Never looked at again.</em></h2><p class="sec-sub">Most contractor profiles were created years ago and left alone. Meanwhile the services changed, the phone number changed, or the website now says something different. Google and customers both notice when the two disagree.</p></div>
+    <ul class="ilist" data-rv>
+      <li><span>The profile lists services the website never mentions, or the other way around.</span></li>
+      <li><span>A broad category like "Contractor" where a specific one would fit.</span></li>
+      <li><span>A home address on display for a business that goes to its customers.</span></li>
+      <li><span>Old hours, an old phone number, or reviews nobody replied to.</span></li>
     </ul>
   </div>
 </section>
 
-<section>
+<section class="sec" aria-labelledby="six-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:700px;">
-      <div class="eyebrow">How Contractor Arsenal Helps</div>
-      <h2 class="h-display h-section">We make the website back up the profile.</h2>
+    <div class="sec-head"><p class="eyebrow">What matters on a profile</p><h2 class="sec-title" id="six-title">Six things <em>worth getting right.</em></h2></div>
+    <div class="six">
+      <div data-rv><b>01</b><h3>Category</h3><p>The primary category tells Google what kind of business you are. Google says to use as few as possible and pick the most specific one that is true.</p></div>
+      <div data-rv><b>02</b><h3>Services</h3><p>The services on your profile should use the same names as the service pages on your website.</p></div>
+      <div data-rv><b>03</b><h3>Service areas</h3><p>If you go to the customer, you list the cities or postal codes you serve instead of showing an address. Up to 20 areas.</p></div>
+      <div data-rv><b>04</b><h3>Reviews</h3><p>Google counts reviews toward how well known you are. Ask after every good job and reply to each one in your own words.</p></div>
+      <div data-rv><b>05</b><h3>Photos</h3><p>Real photos of your crew and finished work. Homeowners can tell stock photos from the real thing.</p></div>
+      <div data-rv><b>06</b><h3>Consistency</h3><p>Name, phone, hours and services should read the same on your profile and on your site.</p></div>
     </div>
-    <div class="sv-grid reveal">
-      <div class="sv-cell"><span class="idx">01</span><h3>Matching services</h3><p>Each service on your profile gets a real page on your site, under the same name.</p></div>
-      <div class="sv-cell"><span class="idx">02</span><h3>Matching service areas</h3><p>The cities you list on Google are stated on your website too, in plain words.</p></div>
-      <div class="sv-cell"><span class="idx">03</span><h3>Matching details</h3><p>One business name, one phone number, and the same hours across your site.</p></div>
-      <div class="sv-cell"><span class="idx">04</span><h3>Structured data</h3><p>Schema.org markup that states your business type, contact details, and service area for search systems.</p></div>
-      <div class="sv-cell"><span class="idx">05</span><h3>A site worth linking to</h3><p>The website link on your profile lands on a fast page that answers the customer's next question.</p></div>
-      <div class="sv-cell"><span class="idx">06</span><h3>Built around your profile</h3><p>Tell us about your profile when you request your demo, and we build your site to match what it says.</p></div>
-    </div>
-    <p class="sv-note" style="margin-top:1.5rem;"><strong>What we don't promise:</strong> a position in the map results or a number of reviews. Google verifies each profile directly with the business owner, and Google decides who appears for each search.</p>
   </div>
 </section>
 
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section class="sec sec--dark" data-light aria-labelledby="rank-title">
   <div class="wrap">
-    <div class="section-head"><div class="eyebrow">A Real Site</div><h2 class="h-display h-section">A website that states its area.</h2></div>
-    <div class="sv-proof reveal">
-      <div class="sv-proof-shot"><img src="assets/work/seattle-king-roofing-desktop.jpg" alt="Seattle King Roofing website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async"></div>
-      <div class="sv-proof-body">
-        <div class="sv-proof-kicker">Roofing · Everett, WA</div>
+    <div class="sec-head"><p class="eyebrow">How Google picks who shows up locally</p><h2 class="sec-title" id="rank-title">Three things, <em>in Google's words.</em></h2></div>
+    <div class="rank" data-rv>
+      <div><strong>Relevance</strong><span>Do you match the search?</span></div>
+      <div><strong>Distance</strong><span>How close are you to the person searching?</span></div>
+      <div><strong>Prominence</strong><span>How well known are you, including reviews?</span></div>
+    </div>
+    <p class="no-promise">Google also says there is <strong>no way to request or pay for a better local ranking</strong>, so no one can promise you a spot on the map.</p>
+    <div class="guide-links">
+      <a href="/resources/why-contractor-not-showing-on-google-maps">Not showing up on Google Maps? →</a>
+      <a href="/resources/google-business-profile-optimization">How to set up your profile →</a>
+      <a href="/resources/local-contractor-ranking">How local ranking works →</a>
+      <a href="/resources/website-vs-google-business">Website vs. profile: why both →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="mist-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Common mistakes</p><h2 class="sec-title" id="mist-title">What gets a profile ignored, <em>or suspended.</em></h2><p class="sec-sub">These come straight from Google's guidelines for representing a business. Most are attempts to look bigger or closer than you are.</p></div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">01</span><h3 class="erow-title">Keywords in the name</h3><p class="erow-text">Keywords or a city in the business name. The name should be your real-world name, as it appears on your trucks and paperwork.</p></li>
+      <li class="erow" data-rv><span class="erow-num">02</span><h3 class="erow-title">A virtual address</h3><p class="erow-text">A virtual office or P.O. box as the address. These are not eligible.</p></li>
+      <li class="erow" data-rv><span class="erow-num">03</span><h3 class="erow-title">Duplicate profiles</h3><p class="erow-text">More than one profile for the same business. A service-area business gets one profile for its whole area.</p></li>
+      <li class="erow" data-rv><span class="erow-num">04</span><h3 class="erow-title">Categories as keywords</h3><p class="erow-text">Categories describe what the business is, not everything it offers.</p></li>
+      <li class="erow" data-rv><span class="erow-num">05</span><h3 class="erow-title">Unfinished verification</h3><p class="erow-text">An unverified profile cannot be edited or managed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How Contractor Arsenal helps</p><h2 class="sec-title" id="help-title">We make the website <em>back up the profile.</em></h2></div>
+    <ul class="inc-grid">
+      <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Matching services</h3><p>Each service on your profile gets a real page on your site, under the same name.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">02</span><h3>Matching service areas</h3><p>The cities you list on Google are stated on your website too, in plain words.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">03</span><h3>Matching details</h3><p>One business name, one phone number and the same hours across your site.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Structured data</h3><p>Schema.org markup that states your business type, contact details and service area for search systems.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">05</span><h3>A site worth linking to</h3><p>The website link on your profile lands on a fast page that answers the customer's next question.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">06</span><h3>Built around your profile</h3><p>Tell us about your profile when you request your demo, and we build your site to match what it says.</p></li>
+    </ul>
+    <p class="no-promise"><strong>What we don't promise:</strong> a position in the map results or a number of reviews. Google verifies each profile directly with the business owner, and Google decides who appears for each search.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="real-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">A real site</p><h2 class="sec-title" id="real-title">A website that <em>states its area.</em></h2></div>
+    <div class="real-split">
+      <div data-rv><div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>seattlekingroofing.com</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 760px"><img src="/assets/work/seattle-king-roofing-desktop-1120.webp" alt="Seattle King Roofing website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-mobile-240.webp 240w, /assets/work/seattle-king-roofing-mobile.webp 400w" sizes="(max-width:900px) 34vw, 200px"><img src="/assets/work/seattle-king-roofing-mobile.webp" alt="Seattle King Roofing website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div></div>
+      <div data-rv>
+        <p class="real-meta">Roofing · Everett, WA</p>
         <h3>Seattle King Roofing</h3>
         <p>The site says it plainly: based in Everett, serving King and Snohomish Counties, with a section for the areas covered. That is the same information a service-area profile carries, stated on pages the business owns.</p>
-        <div class="sv-proof-links"><a href="case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="service_proof" data-cta-label="Seattle King Roofing">Read the case study →</a><a href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="service_proof" data-cta-label="Seattle King Roofing">Visit live site ↗</a></div>
+        <div class="real-links"><a class="btn btn-primary" href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="gb_real" data-cta-label="Seattle King Roofing">Read the case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="gb_real" data-cta-label="Seattle King Roofing">Visit live site ↗</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section>
-  <div class="wrap-narrow">
-    <div class="section-head center">
-      <div class="eyebrow center">FAQ</div>
-      <h2 class="h-display h-section center">Common questions.</h2>
+<section class="sec sec--tint" aria-labelledby="rel-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--split"><div><p class="eyebrow">Related Services</p><h2 class="sec-title" id="rel-title">It all works together.</h2></div><a class="text-link" href="/services#all-services">View all services</a></div>
+    <div class="rel-grid">
+    <a class="rel-card" href="/services" data-cta="related_service" data-cta-location="gb_related" data-cta-label="Contractor Websites"><span class="rel-eye">Websites</span><span class="rel-title">Contractor Websites</span><span class="rel-desc">Custom sites built for your trade, hosted and kept up for you.</span><span class="rel-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="rel-card" href="/seo" data-cta="related_service" data-cta-location="gb_related" data-cta-label="Search Visibility"><span class="rel-eye">Search</span><span class="rel-title">Search Visibility</span><span class="rel-desc">Service pages, locations, technical setup and internal linking.</span><span class="rel-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="rel-card" href="/ai-search" data-cta="related_service" data-cta-location="gb_related" data-cta-label="AI Search"><span class="rel-eye">AI Search</span><span class="rel-title">AI Search</span><span class="rel-desc">A site AI tools can read, so they can understand your business.</span><span class="rel-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="rel-card" href="/lead-capture" data-cta="related_service" data-cta-location="gb_related" data-cta-label="Lead Capture"><span class="rel-eye">Leads</span><span class="rel-title">Lead Capture</span><span class="rel-desc">Click-to-call and short forms that turn visits into requests.</span><span class="rel-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="gb-faq-title">
+  <div class="wrap faq-wrap">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2 class="sec-title" id="gb-faq-title">Common questions.</h2></div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q">Do I still need a website if I have a Google Business Profile?</button>
-        <div class="faq-a"><div class="faq-a-inner">Yes. The profile gets you seen in the map results. The website is where a customer checks your services, your work, and your service area before calling. They do different jobs.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="gb-faq-a0">Do I still need a website if I have a Google Business Profile?</button>
+        <div class="faq-a" id="gb-faq-a0"><div class="faq-a-inner">Yes. The profile gets you seen in the map results. The website is where a customer checks your services, your work, and your service area before calling. They do different jobs.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Should I show my address on my profile?</button>
-        <div class="faq-a"><div class="faq-a-inner">Only if customers come to that location and it is staffed during your stated hours. Google's guidelines say a business that goes to its customers should remove the address and list service areas instead.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="gb-faq-a1">Should I show my address on my profile?</button>
+        <div class="faq-a" id="gb-faq-a1"><div class="faq-a-inner">Only if customers come to that location and it is staffed during your stated hours. Google's guidelines say a business that goes to its customers should remove the address and list service areas instead.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">How many service areas can I list?</button>
-        <div class="faq-a"><div class="faq-a-inner">Google allows up to 20, set by city or postal code, and says the whole area should stay within about two hours of driving from where you are based. You cannot set a radius.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="gb-faq-a2">How many service areas can I list?</button>
+        <div class="faq-a" id="gb-faq-a2"><div class="faq-a-inner">Google allows up to 20, set by city or postal code, and says the whole area should stay within about two hours of driving from where you are based. You cannot set a radius.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Can you guarantee I show up in the map results?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. Google says there is no way to request or pay for a better local ranking. Anyone promising a map position is promising something Google says does not exist.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="gb-faq-a3">Can you guarantee I show up in the map results?</button>
+        <div class="faq-a" id="gb-faq-a3"><div class="faq-a-inner">No. Google says there is no way to request or pay for a better local ranking. Anyone promising a map position is promising something Google says does not exist.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">What does Contractor Arsenal do with my profile?</button>
-        <div class="faq-a"><div class="faq-a-inner">We build your website to agree with it: the same business name, phone number, services, and service areas, on pages search systems can read. Tell us about your profile when you request your demo.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="gb-faq-a4">What does Contractor Arsenal do with my profile?</button>
+        <div class="faq-a" id="gb-faq-a4"><div class="faq-a-inner">We build your website to agree with it: the same business name, phone number, services, and service areas, on pages search systems can read. Tell us about your profile when you request your demo.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RELATED SERVICES -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);">
+<section class="close" data-light aria-labelledby="close-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Related Services</div>
-      <h2 class="h-display h-section">It all works together.</h2>
-    </div>
-    <div class="sv-related">
-      <a class="sv-rel reveal" href="services" data-cta="service" data-cta-location="gb_related" data-cta-label="Contractor Websites"><span>Websites</span><b>Contractor Websites</b><i>Custom sites built around your services, market, and customers.</i></a>
-      <a class="sv-rel reveal" href="seo" data-cta="service" data-cta-location="gb_related" data-cta-label="SEO"><span>Search</span><b>SEO</b><i>Structure and content that help you show up when people search.</i></a>
-      <a class="sv-rel reveal" href="ai-search" data-cta="service" data-cta-location="gb_related" data-cta-label="AEO + GEO"><span>AI Search</span><b>AEO + GEO</b><i>A site AI tools can read, so they can understand your business.</i></a>
-      <a class="sv-rel reveal" href="lead-capture" data-cta="service" data-cta-location="gb_related" data-cta-label="Lead Capture"><span>Leads</span><b>Lead Capture</b><i>Click-to-call and short forms that turn visits into requests.</i></a>
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Get your site and your profile on the <em>same page.</em></h2>
+    <p>See a demo built around your real company, services and service area.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="gb_final">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/pricing" class="btn btn-ghost-dark" data-cta="secondary" data-cta-location="gb_final">See Pricing</a>
     </div>
   </div>
 </section>
-
-<section class="final-cta">
-  <div class="wrap">
-    <h2 class="h-display on-dark">Get your site and your<br>profile on the <em>same page.</em></h2>
-    <p class="h-sub on-dark center">See a demo built around your real company, services, and service area.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent" data-cta="demo" data-cta-location="gb_final">Get My Free Demo</a>
-      <a href="pricing" class="btn btn-ghost-dark" data-cta="secondary" data-cta-location="gb_final">See Pricing</a>
-    </div>
-  </div>
-</section>
-
 </main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="gb_mobile_bar">Get My Free Demo</a>
+</div>
 
 <!-- CA:FOOTER -->
 <footer class="footer">
