@@ -1,35 +1,12 @@
 /* Contractor Arsenal: shared site behavior */
 
-/* Floating nav: light-to-black on scroll, tucks away while reading down,
-   returns on any scroll up. Never hides near the top, while the mobile menu
-   is open, or while anything inside the header has focus or the pointer. */
+/* Keep the floating header visible in both scroll directions. */
 (function(){
   var nav=document.querySelector('.nav');
   if(!nav)return;
-  var ticking=false,lastY=window.scrollY,travel=0,pointerIn=false;
-  function canHide(){
-    return !document.body.classList.contains('nav-open')&&!pointerIn&&!nav.contains(document.activeElement);
-  }
-  function update(){
-    var y=Math.max(0,window.scrollY),dy=y-lastY;
-    nav.classList.toggle('scrolled',y>60);
-    /* small hysteresis so trackpad jitter doesn't flicker the bar */
-    travel=(dy>0)===(travel>0)?travel+dy:dy;
-    if(y<160||travel<-24)nav.classList.remove('nav-hidden');
-    else if(travel>48&&canHide())nav.classList.add('nav-hidden');
-    lastY=y;ticking=false;
-  }
+  function update(){nav.classList.toggle('scrolled',window.scrollY>60);}
   update();
-  window.addEventListener('scroll',function(){
-    if(!ticking){
-      window.requestAnimationFrame(update);
-      ticking=true;
-    }
-  },{passive:true});
-  nav.addEventListener('focusin',function(){nav.classList.remove('nav-hidden');});
-  var inner=nav.querySelector('.nav-inner')||nav;
-  inner.addEventListener('mouseenter',function(){pointerIn=true;});
-  inner.addEventListener('mouseleave',function(){pointerIn=false;});
+  window.addEventListener('scroll',update,{passive:true});
 
   /* Hover highlight that glides between top-level links (desktop pointers). */
   var links=nav.querySelector('.nav-links');
