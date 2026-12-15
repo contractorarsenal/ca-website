@@ -23,7 +23,7 @@ if (a.input) {
   console.log(errors.length ? 'Invalid.' : 'Valid.');
   process.exit(errors.length ? 1 : 0);
 }
-const report = await build({ dryRun: true });
+const report = await build({ check: true });
 printReport(report, { quiet: true });
 console.log(report.errors.length ? 'Invalid.' : 'All records valid.');
 process.exit(report.errors.length ? 1 : 0);

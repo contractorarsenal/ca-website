@@ -28,7 +28,7 @@ if (pages.length) console.log(`\nPages (${pages.length}):\n${pages.map((l) => ` 
 const other = files.filter((l) => !recs.includes(l) && !pages.includes(l));
 if (other.length) console.log(`\nOther files (${other.length}):\n${other.map((l) => `  ${l.replace('\t', ' ')}`).join('\n')}`);
 if (pending.length) console.log(`\nUncommitted changes:\n${pending.map((l) => `  ${l}`).join('\n')}`);
-const v = await build({ dryRun: true });
+const v = await build({ check: true });
 console.log(`\nValidation: ${v.errors.length} error(s), ${v.warnings.length} warning(s) needing review`);
 v.errors.forEach((e) => console.log(`  ERROR ${e}`));
 v.warnings.forEach((w) => console.log(`  review: ${w}`));
