@@ -14,4 +14,4 @@ node scripts/content/create.mjs   --type article --input /tmp/x.json --body /tmp
 
 `create.mjs` always saves new records as `draft`, whatever `status` says. `notes` is an internal field that is stored but never rendered; replace the example note with your own or remove it.
 
-These examples have not been run through `validate.mjs`.
+Both examples pass `validate.mjs --input` as of 2026-12-14 (checked on the development machine, not on the Mac mini). Validation passing does not make the copy approved: the example text is placeholder.
