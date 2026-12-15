@@ -344,6 +344,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="form-body" id="formBody">
         <form id="arsenal001Form">
+          <input type="hidden" name="access_key" value="5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c">
+          <input type="hidden" name="subject" value="New Arsenal 001 Membership Application">
+          <input type="hidden" name="from_name" value="Contractor Arsenal: Arsenal 001">
+          <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" aria-hidden="true" style="display:none">
 
           <div class="form-section">
             <div class="form-section-title">Personal Info</div>
@@ -599,11 +603,18 @@ document.getElementById('arsenal001Form').addEventListener('submit', async funct
   btn.disabled = true;
   btn.innerHTML = 'Submitting…';
   try {
-    var data = new FormData(this);
-    var resp = await fetch('https://usebasin.com/f/b2138e2d0d81', {
-      method: 'POST', body: data, headers: {'Accept': 'application/json'}
+    // Web3Forms (same intake as the demo form). Checkbox groups with several
+    // selections (field, event_interest, reason) are sent as one comma-separated value.
+    var fd = new FormData(this), payload = {};
+    fd.forEach(function(v, k){ payload[k] = (k in payload) ? payload[k] + ', ' + v : v; });
+    payload.botcheck = this.querySelector('[name="botcheck"]').checked ? '1' : '';
+    var resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', body: JSON.stringify(payload), headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
     });
-    if(resp.ok || resp.status === 200 || resp.status === 201){
+    var result = await resp.json().catch(function(){ return {}; });
+    if(result.success){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:'arsenal_application_success'});
       document.getElementById('formBody').style.display = 'none';
       document.getElementById('formSuccess').classList.add('show');
     } else { throw new Error(); }

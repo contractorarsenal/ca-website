@@ -23,6 +23,7 @@ Nothing here has been tested. GTM and GA4 configuration still has to be done in 
 | `newsletter_signup_start` / `_success` / `_error` | Footer or hub popup newsletter form (existing; success only after the Worker confirms) | `newsletter_source`, `newsletter_page` | newsletter.js |
 | `newsletter_popup_view` / `_dismiss` | Newsletter popup on the Growth Library hub (existing) | `newsletter_page` | newsletter.js |
 | `application_success` | Apply form confirmed (existing) | none | apply.html |
+| `arsenal_application_success` | Web3Forms confirms an Arsenal 001 application | none | arsenal.html |
 | `phone_click` | A `tel:` link is clicked | `click_page` | site.js |
 | `email_click` | A `mailto:` link is clicked | `click_page` | site.js |
 

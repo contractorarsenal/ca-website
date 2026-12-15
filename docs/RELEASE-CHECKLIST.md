@@ -30,12 +30,13 @@ Local: `node /Volumes/AI-WORKSPACE/agents/ca-preview/preview.mjs /Volumes/AI-WOR
 - [ ] Lead capture demo never sends anything (watch the Network tab while submitting it).
 - [ ] /pricing: prices $297 / $497 / $997, inclusions and terms match production; calculator maths matches production for the same inputs.
 - [ ] Plan buttons link to /demo?plan=... and the demo page preselects that plan.
-- [ ] /demo: submit a real test lead; confirm it arrives through the existing routing (Web3Forms/UseBasin/Zap) with every field, plan and attribution.
+- [ ] /demo: submit a real test lead; confirm it arrives through the existing routing (Web3Forms/Zap) with every field, plan and attribution.
 - [ ] Demo submit button reads "Get My Free Demo"; validation messages appear on empty required fields; the confirmation state shows.
 
 ## 5. Other forms
 - [ ] Footer newsletter on any page: subscribe with a test address; confirm the Worker + Resend flow.
-- [ ] /apply and /arsenal forms submit and arrive as before.
+- [ ] /apply submits and arrives as before.
+- [ ] /arsenal: submit a test application with several boxes ticked in each checkbox group; confirm it arrives via Web3Forms with subject "New Arsenal 001 Membership Application" and all selections listed.
 
 ## 6. Content pages
 - [ ] /resources: search popover finds articles by title, tag and keyword; arrow keys, Enter and Escape work; category links jump correctly.

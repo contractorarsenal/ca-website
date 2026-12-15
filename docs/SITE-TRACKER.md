@@ -16,7 +16,7 @@ Status keys. **Implementation**: `todo`, `in progress`, `done`. **Testing**: alw
 | `/google-business` | Hand | Google Business | Explainer | Service-area map + profile demo | Get My Free Demo | done | owner review |
 | `/lead-capture` | Hand | Lead Capture | Explainer | Interactive estimate demo (labelled demonstration, never submits) | Get My Free Demo | done | owner review |
 | `/pricing` | Hand | Plans + calculator | Plans, comparison, calculator, FAQ | Homepage style, monthly price visibility, mobile plan nav, plan-specific demo links; maths and terms unchanged | Get My Free Demo (`/demo?plan=`) | done | owner review |
-| `/demo` | Hand | Main conversion | Form (Web3Forms/UseBasin), plan radios, `?plan=` | Simpler layout, large inputs, "what happens next", confirmation; fields/endpoints/validation unchanged | Get My Free Demo | done | owner review |
+| `/demo` | Hand | Main conversion | Form (Web3Forms), plan radios, `?plan=` | Simpler layout, large inputs, "what happens next", confirmation; fields/endpoints/validation unchanged | Get My Free Demo | done | owner review |
 | `/about` | Hand | Founder story | Team modal, stats | Verified Jay story only | Get My Free Demo | done | owner review |
 | `/industries` | Hand + `CA:GEN industries` | Trades index | Static trade list | Template-driven rows, real examples | Get My Free Demo | done | owner review |
 | `/industries/*` | Gen | Trade pages | none yet | Template ready (`templates/industry`) | Get My Free Demo | template done, no records | owner review |

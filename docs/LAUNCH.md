@@ -45,7 +45,7 @@ Triggers › New › Custom Event:
 - Event name: `^(demo_form_start|plan_select|calculator_engage|portfolio_interaction|case_study_view|review_popup_view|review_popup_dismiss|review_form_start|review_submit_success|review_submit_error|phone_click|email_click)$`
 - Tick "Use regex matching". Fires on: All Custom Events.
 
-Existing events (`cta_click`, `demo_request_success`, `application_success`, `newsletter_*`) are deliberately not in this regex. Keep whatever tags already handle them, so nothing is double-counted. If any of them has no tag yet, add its name to the regex.
+Existing events (`cta_click`, `demo_request_success`, `application_success`, `newsletter_*`) are deliberately not in this regex. `arsenal_application_success` is new: add it to the regex, or give it its own GA4 Event tag. Keep whatever tags already handle them, so nothing is double-counted. If any of them has no tag yet, add its name to the regex.
 
 ### 4.3 Tag
 
@@ -69,7 +69,7 @@ Preview mode on the Cloudflare preview URL. Trigger each event once (see "How to
 ## 5. GA4 configuration
 
 1. **Custom dimensions** (Admin › Custom definitions › Create, scope Event). Use the same name and parameter for each: `plan`, `plan_location`, `interaction`, `interaction_value`, `case_study`, `review_variant`, `article_category`, `form_location`. `calculator_page`, `portfolio_page` and `click_page` are optional; GA4 already has page path.
-2. **Key events** (Admin › Events, or Key events › New key event, using the exact name): `review_submit_success`. Keep `demo_request_success` as a key event, and add it if it isn't one yet. Optional: `phone_click`.
+2. **Key events** (Admin › Events, or Key events › New key event, using the exact name): `review_submit_success`, `arsenal_application_success`. Keep `demo_request_success` as a key event, and add it if it isn't one yet. Optional: `phone_click`.
 3. Do not mark `review_popup_view`, `review_form_start`, `demo_form_start` or `plan_select` as key events. They are funnel steps.
 4. New events appear in reports within 24 to 48 hours. Use DebugView, or Realtime with GTM Preview, to confirm sooner.
 
@@ -95,14 +95,14 @@ No event contains names, emails, phone numbers or typed values.
 | Demo (`demo.html` #demoForm) | `https://api.web3forms.com/submit` | `5a7b823c-…ee7c` | New Demo Request (Contractor Arsenal) | `data.success` from Web3Forms |
 | Apply (`apply.html`) | same | same | (unchanged) | Web3Forms success |
 | Growth Library review (`review.js` + inline form in all 15 articles) | same | same (read from the form's hidden `access_key`) | New Website Review Request (Growth Library) | `d.success` from Web3Forms |
-| Arsenal application | `https://usebasin.com/f/b2138e2d0d81` | n/a | unchanged | unchanged |
+| Arsenal 001 application (`arsenal.html` #arsenal001Form) | `https://api.web3forms.com/submit` | same | New Arsenal 001 Membership Application | `result.success` from Web3Forms (`arsenal_application_success`) |
 | Newsletter | `/api/newsletter/subscribe` (Worker → Resend) | `RESEND_API_KEY` secret | n/a | Worker `ok` |
 
-The demo, apply, arsenal and pricing form markup is byte-identical to the pre-redesign versions. Review requests send `marketing_consent: "No (review inquiry only)"` and never touch the newsletter.
+The demo, apply and pricing form markup is byte-identical to the pre-redesign versions. The Arsenal 001 form keeps every field, checkbox, `required` rule and style; it gained only hidden `access_key`, `subject`, `from_name` and `botcheck` inputs, and multiple checkbox selections (`field`, `event_interest`, `reason`) are sent as one comma-separated value. Review requests send `marketing_consent: "No (review inquiry only)"` and never touch the newsletter.
 
 ## 7. Email routing to configure
 
-1. **Web3Forms dashboard:** review requests arrive at the same inbox as demo requests (the email registered to the access key). Add an inbox filter or label for the subject "New Website Review Request (Growth Library)".
+1. **Web3Forms dashboard:** Arsenal 001 applications (previously Basin) and review requests now arrive at the same inbox as demo requests (the email registered to the access key). Add inbox filters or labels for the subjects "New Website Review Request (Growth Library)" and "New Arsenal 001 Membership Application". Any Basin notification rule or integration for Arsenal applications stops receiving data after launch; move it to Web3Forms (subject above). Keep the Basin form until the launch is confirmed, then retire it.
 2. **Automations:** if a Zap, Make scenario or email rule parses Web3Forms emails (for example by the subject "New Demo Request"), make sure it does not treat review requests as demo requests. Add a separate path if review leads should go to the CRM; they carry `lead_source = Growth Library`.
 3. **Web3Forms domain restrictions:** if the access key restricts submitting domains, `contractorarsenal.com` must be on the list (it already is if demo requests work today). Add `*.workers.dev` only if you want to test on previews.
 4. **Web3Forms plan limits:** review requests count toward the same monthly submission quota as demos. Check the plan's limit.

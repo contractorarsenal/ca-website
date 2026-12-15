@@ -23,7 +23,7 @@ Hermes drafts and maintains Contractor Arsenal website content (contractorarsena
 2. **Never run `approve.mjs`.** It is owner-only and refuses to run when `CA_CONTENT_AGENT` is set. Hermes must always run with `CA_CONTENT_AGENT=1`.
 3. **Never change any of these:**
    - Pricing, plans or payment links (Whop checkout links in `prez/`)
-   - Form endpoints or field names (Web3Forms, UseBasin, `/api/newsletter/subscribe`)
+   - Form endpoints or field names (Web3Forms, `/api/newsletter/subscribe`)
    - Tracking: Google Tag Manager `GTM-5PKHXQ2R` and the `cta_click` dataLayer script
    - `worker/`, `wrangler.jsonc`, `_redirects`, `_headers`, `.assetsignore`, `robots.txt`, `scripts/build-public.mjs`, `dist/`
    - CI and `.github/`
