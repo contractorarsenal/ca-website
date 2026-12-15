@@ -33,6 +33,11 @@ V7 supersedes V6 below wherever the two disagree. V6's token system, header cont
 - **Labels:** real client screenshots say "Real client site"; every mock search/AI/map/lead UI says "Illustration" or "Demonstration". The lead-capture demo must never submit anywhere.
 - **Growth Library:** search popover still uses main.js hooks; the V6 per-category tag chips were dropped in V8.
 - **Hermes:** preview branches only, `approve.mjs` is owner-only, never pushes main. Setup is documented but not connected.
+- **Pre-launch (V8.1):** Cloudflare serves `dist/`, built by `scripts/build-public.mjs` from an explicit allowlist (Wrangler `build.command`). New public root files must match its allowlist or they will not deploy. `dist/` is gitignored; never commit it.
+- **Generator boundaries:** `scripts/content/lib/build-core.mjs` writes only `GENERATED_OUT` paths, marker regions of `MANAGED_PAGES`, sitemap.xml and the llms.txt block; it plans everything first, refuses any change outside markers, writes atomically, and deletes only with `--prune`. Never edit hand-built pages with bulk regex scripts (that is how the homepage CSS was once lost).
+- **Closing CTA:** internal pages use the compact `.close` in site.css; the homepage keeps its larger approved size via home.css.
+- **Growth Library leads:** articles load `review.js` (non-modal website-review prompt after 60% depth + 15s active reading, once per session, 7-day dismissal, inline form near the end). Posts to the demo form's Web3Forms intake with subject "New Website Review Request (Growth Library)". The newsletter popup now opens automatically only on the /resources hub. Event list: docs/TRACKING.md.
+- **Preview noindex:** the CA:HEAD block adds `noindex, nofollow` on any host that is not contractorarsenal.com.
 
 ## WHAT CHANGED IN V7
 

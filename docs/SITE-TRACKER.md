@@ -42,10 +42,9 @@ Status keys. **Implementation**: `todo`, `in progress`, `done`. **Testing**: alw
 
 ## Known gaps and owner decisions
 
-- No approved photo of Jay exists in the repo (the old `assets/team/jay-working.jpg` reference was broken). About uses a typographic placeholder until a photo is supplied.
-- About no longer shows the team cards (Andres, design team), the Eastlake line or the old stats, because they are not among the verified facts. Restore any that are approved.
-- `arsenal.html` still shows "3.2% acceptance, 25 members, 12 states, $24M+ combined revenue". Unverified; needs owner confirmation or removal.
+- About uses a typographic Then/Now card instead of a photo. About no longer shows the team cards (Andres, design team), the Eastlake line or the old stats, because they are not among the verified facts. Restore any that are approved.
 - `partner.html` keeps the existing phrase "a website built to rank".
 - Case studies have no background / challenge / approach text and no results: those sections render only when verified content is added to the records.
-- Growth Library per-category tag chips (SEO/AEO/GEO/LOCAL) were dropped.
+- Growth Library topic chips (SEO/AEO/GEO/Local) are restored by the generator for categories with tagged guides.
+- Arsenal statistics were removed (owner request).
 - Hermes is documented but not connected; GitHub branch protection on `main` is the real safeguard and must be enabled by the owner.

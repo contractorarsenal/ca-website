@@ -43,13 +43,25 @@ Local: `node /Volumes/AI-WORKSPACE/agents/ca-preview/preview.mjs /Volumes/AI-WOR
 - [ ] /service-areas/ lists six cities; each city page reads as distinct local copy.
 - [ ] /industries renders.
 
+## 6b. Growth Library website review (new)
+- [ ] Open an article, read past ~60% for 15+ seconds: the prompt appears bottom-right (bottom sheet on a phone); the article stays scrollable.
+- [ ] It does not appear immediately, not while typing in a form, and not again in the same session.
+- [ ] Escape, X and Keep Reading close it and return focus; after closing, it stays away for 7 days (clear localStorage `ca_review_dismissed_at` to retest).
+- [ ] Headline matches the category (Search Visibility, Websites, Google Business, Leads; default elsewhere).
+- [ ] Submit a real test request from the prompt and from the inline form: confirm it arrives via Web3Forms with article title, URL, category, lead source, CTA variation and UTM values (test with `?utm_source=test` on the first page of the visit).
+- [ ] Empty name / bad email show errors; double-clicking submit sends once; after success the prompt does not return.
+- [ ] Topic chips (All / SEO / AEO / GEO / Local) filter the Search Visibility category on /resources, and search still works.
+
 ## 7. Analytics and SEO
+- [ ] Follow docs/TRACKING.md: configure GTM triggers/tags and GA4 key events, then check each event in GTM Preview.
+- [ ] On the workers.dev preview, view source of the live DOM: a `robots: noindex, nofollow` meta is present. On production it must not be.
 - [ ] GTM Preview: the container fires on several pages; `cta_click` events fire with cta_id and location.
 - [ ] Conversion tracking for the demo form fires as before.
 - [ ] View source on a few pages: one canonical, correct title/description, Open Graph tags, JSON-LD.
 - [ ] /sitemap.xml lists every public page; /robots.txt and /llms.txt load.
 - [ ] Old URLs still redirect (`_redirects`): try a `.html` URL and a retired path.
-- [ ] Internal files are NOT served: /CLAUDE.md, /HERMES-CONTENT.md, /content/articles/local-contractor-ranking.json, /scripts/content/build.mjs, /templates/shared/nav.html, /docs/SITE-TRACKER.md should all return 404.
+- [ ] Cloudflare build log shows `build-public: copied N files to dist/`.
+- [ ] Internal files are NOT served: /CLAUDE.md, /HERMES-CONTENT.md, /content/articles/local-contractor-ranking.json, /scripts/content/build.mjs, /templates/shared/nav.html, /docs/SITE-TRACKER.md, /wrangler.jsonc, /worker/index.js, /.gitignore should all return 404.
 
 ## 8. Accessibility (manual)
 - [ ] Keyboard only: every interactive element is reachable, focus is always visible, no traps.
