@@ -1,0 +1,77 @@
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
+  <div class="wrap footer-main">
+    <div class="footer-news" id="newsletter" data-nl-inline-wrap>
+      <div>
+        <div class="footer-news-label">The Contractor Arsenal Report</div>
+        <p>Website fixes, SEO insights, and lessons from real contractor projects.</p>
+      </div>
+      <div>
+        <form class="footer-news-form" action="/api/newsletter/subscribe" method="post" novalidate data-nl-inline>
+          <label class="sr-only" for="footer-news-email">Email address</label>
+          <input id="footer-news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" required maxlength="254" aria-describedby="footer-news-error">
+          <input type="hidden" name="source" value="website-footer">
+          <div class="nl-hp" aria-hidden="true"><label for="footer-news-hp">Leave this empty</label><input id="footer-news-hp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="btn btn-primary">Join</button>
+        </form>
+        <p class="footer-news-error" id="footer-news-error" role="alert" data-nl-error hidden></p>
+        <p class="footer-news-done" data-nl-inline-done tabindex="-1" hidden><strong>You're in.</strong>The next Contractor Arsenal Report will hit your inbox.</p>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Contractor Arsenal</div>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Services</h2>
+        <ul>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Company</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Resources</h2>
+        <ul>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-h">Service Areas</h2>
+        <ul>
+{{serviceAreaLinks}}
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:hello@contractorarsenal.com">Email</a>
+    </div>
+  </div>
+</footer>

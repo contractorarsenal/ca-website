@@ -24,22 +24,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="https://contractorarsenal.com/arsenal">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
 <meta property="og:site_name" content="Contractor Arsenal">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- CA:HEAD -->
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
+<script src="/site.js" defer></script>
+<!-- /CA:HEAD -->
 <style>
-.arsenal-hero{min-height:78vh;min-height:78dvh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + 40px) 24px 56px;text-align:center;background:var(--black);}
+/* Arsenal 001: dark hero kept; sections, rows and grids come from site.css. */
+.arsenal-hero{position:relative;overflow:hidden;min-height:78vh;min-height:78dvh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + var(--hero-gap-page)) 24px 64px;text-align:center;background:var(--black);}
+.arsenal-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle 380px at var(--lx,50%) var(--ly,40%),#000,transparent 75%);mask-image:radial-gradient(circle 380px at var(--lx,50%) var(--ly,40%),#000,transparent 75%);}
+.arsenal-hero > .wrap-narrow{position:relative;}
+.arsenal-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.92;letter-spacing:-.01em;color:var(--ink-inv);}
 @media(max-width:640px){.arsenal-hero{min-height:auto;}}
 .hero-type-wrap{display:inline-block;position:relative;white-space:nowrap;}
 .hero-type-text{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,4vw,3rem);color:var(--accent);letter-spacing:.01em;line-height:1.1;white-space:nowrap;}
 .hero-type-cursor{display:inline-block;width:2px;height:.85em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:cursor-blink .8s step-end infinite;}
 @keyframes cursor-blink{0%,100%{opacity:1;}50%{opacity:0;}}
-.hero-stats{display:flex;border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;max-width:600px;margin:2.5rem auto 0;}
+.hero-stats{list-style:none;display:flex;border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;max-width:600px;margin:2.5rem auto 0;}
 .hero-stat{flex:1;padding:1.1rem 1rem;text-align:center;border-right:1px solid var(--border-inv);}
 .hero-stat:last-child{border-right:none;}
-.hero-stat-num{font-family:var(--display);font-size:1.7rem;color:var(--ink-inv);}
-.hero-stat-label{font-size:.68rem;font-weight:600;color:var(--muted-inv);text-transform:uppercase;letter-spacing:.05em;}
+.hero-stat-num{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.45rem;line-height:1.1;color:var(--ink-inv);}
+.hero-stat-label{margin-top:.3rem;font-size:.68rem;font-weight:600;line-height:1.35;color:var(--muted-inv);text-transform:uppercase;letter-spacing:.05em;}
 
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
 .why-visual{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:2.25rem;text-align:center;}
@@ -53,20 +61,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 .events-tabs{display:flex;gap:.5rem;margin-bottom:2rem;}
 .events-tab{padding:.5rem 1.1rem;border-radius:var(--r-md);font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);}
+.events-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .events-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
 .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
 .events-grid-online{display:none;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
 .event-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:1.5rem;}
-.event-card h3{font-family:var(--display);font-size:1.3rem;color:var(--ink);margin:.5rem 0 .25rem;}
+.event-card h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.4rem;color:var(--ink);margin:.5rem 0 .25rem;}
 .event-location{font-size:.8rem;color:var(--muted);}
 .event-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin:.85rem 0 1rem;padding-top:.85rem;border-top:1px solid var(--border-soft);}
 .event-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
 .event-coming-soon{font-size:.72rem;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;}
 
 /* FORM */
-.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;max-width:760px;margin:0 auto;}
+.form-card{background:var(--surface);border:1px solid var(--ink);box-shadow:0 30px 60px -40px rgba(0,0,0,.45);border-radius:var(--r-lg);overflow:hidden;max-width:760px;margin:0 auto;}
 .form-card-head{padding:1.75rem 2rem 1.5rem;background:var(--surface-2);border-bottom:1px solid var(--border-soft);}
-.form-card-head h3{font-family:var(--display);font-size:1.5rem;color:var(--ink);}
+.form-card-head h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.7rem;color:var(--ink);}
 .form-card-head p{font-size:.86rem;color:var(--muted);margin-top:.25rem;}
 .form-body{padding:1.75rem 2rem 2rem;}
 .form-section{margin-bottom:1.75rem;}
@@ -75,10 +84,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .form-row.trio{grid-template-columns:1fr 1fr 1fr;}
 .form-row.solo{grid-template-columns:1fr;}
 .form-field{display:flex;flex-direction:column;gap:.4rem;}
-.form-label{font-size:.72rem;font-weight:600;color:var(--ink-soft);}
+.form-label{font-size:.8rem;font-weight:700;color:var(--ink);}
 .form-label .req{color:var(--accent-deep);}
-.form-input{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);padding:.65rem .85rem;font-size:16px;color:var(--ink);font-family:var(--sans);width:100%;transition:border-color .15s;}
-.form-input:focus{outline:none;border-color:var(--accent);}
+.form-input{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem .95rem;font-size:16px;min-height:48px;color:var(--ink);font-family:var(--sans);width:100%;transition:border-color .15s;}
+.form-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,39,39,.15);}
 select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath stroke='%239A9686' stroke-width='1.5' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer;}
 textarea.form-input{resize:vertical;min-height:96px;line-height:1.6;}
 
@@ -86,6 +95,7 @@ textarea.form-input{resize:vertical;min-height:96px;line-height:1.6;}
 .options-grid.three{grid-template-columns:1fr 1fr 1fr;}
 .option-label{display:flex;align-items:center;gap:.6rem;padding:.65rem .8rem;background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;font-size:.85rem;font-weight:500;color:var(--ink-soft);transition:all .15s;}
 .option-label:hover{border-color:var(--accent);}
+.option-label:has(input:focus-visible),.rev-label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
 .option-label input{display:none;}
 .option-label:has(input:checked){border-color:var(--accent);background:var(--accent-tint);color:var(--accent-deep);}
 .option-letter{width:20px;height:20px;border-radius:var(--r-sm);background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--muted);flex-shrink:0;}
@@ -124,120 +134,85 @@ textarea.form-input{resize:vertical;min-height:96px;line-height:1.6;}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<!-- CA:NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav nav-on-dark">
   <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Contractor Arsenal homepage">
+    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
       <span class="nav-logo-mark">
-        <img src="assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
+        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
+        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
       </span>
     </a>
-    <nav class="nav-links">
-      <a href="work">Work</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
       <div class="nav-drop">
-        <a href="services" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
+        <a href="/services" class="nav-drop-trigger" data-nav="services" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
         <div class="nav-drop-panel">
           <div class="nav-drop-label">Services</div>
-        <a href="services" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Websites</span>
-            <span class="nav-drop-row-title">Contractor Websites</span>
-            <span class="nav-drop-row-desc">Built around your services, market, and customers.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="seo" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Search</span>
-            <span class="nav-drop-row-title">SEO</span>
-            <span class="nav-drop-row-desc">Help Google understand what you do and where you work.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="ai-search" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">AI Search</span>
-            <span class="nav-drop-row-title">AEO + GEO</span>
-            <span class="nav-drop-row-desc">Help AI tools understand your business.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="google-business" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Local</span>
-            <span class="nav-drop-row-title">Google Business</span>
-            <span class="nav-drop-row-desc">Connect your site with your local Google presence.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="lead-capture" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Leads</span>
-            <span class="nav-drop-row-title">Lead Capture</span>
-            <span class="nav-drop-row-desc">Make it easy for visitors to call or request an estimate.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="nav-drop-foot">
             <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="services" class="nav-drop-foot-link">View All Services →</a>
+            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
           </div>
         </div>
       </div>
-      <a href="pricing">Pricing</a>
-      <a href="resources">Resources</a>
-      <a href="about">Company</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/resources" data-nav="resources">Resources</a>
+      <a href="/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right">
-      <a href="demo" class="nav-cta hide-mobile">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-mobile" id="navMobile">
-  <a href="work">Work</a>
+  <a href="/work" data-nav="work">Work</a>
   <details class="nav-mobile-drop">
     <summary>Services</summary>
-    <a href="services">Contractor Websites</a>
-    <a href="seo">SEO</a>
-    <a href="ai-search">AEO + GEO</a>
-    <a href="google-business">Google Business</a>
-    <a href="lead-capture">Lead Capture</a>
+    <a href="/services">Contractor Websites</a>
+    <a href="/seo">Search Visibility</a>
+    <a href="/ai-search">AI Search</a>
+    <a href="/google-business">Google Business</a>
+    <a href="/lead-capture">Lead Capture</a>
+    <a href="/services#all-services">View All Services</a>
   </details>
-  <a href="pricing">Pricing</a>
-  <a href="resources">Resources</a>
-  <a href="about">Company</a>
-  <a href="demo" class="mob-cta">Get a Free Demo</a>
+  <a href="/pricing" data-nav="pricing">Pricing</a>
+  <a href="/resources" data-nav="resources">Resources</a>
+  <a href="/about" data-nav="about">About</a>
+  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
 </div>
+<!-- /CA:NAV -->
 
+<main id="main">
 <!-- HERO -->
-<section class="arsenal-hero">
+<section class="arsenal-hero" data-light>
   <div class="wrap-narrow">
     <div class="eyebrow on-dark center">Arsenal 001 · Private Membership</div>
-    <h1 class="h-display on-dark">The inner circle for<br><span class="hero-type-wrap"><span class="hero-type-text" id="heroTypeText"></span><span class="hero-type-cursor"></span></span></h1>
+    <h1 class="arsenal-title">The inner circle for<br><span class="hero-type-wrap"><span class="hero-type-text" id="heroTypeText"></span><span class="hero-type-cursor"></span></span></h1>
     <p class="h-sub on-dark center" style="margin-top:1.25rem;">Arsenal 001 is a private network where contractors, builders, marketers, and ambitious operators connect, grow, and keep each other in the arsenal.</p>
     <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
       <a href="#apply" class="btn btn-accent">Apply for Membership</a>
       <a href="#why" class="btn btn-ghost-dark">Why Arsenal?</a>
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num">3.2%</div><div class="hero-stat-label">Acceptance</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">25</div><div class="hero-stat-label">Members</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">States</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">$24M+</div><div class="hero-stat-label">Combined Rev</div></div>
-    </div>
+    <ul class="hero-stats" aria-label="How Arsenal 001 works">
+      <li class="hero-stat"><div class="hero-stat-num">Apply</div><div class="hero-stat-label">Membership is by application</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Refer</div><div class="hero-stat-label">Across trades and markets</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Meet</div><div class="hero-stat-label">Calls and in-person events</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Grow</div><div class="hero-stat-label">Playbooks and accountability</div></li>
+    </ul>
   </div>
 </section>
 
 <!-- WHY ARSENAL -->
-<section id="why" style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section id="why" class="sec sec--tint" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <div class="why-visual reveal">
       <div class="why-logo"><img src="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png" alt="Contractor Arsenal"></div>
@@ -246,8 +221,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="reveal reveal-d1">
       <div class="eyebrow">The Name</div>
-      <h2 class="h-display h-section">Why Arsenal?</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Arsenal 001 pays homage to Contractor Arsenal, which grew from our roots in building websites for tradespeople. The name goes deeper than that.</p>
+      <h2 class="sec-title" id="why-title">Why Arsenal?</h2>
+      <p class="sec-sub">Arsenal 001 pays homage to Contractor Arsenal, which grew from our roots in building websites for tradespeople. The name goes deeper than that.</p>
       <div class="why-list">
         <div class="why-item"><p><strong>Keep us in your arsenal.</strong> That's what we tell every contractor we work with. Have the right people, tools, and connections on standby, ready when you need them.</p></div>
         <div class="why-item"><p><strong>Keep each other in your arsenal.</strong> Arsenal 001 is built on the same idea: a curated network of operators you can call, refer, collaborate with, or lean on.</p></div>
@@ -258,31 +233,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- BENEFITS -->
-<section>
+<section class="sec" aria-labelledby="benefits-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">Member Benefits</div>
-      <h2 class="h-display h-section center">What you get as a member</h2>
-      <p class="h-sub center" style="margin-top:1.1rem;">A curated community of operators who are serious about growing and helping each other win.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Member Benefits</p>
+      <h2 class="sec-title" id="benefits-title">What you get as a member</h2>
+      <p class="sec-sub">A curated community of operators who are serious about growing and helping each other win.</p>
     </div>
-    <div class="card-grid grid-3">
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Private Referral Network</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Send and receive high-quality referrals from members across industries and markets.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Monthly Mastermind Calls</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Live group calls with top-performing members. Share what's working, get feedback.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">In-Person Events &amp; Retreats</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Annual meetups in cities across the country. Relationships that go beyond LinkedIn.</p></div>
-      <div class="card reveal"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Business Growth Resources</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Templates, hiring guides, sales scripts, and playbooks from members doing $1M–$10M+.</p></div>
-      <div class="card reveal reveal-d1"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Group Vendor Deals</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Collective buying power on software, materials, and services.</p></div>
-      <div class="card reveal reveal-d2"><h3 style="font-size:1rem;font-weight:700;margin-bottom:.5rem;">Accountability &amp; Growth</h3><p style="font-size:.87rem;color:var(--muted);line-height:1.65;">Quarterly check-ins with members at your level or higher. Set goals publicly.</p></div>
-    </div>
+    <ul class="inc-grid">
+      <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Private Referral Network</h3><p>Send and receive high-quality referrals from members across industries and markets.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">02</span><h3>Monthly Mastermind Calls</h3><p>Live group calls with top-performing members. Share what's working, get feedback.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">03</span><h3>In-Person Events &amp; Retreats</h3><p>Annual meetups in cities across the country. Relationships that go beyond LinkedIn.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Business Growth Resources</h3><p>Templates, hiring guides, sales scripts, and playbooks shared by experienced members.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">05</span><h3>Group Vendor Deals</h3><p>Collective buying power on software, materials, and services.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">06</span><h3>Accountability &amp; Growth</h3><p>Quarterly check-ins with members at your level or higher. Set goals publicly.</p></li>
+    </ul>
   </div>
 </section>
 
 <!-- EVENTS -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<section class="sec sec--tint" aria-labelledby="events-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Upcoming Events</div>
-      <h2 class="h-display h-section">Get in the room</h2>
-      <p class="h-sub" style="margin-top:1.1rem;">In-person meetups in key cities and monthly online calls.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Upcoming Events</p>
+      <h2 class="sec-title" id="events-title">Get in the room</h2>
+      <p class="sec-sub">In-person meetups in key cities and monthly online calls.</p>
     </div>
     <div class="events-tabs">
       <button class="events-tab active" onclick="switchTab('inperson',this)">In-Person</button>
@@ -354,12 +329,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- APPLICATION FORM -->
-<section id="apply">
+<section id="apply" class="sec" aria-labelledby="apply-title">
   <div class="wrap">
-    <div class="section-head center">
-      <div class="eyebrow center">Membership Application</div>
-      <h2 class="h-display h-section center">The first step into<br>the inner circle</h2>
-      <p class="h-sub center" style="margin-top:1.1rem;">Applications are reviewed personally. We look for serious operators who are growth-minded and genuinely want to contribute to the network.</p>
+    <div class="sec-head sec-head--center">
+      <p class="eyebrow center">Membership Application</p>
+      <h2 class="sec-title" id="apply-title">The first step into<br>the inner circle</h2>
+      <p class="sec-sub" style="margin-left:auto;margin-right:auto;">Applications are reviewed personally. We look for serious operators who are growth-minded and genuinely want to contribute to the network.</p>
     </div>
 
     <div class="form-card reveal">
@@ -369,6 +344,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="form-body" id="formBody">
         <form id="arsenal001Form">
+          <input type="hidden" name="access_key" value="5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c">
+          <input type="hidden" name="subject" value="New Arsenal 001 Membership Application">
+          <input type="hidden" name="from_name" value="Contractor Arsenal: Arsenal 001">
+          <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" aria-hidden="true" style="display:none">
 
           <div class="form-section">
             <div class="form-section-title">Personal Info</div>
@@ -382,8 +361,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="form-row trio">
               <div class="form-field"><label class="form-label">Age <span class="req">*</span></label><input class="form-input" type="number" name="age" placeholder="28" min="18" max="80" required></div>
-              <div class="form-field"><label class="form-label">Gender</label>
-                <select class="form-input" name="gender">
+              <div class="form-field"><label class="form-label" for="a001-gender">Gender</label>
+                <select class="form-input" id="a001-gender" name="gender">
                   <option value="" disabled selected>Select...</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -489,7 +468,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+</main>
+
+<!-- CA:FOOTER -->
 <footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
   <div class="wrap footer-main">
     <div class="footer-news" id="newsletter" data-nl-inline-wrap>
       <div>
@@ -511,49 +494,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Websites built for contractors who want more calls, estimate requests, and booked work.</p>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         <ul>
-          <li><a href="services">Contractor Websites</a></li>
-          <li><a href="seo">SEO</a></li>
-          <li><a href="ai-search">AEO + GEO</a></li>
-          <li><a href="google-business">Google Business</a></li>
-          <li><a href="lead-capture">Lead Capture</a></li>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="work">Work</a></li>
-          <li><a href="pricing">Pricing</a></li>
-          <li><a href="industries">Industries</a></li>
-          <li><a href="partner">Free CRM</a></li>
-          <li><a href="arsenal">Arsenal 001</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         <ul>
-          <li><a href="resources">Growth Library</a></li>
-          <li><a href="resources#websites">Websites</a></li>
-          <li><a href="resources#search-visibility">Search Visibility</a></li>
-          <li><a href="resources#google-business">Google Business</a></li>
-          <li><a href="resources#leads">Leads</a></li>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h2 class="footer-h">Service Areas</h2>
         <ul>
-          <li><a href="service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="service-areas/" style="font-weight:700;">View All Service Areas →</a></li>
+          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
+          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
+          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
+          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
+          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
+          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
         </ul>
       </div>
     </div>
@@ -561,13 +546,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
     <div class="footer-bottom-links">
-      <a href="privacy">Privacy</a>
-      <a href="terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="mailto:hello@contractorarsenal.com">Email</a>
     </div>
   </div>
 </footer>
+<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>
@@ -617,11 +603,18 @@ document.getElementById('arsenal001Form').addEventListener('submit', async funct
   btn.disabled = true;
   btn.innerHTML = 'Submitting…';
   try {
-    var data = new FormData(this);
-    var resp = await fetch('https://usebasin.com/f/b2138e2d0d81', {
-      method: 'POST', body: data, headers: {'Accept': 'application/json'}
+    // Web3Forms (same intake as the demo form). Checkbox groups with several
+    // selections (field, event_interest, reason) are sent as one comma-separated value.
+    var fd = new FormData(this), payload = {};
+    fd.forEach(function(v, k){ payload[k] = (k in payload) ? payload[k] + ', ' + v : v; });
+    payload.botcheck = this.querySelector('[name="botcheck"]').checked ? '1' : '';
+    var resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', body: JSON.stringify(payload), headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}
     });
-    if(resp.ok || resp.status === 200 || resp.status === 201){
+    var result = await resp.json().catch(function(){ return {}; });
+    if(result.success){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:'arsenal_application_success'});
       document.getElementById('formBody').style.display = 'none';
       document.getElementById('formSuccess').classList.add('show');
     } else { throw new Error(); }

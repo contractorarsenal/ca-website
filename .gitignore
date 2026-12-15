@@ -8,3 +8,6 @@
 .wrangler/
 node_modules/
 .DS_Store
+
+# Public asset output (built by scripts/build-public.mjs during deploys)
+dist/

@@ -1,3 +1,17 @@
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/OFL-*.txt) */
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-condensed-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-condensed-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-condensed-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-condensed-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/barlow-condensed-800-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/barlow-condensed-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/barlow-condensed-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/barlow-condensed-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
 /* ==========================================================================
    CONTRACTOR ARSENAL - DESIGN SYSTEM v4
    Black / white / gray / red. Condensed grotesk display, Inter interface.
@@ -50,6 +64,12 @@
   --max:1180px;
   --max-narrow:760px;
   --nav-h:86px;
+  /* Floating nav bar (V8): visible bar sits inside the --nav-h reserve */
+  --nav-top:14px;
+  --nav-gutter:20px;
+  --pill-h:60px;
+  --pill-max:1120px;
+  --pill-r:14px;
   --page-max:1180px;
   --page-padding:clamp(20px, 4vw, 40px);
   --section-space:112px;
@@ -61,8 +81,8 @@
   /* Header + hero spacing system: centralized, do not override per-page */
   --logo-w:88px;
   --logo-w-mobile:78px;
-  --hero-gap-home:104px;
-  --hero-bottom-home:88px;
+  --hero-gap-home:64px;
+  --hero-bottom-home:72px;
   --hero-gap-page:96px;
   --hero-bottom-page:88px;
   --hero-headline-max:840px;
@@ -209,65 +229,73 @@ section{padding:var(--section-space) 0;}
 }
 
 /* ── NAV ── */
-/* Starts transparent over the hero, transitions to solid black on scroll. */
+/* Floating nav (V8). .nav is a full-width, click-through fixed layer whose
+   height is still --nav-h, so every hero keeps its existing spacing. The
+   visible header is .nav-inner: a compact floating bar. Light surface + dark
+   ink at the top of light pages; black surface + light ink once .scrolled
+   (or .nav-on-dark), per the header contrast rule. */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:1000;
   height:var(--nav-h);
-  background:transparent;border-bottom:1px solid transparent;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:flex-start;padding-top:var(--nav-top);
+  pointer-events:none;
+  transition:transform .45s var(--ease-out);
+}
+html{scroll-padding-top:calc(var(--nav-h) + 12px);}
+.nav-inner{
+  pointer-events:auto;position:relative;
+  width:calc(100% - 2 * var(--nav-gutter));max-width:var(--pill-max);margin:0 auto;height:var(--pill-h);
+  padding:0 .45rem 0 1.15rem;border-radius:var(--pill-r);
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  background:rgba(255,255,255,.84);border:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(0,0,0,.28);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
   transition:background-color .38s var(--ease-out),border-color .38s var(--ease-out),box-shadow .38s var(--ease-out);
 }
-.nav-inner{
-  max-width:var(--page-max);margin:0 auto;padding:0 var(--page-padding);height:100%;
-  display:flex;align-items:center;justify-content:space-between;gap:1.75rem;
-}
-.nav-logo{display:flex;align-items:center;padding:.3rem 0;}
+.nav-logo{display:flex;align-items:center;padding:.3rem 0;flex-shrink:0;}
 .nav-logo-mark{position:relative;display:block;height:calc(var(--logo-w) / 2.448);width:var(--logo-w);flex-shrink:0;}
 .nav-logo-mark .mark{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;object-position:left center;transition:opacity .32s var(--ease-out);}
 .nav-logo-mark .mark-dark{opacity:1;}
 .nav-logo-mark .mark-light{opacity:0;}
-.nav-links{display:flex;align-items:center;gap:1.75rem;}
-.nav-links a{
-  font-size:.86rem;font-weight:600;color:var(--ink-soft);
-  position:relative;padding:.35rem 0;transition:color .3s var(--ease-out);white-space:nowrap;
+.nav-links{position:relative;display:flex;align-items:center;gap:.15rem;}
+.nav-links > a,.nav-links .nav-drop-trigger{
+  position:relative;z-index:1;font-size:.86rem;font-weight:600;color:var(--ink-soft);
+  padding:.5rem .85rem;border-radius:calc(var(--pill-r) - 6px);transition:color .25s var(--ease-out);white-space:nowrap;
 }
-.nav-links a::after{
-  content:'';position:absolute;left:0;bottom:-2px;width:100%;height:2px;
-  background:var(--accent);transform:scaleX(0);transform-origin:left;
-  transition:transform .2s var(--ease);
+/* Active page: a small red marker under the label (not a full underline). */
+.nav-links > a::after,.nav-links .nav-drop-trigger::after{
+  content:'';position:absolute;left:50%;bottom:.12rem;width:4px;height:4px;margin-left:-2px;
+  background:var(--accent);border-radius:1px;transform:scale(0);
+  transition:transform .25s var(--ease-out);
 }
-.nav-links a:hover{color:var(--ink);}
-.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
-.nav-links a.active{color:var(--ink);}
+.nav-links > a:hover,.nav-links > a:focus-visible{color:var(--ink);}
+.nav-links > a.active::after,.nav-links .nav-drop-trigger.active::after{transform:scale(1);}
+.nav-links > a.active{color:var(--ink);}
+/* Hover highlight that glides between links (positioned by main.js). */
+.nav-hl{
+  position:absolute;z-index:0;top:50%;left:0;height:34px;margin-top:-17px;width:var(--hl-w,0px);
+  border-radius:calc(var(--pill-r) - 6px);background:rgba(18,18,18,.06);
+  transform:translateX(var(--hl-x,0px));opacity:0;pointer-events:none;
+  transition:transform .32s var(--ease-out),width .32s var(--ease-out),opacity .2s var(--ease-out);
+}
+.nav-links.has-hl .nav-hl{opacity:1;}
 
 /* Services / Resources dropdowns: distinctly Contractor Arsenal, not a generic
    floating white box. Trigger is a real link (clicking it navigates to the
    landing page); hover/focus-within reveals the panel, no click needed to open. */
 .nav-drop{position:relative;}
-.nav-drop::after{content:'';position:absolute;left:0;right:0;top:100%;height:16px;}
-.nav-drop-trigger{
-  display:inline-flex;align-items:center;gap:.32rem;position:relative;
-  font-family:inherit;font-size:.86rem;font-weight:600;color:var(--ink-soft);
-  padding:.35rem 0;transition:color .3s var(--ease-out);
-}
-.nav-drop-trigger::after{
-  content:'';position:absolute;left:0;bottom:-2px;width:100%;height:2px;
-  background:var(--accent);transform:scaleX(0);transform-origin:left;
-  transition:transform .2s var(--ease);
-}
+.nav-drop::after{content:'';position:absolute;left:0;right:0;top:100%;height:24px;}
+.nav-drop-trigger{display:inline-flex;align-items:center;gap:.32rem;font-family:inherit;}
 .nav-drop-chevron{width:10px;height:10px;flex-shrink:0;transition:transform .2s var(--ease-out);}
 .nav-drop-trigger:hover{color:var(--ink);}
-.nav-drop-trigger:hover::after,.nav-drop-trigger.active::after{transform:scaleX(1);}
 .nav-drop-trigger.active{color:var(--ink);}
 .nav-drop:hover .nav-drop-trigger,
 .nav-drop:focus-within .nav-drop-trigger{color:var(--ink);}
-.nav-drop:hover .nav-drop-trigger::after,
-.nav-drop:focus-within .nav-drop-trigger::after{transform:scaleX(1);}
 .nav-drop:hover .nav-drop-chevron,
 .nav-drop:focus-within .nav-drop-chevron{transform:rotate(180deg);}
 
 .nav-drop-panel{
-  position:absolute;top:calc(100% + 14px);left:50%;
+  position:absolute;top:calc(100% + 20px);left:50%;
   transform:translateX(-50%) translateY(6px);
   width:440px;max-width:calc(100vw - 32px);
   background:var(--canvas);border:1px solid var(--ink);border-radius:8px;
@@ -321,83 +349,115 @@ section{padding:var(--section-space) 0;}
 .nav-drop-foot-price{font-size:.78rem;color:var(--muted);font-weight:600;}
 .nav-drop-foot-link{font-size:.8rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
 
-.nav-right{display:flex;align-items:center;gap:1.4rem;}
+.nav-right{display:flex;align-items:center;gap:.35rem;flex-shrink:0;}
 .nav-cta{
+  position:relative;display:inline-flex;align-items:center;gap:.5rem;
   background:var(--accent);color:#fff;
-  padding:.68rem 1.35rem;border-radius:var(--r-md);
-  font-size:.86rem;font-weight:700;transition:background .15s;
+  padding:.66rem 1.15rem;border-radius:calc(var(--pill-r) - 5px);
+  font-size:.86rem;font-weight:700;transition:background .2s var(--ease-out),box-shadow .2s var(--ease-out);
+  box-shadow:0 6px 16px -8px rgba(217,39,39,.7);
 }
+.nav-cta::after{content:'→';display:inline-block;transition:transform .25s var(--ease-out);}
 .nav-cta:hover{background:var(--accent-deep);}
+.nav-cta:hover::after{transform:translateX(3px);}
 .nav-toggle{
-  display:none;background:none;border:none;cursor:pointer;padding:10px;
-  color:var(--ink);transition:color .3s var(--ease-out);
+  display:none;background:none;border:none;cursor:pointer;padding:10px;border-radius:calc(var(--pill-r) - 5px);
+  color:var(--ink);transition:color .3s var(--ease-out),background-color .2s var(--ease-out);
 }
-.nav-toggle svg{width:24px;height:24px;}
+.nav-toggle:hover{background:rgba(18,18,18,.06);}
+.nav-toggle svg{width:24px;height:24px;overflow:visible;}
+.nav-toggle line{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--ease-out),opacity .2s var(--ease-out);}
+.nav-toggle[aria-expanded="true"] line:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] line:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] line:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
 
-/* Scrolled state: solid black, light text */
-.nav.scrolled{
-  background:var(--black);border-bottom-color:transparent;
-  box-shadow:0 8px 28px rgba(0,0,0,.16);
+/* Scrolled state: solid black bar, light text */
+.nav.scrolled .nav-inner{
+  background:rgba(14,14,14,.9);border-color:rgba(255,255,255,.1);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 16px 36px -18px rgba(0,0,0,.55);
 }
 .nav.scrolled .nav-logo-mark .mark-dark{opacity:0;}
 .nav.scrolled .nav-logo-mark .mark-light{opacity:1;}
-.nav.scrolled .nav-links a.active,.nav.scrolled .nav-toggle{color:var(--ink-inv);}
-.nav.scrolled .nav-links a{color:var(--muted-inv);}
-.nav.scrolled .nav-links a:hover{color:var(--ink-inv);}
+.nav.scrolled .nav-links > a.active,.nav.scrolled .nav-toggle{color:var(--ink-inv);}
+.nav.scrolled .nav-links > a{color:var(--muted-inv);}
+.nav.scrolled .nav-links > a:hover{color:var(--ink-inv);}
 .nav.scrolled .nav-drop-trigger{color:var(--muted-inv);}
 .nav.scrolled .nav-drop-trigger.active{color:var(--ink-inv);}
 .nav.scrolled .nav-drop:hover .nav-drop-trigger,
 .nav.scrolled .nav-drop:focus-within .nav-drop-trigger{color:var(--ink-inv);}
+.nav.scrolled .nav-hl,.nav.nav-on-dark .nav-hl{background:rgba(255,255,255,.09);}
+.nav.scrolled .nav-toggle:hover,.nav.nav-on-dark .nav-toggle:hover{background:rgba(255,255,255,.09);}
 
 /* Pages whose hero sits on a dark background start in the scrolled look. */
-.nav.nav-on-dark:not(.scrolled){background:var(--black);border-bottom-color:var(--border-inv);}
+.nav.nav-on-dark:not(.scrolled) .nav-inner{background:rgba(14,14,14,.9);border-color:var(--border-inv);}
 .nav.nav-on-dark:not(.scrolled) .nav-logo-mark .mark-dark{opacity:0;}
 .nav.nav-on-dark:not(.scrolled) .nav-logo-mark .mark-light{opacity:1;}
 .nav.nav-on-dark:not(.scrolled) .nav-toggle{color:var(--ink-inv);}
-.nav.nav-on-dark:not(.scrolled) .nav-links a{color:var(--muted-inv);}
-.nav.nav-on-dark:not(.scrolled) .nav-links a:hover{color:var(--ink-inv);}
+.nav.nav-on-dark:not(.scrolled) .nav-links > a{color:var(--muted-inv);}
+.nav.nav-on-dark:not(.scrolled) .nav-links > a:hover,.nav.nav-on-dark:not(.scrolled) .nav-links > a.active{color:var(--ink-inv);}
 .nav.nav-on-dark:not(.scrolled) .nav-drop-trigger{color:var(--muted-inv);}
 .nav.nav-on-dark:not(.scrolled) .nav-drop-trigger.active{color:var(--ink-inv);}
 .nav.nav-on-dark:not(.scrolled) .nav-drop:hover .nav-drop-trigger,
 .nav.nav-on-dark:not(.scrolled) .nav-drop:focus-within .nav-drop-trigger{color:var(--ink-inv);}
 
+/* Mobile menu: a floating sheet that drops from the bar, over a dimmed page. */
 .nav-mobile{
-  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:999;
-  background:var(--canvas);padding:1.5rem var(--page-padding) calc(1.5rem + env(safe-area-inset-bottom));overflow-y:auto;
+  display:none;position:fixed;z-index:999;
+  top:calc(var(--nav-top) + var(--pill-h) + 8px);left:var(--nav-gutter);right:var(--nav-gutter);
+  max-height:calc(100vh - var(--nav-top) - var(--pill-h) - 20px);
+  max-height:calc(100dvh - var(--nav-top) - var(--pill-h) - 20px);
+  background:var(--canvas);border:1px solid var(--border);border-radius:var(--pill-r);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.45);
+  padding:.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
 }
-.nav-mobile.open{display:block;}
+.nav-mobile.open{display:block;animation:nav-sheet-in .32s var(--ease-out);}
+@keyframes nav-sheet-in{from{opacity:0;transform:translateY(-8px) scale(.985);}to{opacity:1;transform:none;}}
+.nav-mobile.open > *{animation:nav-item-in .4s var(--ease-out) both;}
+.nav-mobile.open > :nth-child(2){animation-delay:.03s;}
+.nav-mobile.open > :nth-child(3){animation-delay:.06s;}
+.nav-mobile.open > :nth-child(4){animation-delay:.09s;}
+.nav-mobile.open > :nth-child(5){animation-delay:.12s;}
+.nav-mobile.open > :nth-child(6){animation-delay:.15s;}
+.nav-mobile.open > :nth-child(7){animation-delay:.18s;}
+@keyframes nav-item-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+body.nav-open::after{
+  content:'';position:fixed;inset:0;z-index:998;background:rgba(14,14,14,.38);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:nav-scrim-in .3s var(--ease-out);
+}
+@keyframes nav-scrim-in{from{opacity:0;}to{opacity:1;}}
 /* CSS-only guard: if the menu was opened on a phone and the viewport then
    crosses back above the nav breakpoint (resize or rotation), force it shut
-   even though the JS .open class is still set. Beats .nav-mobile.open on
-   specificity via source order, so no stale open panel over the desktop nav. */
+   even though the JS .open class is still set. */
 @media(min-width:1181px){
   .nav-mobile.open{display:none;}
+  body.nav-open::after{display:none;}
 }
-.nav-mobile a{
+.nav-mobile > a,.nav-mobile-drop summary{
   display:flex;justify-content:space-between;align-items:center;
-  font-size:1.1rem;font-weight:600;color:var(--ink);
+  font-family:var(--display);font-size:1.55rem;font-weight:700;letter-spacing:.005em;text-transform:uppercase;line-height:1.1;color:var(--ink);
   -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
-  padding:1.125rem 0;border-bottom:1px solid var(--border-soft);
+  padding:1rem 0;border-bottom:1px solid var(--border-soft);
 }
+.nav-mobile > a::after{content:'→';font-family:var(--sans);font-size:1rem;color:var(--faint);transition:transform .2s var(--ease-out),color .2s;}
+.nav-mobile > a:active::after{transform:translateX(3px);color:var(--accent);}
+.nav-mobile > a.active{color:var(--accent);}
 .nav-mobile .mob-cta{
-  margin-top:1.5rem;justify-content:center;
-  background:var(--accent);color:#fff;border-radius:var(--r-md);border-bottom:none;padding:.9rem;
+  margin-top:1.25rem;justify-content:center;gap:.5rem;
+  font-family:var(--sans);font-size:1rem;text-transform:none;font-weight:700;letter-spacing:0;
+  background:var(--accent);color:#fff;border-radius:calc(var(--pill-r) - 4px);border-bottom:none;padding:1rem;
 }
+.nav-mobile .mob-cta::after{color:#fff;}
 .nav-mobile-drop{border-bottom:1px solid var(--border-soft);}
-.nav-mobile-drop summary{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:1.1rem;font-weight:600;color:var(--ink);padding:1.125rem 0;cursor:pointer;list-style:none;
-  -webkit-tap-highlight-color:transparent;
-}
+.nav-mobile-drop summary{cursor:pointer;list-style:none;border-bottom:0;}
 .nav-mobile-drop summary::-webkit-details-marker{display:none;}
-.nav-mobile-drop summary::after{content:'+';font-size:1.4rem;font-weight:400;color:var(--faint);}
-.nav-mobile-drop[open] summary::after{content:'\2013';}
+.nav-mobile-drop summary::after{content:'+';font-family:var(--sans);font-size:1.4rem;font-weight:400;color:var(--faint);transition:transform .25s var(--ease-out);}
+.nav-mobile-drop[open] summary::after{transform:rotate(45deg);color:var(--accent);}
 /* Nested rows: their own inset "chip," not browser text-selection styling. */
 .nav-mobile-drop a{
   display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:.8rem .8rem .8rem 1.1rem;margin-bottom:.3rem;
-  border-bottom:none;border-left:2px solid var(--border);border-radius:0 var(--r-sm) var(--r-sm) 0;
-  background:var(--surface-2);font-size:.92rem;font-weight:600;color:var(--ink-soft);
+  padding:.85rem .8rem .85rem 1.1rem;margin-bottom:.3rem;
+  border-left:2px solid var(--border);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  background:var(--surface-2);font-size:.95rem;font-weight:600;color:var(--ink-soft);
   -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
   transition:background .15s var(--ease-out),color .15s var(--ease-out),border-color .15s var(--ease-out);
 }
@@ -406,8 +466,10 @@ section{padding:var(--section-space) 0;}
   background:var(--surface-3);color:var(--ink);border-left-color:var(--accent);
 }
 .nav-mobile-drop a:active::after,.nav-mobile-drop a:focus-visible::after{color:var(--accent);}
-.nav-mobile-drop a:last-of-type{margin-bottom:1.1rem;}
+.nav-mobile-drop a:last-of-type{margin-bottom:1rem;}
 body.nav-open{overflow:hidden;}
+body.nav-open .nav-inner{background:var(--canvas);}
+body.nav-open .nav.scrolled .nav-inner,body.nav-open .nav.nav-on-dark .nav-inner{background:var(--black);}
 
 @media(max-width:1180px){
   .nav-links{display:none;}
@@ -418,14 +480,15 @@ body.nav-open{overflow:hidden;}
   :root{
     --nav-h:80px;
     --hero-gap-page:84px;--hero-bottom-page:72px;
-    --hero-gap-home:88px;--hero-bottom-home:72px;
+    --hero-gap-home:52px;--hero-bottom-home:56px;
   }
 }
 @media(max-width:640px){
   :root{
     --nav-h:75px;--logo-w:var(--logo-w-mobile);
+    --nav-top:10px;--nav-gutter:10px;--pill-h:56px;--pill-r:12px;
     --hero-gap-page:68px;--hero-bottom-page:56px;
-    --hero-gap-home:68px;--hero-bottom-home:48px;
+    --hero-gap-home:36px;--hero-bottom-home:44px;
   }
 }
 
@@ -764,7 +827,7 @@ body.nav-open{overflow:hidden;}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:2.5rem;}
 .footer-brand-name{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--ink-inv);margin-bottom:.75rem;text-transform:uppercase;}
 .footer-brand p{font-size:.88rem;line-height:1.65;max-width:230px;}
-.footer-col h4{font-family:var(--display);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-inv);margin-bottom:1.1rem;}
+.footer-col h4,.footer-col .footer-h{font-family:var(--display);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-inv);margin-bottom:1.1rem;}
 .footer-col ul{display:flex;flex-direction:column;gap:.65rem;}
 .footer-col a,.footer-col span{font-size:.86rem;color:var(--muted-inv);}
 .footer-col a:hover{color:var(--ink-inv);}
@@ -785,26 +848,24 @@ body.nav-open{overflow:hidden;}
 }
 
 /* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
-.reveal.visible{opacity:1;transform:none;}
+/* Hidden start states only apply once main.js has confirmed IntersectionObserver
+   (html.rv). Without JS, content is simply visible. */
+.reveal{transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.reveal-left,.reveal-right{transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);}
+.rv .reveal:not(.visible){opacity:0;transform:translateY(16px);}
+.rv .reveal-left:not(.visible){opacity:0;transform:translateX(-24px);}
+.rv .reveal-right:not(.visible){opacity:0;transform:translateX(24px);}
 .reveal-d1{transition-delay:.08s;}
 .reveal-d2{transition-delay:.16s;}
 .reveal-d3{transition-delay:.24s;}
-/* Directional variants for alternating left/right compositions */
-.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);}
-.reveal-left.visible{opacity:1;transform:none;}
-.reveal-right{opacity:0;transform:translateX(24px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);}
-.reveal-right.visible{opacity:1;transform:none;}
-/* Mobile: shorter, lighter reveals. Long fades + long stagger read as
-   "washed out" on a phone since flick-scrolling outruns them; a phone-sized
+/* Mobile: slide only, no fade. Text is always at full contrast; a phone-sized
    card also travels a shorter visual distance than it needs to on desktop. */
 @media(max-width:768px){
-  .reveal,.reveal-left,.reveal-right{
-    opacity:.35;transition-duration:.4s;transition-delay:0s;
-  }
-  .reveal{transform:translateY(10px);}
-  .reveal-left{transform:translateX(-12px);}
-  .reveal-right{transform:translateX(12px);}
+  .reveal,.reveal-left,.reveal-right{transition-duration:.4s;transition-delay:0s;}
+  .rv .reveal:not(.visible),.rv .reveal-left:not(.visible),.rv .reveal-right:not(.visible){opacity:1;}
+  .rv .reveal:not(.visible){transform:translateY(10px);}
+  .rv .reveal-left:not(.visible){transform:translateX(-12px);}
+  .rv .reveal-right:not(.visible){transform:translateX(12px);}
   .reveal-d1{transition-delay:.06s;}
   .reveal-d2{transition-delay:.12s;}
   .reveal-d3{transition-delay:.18s;}
@@ -999,7 +1060,7 @@ body.nav-open{overflow:hidden;}
 .article-intro{font-size:1.1rem;color:var(--ink-soft);line-height:1.6;max-width:680px;}
 .article-byline{display:flex;gap:1rem;margin-top:1.5rem;font-size:.8rem;color:var(--faint);}
 
-.article-layout{display:grid;grid-template-columns:220px 1fr;gap:3.5rem;align-items:start;padding-top:var(--section-space);padding-bottom:var(--section-space);}
+.article-layout{display:grid;grid-template-columns:220px 1fr;gap:3.5rem;align-items:start;}
 .article-toc{position:sticky;top:calc(var(--nav-h) + 24px);}
 .article-toc-label{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:1rem;}
 .article-toc a{display:block;font-size:.83rem;color:var(--muted);padding:.45rem 0 .45rem .8rem;border-left:2px solid var(--border);transition:color .15s,border-color .15s;}
@@ -1249,13 +1310,19 @@ html.nl-lock{overflow:hidden;}
 .mt-0{margin-top:0;}
 .text-center{text-align:center;}
 .hide-mobile{display:initial;}
+.nav-cta.hide-mobile{display:inline-flex;}
 /* This utility is used exclusively on the header's nav-cta. Keep the CTA
    visible as long as there's genuinely room for it, shrink it slightly as
    the header gets tight, and only hide it on the smallest phones where the
    mobile-menu CTA is the fallback. */
 @media(max-width:430px){
-  .nav-cta.hide-mobile{padding:.52rem .9rem;font-size:.76rem;}
+  .nav-cta.hide-mobile{padding:.55rem .8rem;font-size:.78rem;}
+  .nav-cta.hide-mobile::after{display:none;}
 }
 @media(max-width:359px){
   .hide-mobile{display:none;}
 }
+
+/* Skip link: visible only when focused from the keyboard. */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:2000;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;padding:.7rem 1rem;border-radius:var(--r-md);transition:top .2s var(--ease-out);}
+.skip-link:focus{top:12px;}

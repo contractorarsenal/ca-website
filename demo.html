@@ -22,150 +22,128 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:description" content="We build a real preview of your future website. Free, no credit card, no obligation.">
 <meta property="og:url" content="https://contractorarsenal.com/demo">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- CA:HEAD -->
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
+<script src="/site.js" defer></script>
+<!-- /CA:HEAD -->
 <style>
+/* Demo page: the form is the page. Shared parts come from site.css. */
+.dm{position:relative;overflow:hidden;padding:calc(var(--nav-h) + var(--hero-gap-page)) 0 clamp(3.5rem,7vw,5.5rem);border-bottom:1px solid var(--border);}
+.dm::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(18,18,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.05) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 12% 8%,#000,transparent 72%);mask-image:radial-gradient(ellipse 60% 55% at 12% 8%,#000,transparent 72%);}
+.dm-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"intro form" "next form";column-gap:clamp(2rem,5vw,4.5rem);row-gap:2.25rem;align-items:start;}
+.dm-intro{grid-area:intro;}
+.dm-intro .ph-title{font-size:clamp(2.6rem,5.6vw,5.2rem);max-width:12ch;}
+.dm-assure{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin-top:1.5rem;}
+.dm-assure li{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;padding:.48rem .8rem;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-soft);}
+.dm-assure li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);}
 
-.main-wrap{max-width:1100px;margin:0 auto;padding:1.5rem 24px 6rem;display:grid;grid-template-columns:42fr 58fr;gap:3.25rem;align-items:start;}
+/* what happens next */
+.dm-next{grid-area:next;border-top:1px solid var(--ink);padding-top:1.4rem;}
+.dm-next-h{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem;}
+.dm-steps{list-style:none;display:flex;flex-direction:column;gap:1.25rem;}
+.dm-steps li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem 1rem;align-items:start;}
+.dm-step-n{grid-row:1 / 3;width:2.6rem;height:2.6rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--black);color:#fff;font-family:var(--display);font-weight:800;font-size:1rem;}
+.dm-steps b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1.05;color:var(--ink);padding-top:.15rem;}
+.dm-steps p{font-size:.93rem;line-height:1.6;color:var(--ink-soft);}
 
-.next-panel{background:var(--surface);border:1.5px solid var(--border-soft);border-radius:var(--r-lg);padding:1.75rem;margin-bottom:1.75rem;overflow:hidden;}
-.next-panel h3{font-family:var(--display);font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--ink);margin-bottom:.6rem;}
-.plan-panel-note{font-size:.88rem;color:var(--muted);line-height:1.55;margin-bottom:1.1rem;}
-.plan-panel-price{font-family:var(--display);font-weight:800;font-size:1.7rem;color:var(--ink);margin-bottom:1rem;}
-.plan-panel-price span{font-size:.85rem;font-weight:600;color:var(--muted);text-transform:none;margin-left:.3rem;}
-.plan-panel-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.25rem;}
-.plan-panel-list li{display:flex;align-items:baseline;gap:.55rem;font-size:.9rem;color:var(--ink-soft);}
-.plan-panel-list li::before{content:'';width:6px;height:6px;background:var(--accent);flex-shrink:0;transform:translateY(-2px);}
+/* form card */
+.form-card{grid-area:form;position:sticky;top:calc(var(--nav-h) + 20px);background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.55);}
+.form-card-header{padding:1.6rem 1.75rem 1.3rem;border-top:4px solid var(--accent);border-bottom:1px solid var(--border-soft);}
+.fc-badge{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem;}
+.fc-title{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.3rem);line-height:1;color:var(--ink);text-transform:uppercase;}
+.fc-sub{font-size:.88rem;color:var(--muted);margin-top:.4rem;}
+.form-body{padding:1.6rem 1.75rem 1.9rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;}
+.form-field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.15rem;}
+.form-label{font-size:.9rem;font-weight:700;color:var(--ink);}
+.form-label .opt{font-size:.75rem;color:var(--muted);font-weight:600;margin-left:.35rem;}
+.form-input{width:100%;min-height:52px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem 1rem;font-size:1.05rem;color:var(--ink);font-family:var(--sans);outline:none;transition:border-color .15s,box-shadow .15s;}
+.form-input::placeholder{color:var(--faint);}
+.form-input:hover{border-color:#bdbdbd;}
+.form-input:focus,.form-input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,39,39,.22);}
 
-/* Optional plan question, inline in the form */
-.plan-radio-group{display:flex;flex-direction:column;gap:.55rem;}
-.plan-radio{
-  position:relative;display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;
-  border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;
-  transition:border-color .15s var(--ease),background .15s var(--ease);
-}
+/* plan question */
+.plan-q{border:0;padding:0;margin:0 0 1.15rem;min-width:0;}
+.plan-q legend{padding:0;margin-bottom:.55rem;}
+.plan-radio-group{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+.plan-radio{position:relative;display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.7rem .9rem;border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:border-color .15s var(--ease),background .15s var(--ease);}
 .plan-radio:hover{border-color:var(--ink);}
 .plan-radio.is-checked{border-color:var(--ink);background:var(--surface-2);}
 .plan-radio input{position:absolute;opacity:0;width:1px;height:1px;}
-.plan-radio-dot{
-  width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border);
-  flex-shrink:0;position:relative;transition:border-color .15s var(--ease);
-}
-.plan-radio-dot::after{
-  content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);
-  opacity:0;transform:scale(.4);transition:opacity .15s var(--ease),transform .15s var(--ease);
-}
+.plan-radio-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;position:relative;transition:border-color .15s var(--ease);}
+.plan-radio-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.4);transition:opacity .15s var(--ease),transform .15s var(--ease);}
 .plan-radio.is-checked .plan-radio-dot{border-color:var(--accent);}
 .plan-radio.is-checked .plan-radio-dot::after{opacity:1;transform:scale(1);}
+.plan-radio:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px;}
 .plan-radio input:focus-visible ~ .plan-radio-dot{outline:2px solid var(--accent);outline-offset:2px;}
-.plan-radio-label{font-size:.88rem;font-weight:600;color:var(--ink-soft);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;}
+.plan-radio-label{font-size:.9rem;font-weight:700;color:var(--ink-soft);display:flex;flex-direction:column;line-height:1.25;}
 .plan-radio.is-checked .plan-radio-label{color:var(--ink);}
 .plan-radio-price{font-size:.78rem;font-weight:600;color:var(--muted);}
 
-/* FORM CARD */
-.form-card{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;position:sticky;top:calc(var(--nav-h) + 20px);}
-.form-card-header{padding:1.75rem 1.75rem 1.4rem;border-bottom:1px solid var(--border-soft);}
-.fc-badge{display:inline-flex;font-family:var(--display);font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;}
-.fc-title{font-family:var(--display);font-weight:700;font-size:1.8rem;color:var(--ink);text-transform:uppercase;}
-.fc-sub{font-size:.86rem;color:var(--muted);margin-top:.3rem;}
-.form-body{padding:1.6rem 1.75rem 1.9rem;}
+/* plan note (updates with the plan question) */
+.next-panel{margin:0 0 1.2rem;padding:1rem 1.1rem;background:var(--surface-2);border:1px solid var(--border-soft);border-left:3px solid var(--accent);border-radius:var(--r-md);overflow:hidden;}
+.next-panel h3{font-family:var(--display);font-weight:800;font-size:1.1rem;text-transform:uppercase;color:var(--ink);margin-bottom:.2rem;}
+.plan-panel-note{font-size:.86rem;color:var(--ink-soft);line-height:1.55;margin-bottom:.45rem;}
+.plan-panel-price{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--ink);margin-bottom:.35rem;}
+.plan-panel-price span{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:none;margin-left:.25rem;font-family:var(--sans);}
+.plan-panel-list{display:flex;flex-wrap:wrap;gap:.3rem 1rem;list-style:none;}
+.plan-panel-list li{display:flex;align-items:baseline;gap:.45rem;font-size:.82rem;color:var(--ink-soft);}
+.plan-panel-list li::before{content:'';width:5px;height:5px;background:var(--accent);flex-shrink:0;transform:translateY(-2px);}
+[data-plan-state="unsure"] h3,[data-plan-state="unsure"] .plan-panel-price,[data-plan-state="unsure"] .trust-lines{display:none;}
+[data-plan-state="unsure"] .plan-panel-note{margin:0;}
 
-.form-field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem;}
-.form-label{font-size:.85rem;font-weight:700;color:var(--ink);}
-.form-label .opt{font-size:.72rem;color:var(--faint);font-weight:500;margin-left:.3rem;text-transform:none;}
-.form-input{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.85rem .95rem;font-size:1rem;color:var(--ink);outline:none;font-family:var(--sans);transition:border-color .15s;width:100%;}
-.form-input::placeholder{color:var(--faint);}
-.form-input:focus{border-color:var(--accent);}
-
-.btn-submit{width:100%;padding:1rem;border-radius:var(--r-md);background:var(--accent);color:#fff;font-size:1rem;font-weight:800;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .15s;margin-top:.5rem;}
+/* submit */
+.btn-submit{width:100%;min-height:58px;padding:1rem;border-radius:var(--r-md);background:var(--accent);color:#fff;font-size:1.08rem;font-weight:800;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:background .15s,transform .2s var(--ease-out);margin-top:.4rem;}
 .btn-submit:hover{background:var(--accent-deep);}
-.btn-submit:disabled{opacity:.55;cursor:not-allowed;}
+.btn-submit:active{transform:translateY(1px);}
+.btn-submit:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+.btn-submit:disabled{opacity:.6;cursor:progress;}
+.form-fine{margin-top:.9rem;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:center;}
+.form-error{display:none;margin-top:.9rem;padding:.85rem 1rem;border:1.5px solid var(--accent);border-radius:var(--r-md);background:var(--accent-tint);font-size:.88rem;line-height:1.5;color:var(--ink);}
+.form-error.visible{display:block;}
 
-.trust-lines{display:flex;flex-direction:column;gap:.4rem;margin-top:1rem;}
-.trust-lines span{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted);}
-.trust-lines span::before{content:'';width:6px;height:6px;background:var(--accent);flex-shrink:0;}
-.trust-lines .price-note{color:var(--ink-soft);font-weight:600;}
-
-.form-success{display:none;text-align:center;padding:3rem 1.75rem;}
+/* confirmation */
+.form-success{display:none;padding:2.5rem 1.75rem 2.25rem;}
 .form-success.visible{display:block;}
-.success-icon{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;}
-.success-icon svg{width:28px;height:28px;}
-.success-icon svg path{
-  stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:24;stroke-dashoffset:24;animation:draw-check .5s var(--ease-out) .1s forwards;
-}
+.success-icon{width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+.success-icon svg{width:30px;height:30px;}
+.success-icon svg path{stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:draw-check .5s var(--ease-out) .1s forwards;}
 @keyframes draw-check{to{stroke-dashoffset:0;}}
-.success-title{font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--ink);margin-bottom:.5rem;text-transform:uppercase;}
-.success-body{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:320px;margin:0 auto;}
+.success-title{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4vw,3rem);line-height:.95;color:var(--ink);text-transform:uppercase;outline:none;}
+.success-body{margin-top:.6rem;font-size:1rem;color:var(--ink-soft);line-height:1.6;}
+.success-next{list-style:none;margin:1.5rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--border-soft);display:flex;flex-direction:column;gap:.9rem;counter-reset:s;}
+.success-next li{position:relative;padding-left:2.4rem;font-size:.93rem;color:var(--ink-soft);line-height:1.5;counter-increment:s;}
+.success-next li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--black);color:#fff;font:800 .8rem/1.7rem var(--display);text-align:center;}
+.success-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem;}
+.success-links .btn{flex:1 1 auto;justify-content:center;}
 
-@media(max-width:900px){
-  .main-wrap{grid-template-columns:1fr;}
-  .form-card{position:static;}
-}
-
-/* DEMO 2.0: info column */
-.dm-info{display:flex;flex-direction:column;gap:1.5rem;min-width:0;}
-.dm-info .next-panel{margin-bottom:0;}
-.dm-block{background:var(--surface);border:1.5px solid var(--border-soft);border-radius:var(--r-lg);padding:1.6rem 1.75rem;}
-.dm-h{font-family:var(--display);font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--ink);margin-bottom:1rem;line-height:1.1;}
-.dm-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.85rem;}
-.dm-list li{position:relative;padding-left:1.35rem;font-size:.92rem;line-height:1.55;color:var(--ink-soft);}
-.dm-list li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--accent);}
-.dm-list b,.dm-steps b{color:var(--ink);}
-.dm-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem;}
-.dm-steps li{display:flex;gap:.9rem;font-size:.92rem;line-height:1.55;color:var(--ink-soft);}
-.dm-step-n{flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--black);color:#fff;font-family:var(--display);font-weight:800;font-size:.85rem;border-radius:var(--r-sm);}
-.dm-works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;}
-.dm-work{display:block;border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color .2s,transform .25s var(--ease-out);}
+/* proof */
+.dm-works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;list-style:none;}
+.dm-work{display:block;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);transition:border-color .25s,transform .4s var(--ease-out);}
 .dm-work:hover{border-color:var(--ink);transform:translateY(-3px);}
 .dm-work img{display:block;width:100%;height:auto;aspect-ratio:1120/700;object-fit:cover;object-position:top;border-bottom:1px solid var(--border-soft);}
-.dm-work span{display:block;padding:.55rem .65rem .65rem;font-size:.7rem;color:var(--muted);line-height:1.35;}
-.dm-work b{display:block;font-size:.78rem;color:var(--ink);}
-.dm-more{display:inline-block;margin-top:1rem;font-size:.86rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-.form-error{display:none;margin-top:.9rem;padding:.8rem .95rem;border:1.5px solid var(--accent);border-radius:var(--r-md);background:var(--accent-tint);font-size:.86rem;line-height:1.5;color:var(--ink);}
-.form-error.visible{display:block;}
-.success-next{list-style:none;padding:0;margin:1.5rem auto 0;max-width:340px;text-align:left;display:flex;flex-direction:column;gap:.6rem;}
-.success-next li{position:relative;padding-left:1.2rem;font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
-.success-next li::before{content:'';position:absolute;left:0;top:.5em;width:6px;height:6px;background:var(--accent);}
-.success-link{display:inline-block;margin-top:1.4rem;font-size:.88rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
+.dm-work span{display:block;padding:.85rem 1rem 1rem;font-size:.8rem;color:var(--muted);line-height:1.4;}
+.dm-work b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.2rem;color:var(--ink);}
+
 @media(max-width:900px){
-  .form-card{order:-1;}
-  .main-wrap{gap:1.75rem;padding-left:var(--page-padding);padding-right:var(--page-padding);}
+  .dm-grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "next";row-gap:1.75rem;}
+  .form-card{position:static;}
+  .dm-intro .ph-title{max-width:none;}
 }
-@media(max-width:520px){
-  .dm-works{grid-template-columns:1fr 1fr;}
-  .dm-works .dm-work:nth-child(3){display:none;}
-  .dm-block{padding:1.3rem 1.2rem;}
-  .form-card-header,.form-body{padding-left:1.2rem;padding-right:1.2rem;}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr;}
+  .plan-radio-group{grid-template-columns:1fr;}
+  .form-card-header,.form-body,.form-success{padding-left:1.2rem;padding-right:1.2rem;}
+  .dm-works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin:0 calc(var(--page-padding) * -1);padding:0 var(--page-padding) .5rem;}
+  .dm-works li{flex:0 0 78%;scroll-snap-align:start;}
 }
-@media(prefers-reduced-motion:reduce){.dm-work{transition:none;}.dm-work:hover{transform:none;}}
-
-/* DEMO 2.1: one info card, quieter proof, form leads */
-.main-wrap{grid-template-columns:38fr 62fr;}
-.dm-h--next{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--border-soft);}
-.dm-steps li{align-items:center;}
-.dm-proof-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;}
-.form-card{box-shadow:0 30px 70px -44px rgba(0,0,0,.5);}
-.form-card-header{border-top:4px solid var(--accent);}
-.form-fine{margin-top:.9rem;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center;}
-@media(max-width:900px){.main-wrap{grid-template-columns:1fr;}.dm-proof{display:none;}}
-
-/* DEMO 3.0: the form is the page. One column, compact plan note, proof below. */
-.main-wrap--solo{grid-template-columns:1fr;max-width:680px;gap:2.5rem;padding-top:.5rem;}
-.main-wrap--solo .form-card{position:static;order:0;}
-.main-wrap--solo .next-panel{margin:0 0 1.1rem;padding:1rem 1.1rem;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);}
-.main-wrap--solo .next-panel h3{font-size:1rem;margin-bottom:.25rem;}
-.main-wrap--solo .plan-panel-price{font-size:1.25rem;margin-bottom:.4rem;}
-.main-wrap--solo .plan-panel-note{font-size:.84rem;margin-bottom:.5rem;}
-.main-wrap--solo .plan-panel-list{flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem;}
-.main-wrap--solo .plan-panel-list li{font-size:.8rem;}
-.main-wrap--solo [data-plan-state="unsure"] h3,.main-wrap--solo [data-plan-state="unsure"] .plan-panel-price,.main-wrap--solo [data-plan-state="unsure"] .trust-lines{display:none;}
-.main-wrap--solo [data-plan-state="unsure"] .plan-panel-note{margin:0;}
-.main-wrap--solo .dm-proof{display:block;}
-.main-wrap--solo .dm-proof-label{text-align:center;}
-@media(max-width:520px){.main-wrap--solo .dm-works{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}.main-wrap--solo .dm-works .dm-work:nth-child(3){display:block;}.main-wrap--solo .dm-work span{padding:.4rem .45rem .5rem;font-size:.62rem;}.main-wrap--solo .dm-work b{font-size:.68rem;}}
+@media(prefers-reduced-motion:reduce){.dm-work,.btn-submit{transition:none;}.dm-work:hover{transform:none;}.success-icon svg path{animation:none;stroke-dashoffset:0;}}
 </style>
 </head>
 <body>
@@ -174,255 +152,251 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<!-- CA:NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Contractor Arsenal homepage">
+    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
       <span class="nav-logo-mark">
-        <img src="assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
+        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
+        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
       </span>
     </a>
-    <nav class="nav-links">
-      <a href="work">Work</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
       <div class="nav-drop">
-        <a href="services" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
+        <a href="/services" class="nav-drop-trigger" data-nav="services" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
         <div class="nav-drop-panel">
           <div class="nav-drop-label">Services</div>
-        <a href="services" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Websites</span>
-            <span class="nav-drop-row-title">Contractor Websites</span>
-            <span class="nav-drop-row-desc">Built around your services, market, and customers.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="seo" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Search</span>
-            <span class="nav-drop-row-title">SEO</span>
-            <span class="nav-drop-row-desc">Help Google understand what you do and where you work.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="ai-search" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">AI Search</span>
-            <span class="nav-drop-row-title">AEO + GEO</span>
-            <span class="nav-drop-row-desc">Help AI tools understand your business.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="google-business" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Local</span>
-            <span class="nav-drop-row-title">Google Business</span>
-            <span class="nav-drop-row-desc">Connect your site with your local Google presence.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="lead-capture" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Leads</span>
-            <span class="nav-drop-row-title">Lead Capture</span>
-            <span class="nav-drop-row-desc">Make it easy for visitors to call or request an estimate.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="nav-drop-foot">
             <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="services" class="nav-drop-foot-link">View All Services →</a>
+            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
           </div>
         </div>
       </div>
-      <a href="pricing">Pricing</a>
-      <a href="resources">Resources</a>
-      <a href="about">Company</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/resources" data-nav="resources">Resources</a>
+      <a href="/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right">
-      <a href="demo" class="nav-cta hide-mobile">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-mobile" id="navMobile">
-  <a href="work">Work</a>
+  <a href="/work" data-nav="work">Work</a>
   <details class="nav-mobile-drop">
     <summary>Services</summary>
-    <a href="services">Contractor Websites</a>
-    <a href="seo">SEO</a>
-    <a href="ai-search">AEO + GEO</a>
-    <a href="google-business">Google Business</a>
-    <a href="lead-capture">Lead Capture</a>
+    <a href="/services">Contractor Websites</a>
+    <a href="/seo">Search Visibility</a>
+    <a href="/ai-search">AI Search</a>
+    <a href="/google-business">Google Business</a>
+    <a href="/lead-capture">Lead Capture</a>
+    <a href="/services#all-services">View All Services</a>
   </details>
-  <a href="pricing">Pricing</a>
-  <a href="resources">Resources</a>
-  <a href="about">Company</a>
-  <a href="demo" class="mob-cta">Get a Free Demo</a>
+  <a href="/pricing" data-nav="pricing">Pricing</a>
+  <a href="/resources" data-nav="resources">Resources</a>
+  <a href="/about" data-nav="about">About</a>
+  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
 </div>
+<!-- /CA:NAV -->
 
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Free Website Demo</div>
-    <h1 class="h-display center">See what your new<br>website could <em>look like.</em></h1>
-    <p class="h-sub center" style="margin-top:.85rem;">Send us the basics. We'll build a preview around your real company.</p>
+<main id="main">
+<section class="dm" aria-labelledby="dm-title">
+  <div class="wrap dm-grid">
+    <div class="dm-intro">
+      <p class="eyebrow">Free Website Demo</p>
+      <h1 class="ph-title" id="dm-title">See what your new website could <em>look like.</em></h1>
+      <p class="ph-sub">Send us the basics. We'll build a preview around your real company, services, and market.</p>
+      <ul class="dm-assure">
+        <li>Free</li>
+        <li>No payment required</li>
+        <li>No obligation</li>
+      </ul>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <div class="form-card-header">
+        <p class="fc-badge">Free. No Payment Required.</p>
+        <h2 class="fc-title">Get My Free Demo</h2>
+        <p class="fc-sub">Four fields. Takes about 30 seconds.</p>
+      </div>
+      <div class="form-body">
+        <div id="formBody">
+          <form id="demoForm">
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="full_name">Name</label>
+                <input class="form-input" type="text" id="full_name" name="full_name" placeholder="Your full name" required autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="business_name">Company Name</label>
+                <input class="form-input" type="text" id="business_name" name="business_name" placeholder="Your company name" required autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="phone">Phone</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(xxx) xxx-xxxx" required autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="website">Current Website <span class="opt">Optional</span></label>
+              <input class="form-input" type="text" id="website" name="website" placeholder="www.example.com" autocomplete="url" inputmode="url" autocapitalize="none">
+            </div>
+            <fieldset class="plan-q">
+              <legend class="form-label">Which option sounds closest? <span class="opt">Optional</span></legend>
+              <div class="plan-radio-group" data-plan-group>
+                <label class="plan-radio is-checked">
+                  <input type="radio" name="interested_plan" value="Not sure yet" data-plan="unsure" checked>
+                  <span class="plan-radio-dot"></span>
+                  <span class="plan-radio-label">Not sure</span>
+                </label>
+                <label class="plan-radio">
+                  <input type="radio" name="interested_plan" value="Contractor Growth ($297/mo)" data-plan="growth">
+                  <span class="plan-radio-dot"></span>
+                  <span class="plan-radio-label">Contractor Growth <span class="plan-radio-price">$297/mo</span></span>
+                </label>
+                <label class="plan-radio">
+                  <input type="radio" name="interested_plan" value="Contractor Growth+ ($497/mo)" data-plan="growth-plus">
+                  <span class="plan-radio-dot"></span>
+                  <span class="plan-radio-label">Contractor Growth+ <span class="plan-radio-price">$497/mo</span></span>
+                </label>
+                <label class="plan-radio">
+                  <input type="radio" name="interested_plan" value="Contractor Pro ($997/mo)" data-plan="pro">
+                  <span class="plan-radio-dot"></span>
+                  <span class="plan-radio-label">Contractor Pro <span class="plan-radio-price">$997/mo</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="next-panel" data-plan-panel aria-live="polite">
+              <div class="plan-panel-inner" data-plan-state="unsure">
+                <h3>Not sure yet?</h3>
+                <p class="plan-panel-note">No problem. Your demo is free either way. This just gives us an idea of what your company might need.</p>
+                <div class="plan-panel-price">$297<span>/mo starting at</span></div>
+                <div class="trust-lines">
+                  <span>No payment required</span>
+                  <span>No obligation</span>
+                  <span>We'll help you choose later</span>
+                </div>
+              </div>
+              <div class="plan-panel-inner" data-plan-state="growth" hidden>
+                <h3>Contractor Growth</h3>
+                <div class="plan-panel-price">$297<span>/mo</span></div>
+                <p class="plan-panel-note">Best for a focused contractor website.</p>
+                <ul class="plan-panel-list">
+                  <li>Custom website</li>
+                  <li>Mobile-first design</li>
+                  <li>Built for search</li>
+                  <li>Lead forms &amp; click-to-call</li>
+                  <li>Hosting &amp; SSL</li>
+                  <li>Updates &amp; support</li>
+                </ul>
+              </div>
+              <div class="plan-panel-inner" data-plan-state="growth-plus" hidden>
+                <h3>Contractor Growth+</h3>
+                <div class="plan-panel-price">$497<span>/mo</span></div>
+                <p class="plan-panel-note">Best for businesses that need more services, more pages, and a deeper search presence.</p>
+                <ul class="plan-panel-list">
+                  <li>Everything in Growth</li>
+                  <li>Expanded service pages</li>
+                  <li>Deeper search visibility</li>
+                </ul>
+              </div>
+              <div class="plan-panel-inner" data-plan-state="pro" hidden>
+                <h3>Contractor Pro</h3>
+                <div class="plan-panel-price">$997<span>/mo</span></div>
+                <p class="plan-panel-note">Best for larger contractor businesses with expanded services, markets, and content needs.</p>
+                <ul class="plan-panel-list">
+                  <li>Everything in Growth+</li>
+                  <li>Multiple service areas</li>
+                  <li>Priority support</li>
+                </ul>
+              </div>
+            </div>
+
+            <input type="hidden" name="access_key" value="5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c">
+            <input type="hidden" name="subject" value="New Demo Request (Contractor Arsenal)">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              Get My Free Demo
+              <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="form-error" id="formError" role="alert" tabindex="-1"></div>
+            <p class="form-fine">No payment required. No obligation. Plans start at $297/month if you decide to move forward.</p>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></div>
+          <h2 class="success-title" id="successTitle" tabindex="-1">You're In.</h2>
+          <p class="success-body">Your request came through. We've got your information and we'll take it from here. Here is what happens now:</p>
+          <ol class="success-next">
+            <li>We build your demo around your real company, services, and market.</li>
+            <li>We reach out at the phone number or email you gave us when it is ready.</li>
+            <li>You review it. No payment is required to see it.</li>
+          </ol>
+          <div class="success-links">
+            <a href="/work" class="btn btn-primary" data-cta="all_work" data-cta-location="demo_success">See our work while you wait <span class="arr" aria-hidden="true">→</span></a>
+            <a href="/pricing" class="btn btn-outline" data-cta="pricing" data-cta-location="demo_success">Compare plans</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="dm-next" aria-labelledby="dm-next-h">
+      <h2 class="dm-next-h" id="dm-next-h">What happens next</h2>
+      <ol class="dm-steps">
+        <li><span class="dm-step-n" aria-hidden="true">1</span><b>Send the basics</b><p>Your name, company, phone and email. Your current website and plan question are optional.</p></li>
+        <li><span class="dm-step-n" aria-hidden="true">2</span><b>We build your demo</b><p>We build it around your real company, services, and market, and reach out by phone or email when it is ready.</p></li>
+        <li><span class="dm-step-n" aria-hidden="true">3</span><b>You decide</b><p>Review it with no payment and no obligation. If you move forward, your site launches within 48 hours after you approve your demo.</p></li>
+      </ol>
+    </aside>
   </div>
 </section>
 
-<div class="main-wrap main-wrap--solo">
-  <!-- FORM CARD -->
-  <div class="form-card reveal">
-    <div class="form-card-header">
-      <div class="fc-badge">Free. No Payment Required.</div>
-      <div class="fc-title">Get My Free Demo</div>
-      <div class="fc-sub">Four fields. Takes about 30 seconds.</div>
+<section class="sec sec--tint" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">Real Client Websites</p><h2 class="sec-title" id="proof-title">Sites we have <em>built.</em></h2></div>
+      <a href="/work" class="text-link" data-cta="all_work" data-cta-location="demo_proof">See all our work →</a>
     </div>
-    <div class="form-body">
-      <div id="formBody">
-        <form id="demoForm">
-          <div class="form-field">
-            <label class="form-label" for="full_name">Name</label>
-            <input class="form-input" type="text" id="full_name" name="full_name" placeholder="Your full name" required autocomplete="name">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="business_name">Company Name</label>
-            <input class="form-input" type="text" id="business_name" name="business_name" placeholder="Your company name" required autocomplete="organization">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="phone">Phone</label>
-            <input class="form-input" type="tel" id="phone" name="phone" placeholder="(xxx) xxx-xxxx" required autocomplete="tel" inputmode="tel">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="email">Email</label>
-            <input class="form-input" type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="website">Current Website <span class="opt">Optional</span></label>
-            <input class="form-input" type="text" id="website" name="website" placeholder="www.example.com" autocomplete="url" inputmode="url" autocapitalize="none">
-          </div>
-          <div class="form-field">
-            <label class="form-label">Which option sounds closest? <span class="opt">Optional</span></label>
-            <div class="plan-radio-group" data-plan-group>
-              <label class="plan-radio is-checked">
-                <input type="radio" name="interested_plan" value="Not sure yet" data-plan="unsure" checked>
-                <span class="plan-radio-dot"></span>
-                <span class="plan-radio-label">Not sure</span>
-              </label>
-              <label class="plan-radio">
-                <input type="radio" name="interested_plan" value="Contractor Growth ($297/mo)" data-plan="growth">
-                <span class="plan-radio-dot"></span>
-                <span class="plan-radio-label">Contractor Growth <span class="plan-radio-price">$297/mo</span></span>
-              </label>
-              <label class="plan-radio">
-                <input type="radio" name="interested_plan" value="Contractor Growth+ ($497/mo)" data-plan="growth-plus">
-                <span class="plan-radio-dot"></span>
-                <span class="plan-radio-label">Contractor Growth+ <span class="plan-radio-price">$497/mo</span></span>
-              </label>
-              <label class="plan-radio">
-                <input type="radio" name="interested_plan" value="Contractor Pro ($997/mo)" data-plan="pro">
-                <span class="plan-radio-dot"></span>
-                <span class="plan-radio-label">Contractor Pro <span class="plan-radio-price">$997/mo</span></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="next-panel" data-plan-panel>
-            <div class="plan-panel-inner" data-plan-state="unsure">
-              <h3>Not sure yet?</h3>
-              <p class="plan-panel-note">No problem. Your demo is free either way. This just gives us an idea of what your company might need.</p>
-              <div class="plan-panel-price">$297<span>/mo starting at</span></div>
-              <div class="trust-lines">
-                <span>No payment required</span>
-                <span>No obligation</span>
-                <span>We'll help you choose later</span>
-              </div>
-            </div>
-            <div class="plan-panel-inner" data-plan-state="growth" hidden>
-              <h3>Contractor Growth</h3>
-              <div class="plan-panel-price">$297<span>/mo</span></div>
-              <p class="plan-panel-note">Best for a focused contractor website.</p>
-              <ul class="plan-panel-list">
-                <li>Custom website</li>
-                <li>Mobile-first design</li>
-                <li>Built for search</li>
-                <li>Lead forms &amp; click-to-call</li>
-                <li>Hosting &amp; SSL</li>
-                <li>Updates &amp; support</li>
-              </ul>
-            </div>
-            <div class="plan-panel-inner" data-plan-state="growth-plus" hidden>
-              <h3>Contractor Growth+</h3>
-              <div class="plan-panel-price">$497<span>/mo</span></div>
-              <p class="plan-panel-note">Best for businesses that need more services, more pages, and a deeper search presence.</p>
-              <ul class="plan-panel-list">
-                <li>Everything in Growth</li>
-                <li>Expanded service pages</li>
-                <li>Deeper search visibility</li>
-              </ul>
-            </div>
-            <div class="plan-panel-inner" data-plan-state="pro" hidden>
-              <h3>Contractor Pro</h3>
-              <div class="plan-panel-price">$997<span>/mo</span></div>
-              <p class="plan-panel-note">Best for larger contractor businesses with expanded services, markets, and content needs.</p>
-              <ul class="plan-panel-list">
-                <li>Everything in Growth+</li>
-                <li>Multiple service areas</li>
-                <li>Priority support</li>
-              </ul>
-            </div>
-          </div>
-
-          <input type="hidden" name="access_key" value="5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c">
-          <input type="hidden" name="subject" value="New Demo Request (Contractor Arsenal)">
-          <input type="checkbox" name="botcheck" style="display:none">
-
-          <button type="submit" class="btn-submit" id="submitBtn">
-            Get My Free Demo
-            <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-          <div class="form-error" id="formError" role="alert" tabindex="-1"></div>
-          <p class="form-fine">No payment required. No obligation. Plans start at $297/month if you decide to move forward.</p>
-        </form>
-      </div>
-      <div class="form-success" id="formSuccess">
-        <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></div>
-        <div class="success-title" id="successTitle" tabindex="-1">You're In.</div>
-        <p class="success-body">We've got your information. We'll take it from here.</p>
-        <ul class="success-next">
-          <li>We build your demo around your real company, services, and market.</li>
-          <li>We reach out at the phone number or email you gave us when it is ready.</li>
-          <li>No payment is required to see it.</li>
-        </ul>
-        <a href="work" class="success-link" data-cta="all_work" data-cta-location="demo_success">See our work while you wait →</a>
-      </div>
-    </div>
+    <ul class="dm-works">
+      <li data-rv><a class="dm-work" href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Refined Painting">
+        <img src="/assets/work/refined-painting-desktop-640.webp" srcset="/assets/work/refined-painting-desktop-640.webp 640w, /assets/work/refined-painting-desktop-1120.webp 1120w" sizes="(max-width:560px) 78vw, 360px" alt="Refined Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
+        <span><b>Refined Painting</b>Painting · Seattle &amp; Eastside, WA</span>
+      </a></li>
+      <li data-rv style="--rv-d:.06s"><a class="dm-work" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Seattle King Roofing">
+        <img src="/assets/work/seattle-king-roofing-desktop-640.webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:560px) 78vw, 360px" alt="Seattle King Roofing website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
+        <span><b>Seattle King Roofing</b>Roofing · Everett, WA</span>
+      </a></li>
+      <li data-rv style="--rv-d:.12s"><a class="dm-work" href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Golden Oak Painting">
+        <img src="/assets/work/golden-oak-painting-desktop-640.webp" srcset="/assets/work/golden-oak-painting-desktop-640.webp 640w, /assets/work/golden-oak-painting-desktop-1120.webp 1120w" sizes="(max-width:560px) 78vw, 360px" alt="Golden Oak Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
+        <span><b>Golden Oak Painting</b>Painting · Bothell, WA</span>
+      </a></li>
+    </ul>
   </div>
-  <div class="dm-proof reveal">
-    <div class="dm-proof-label">Sites we have built</div>
-    <div class="dm-works">
-        <a class="dm-work" href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Refined Painting">
-          <img src="assets/work/refined-painting-desktop.jpg" alt="Refined Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-          <span><b>Refined Painting</b>Painting · Seattle &amp; Eastside, WA</span>
-        </a>
-        <a class="dm-work" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Seattle King Roofing">
-          <img src="assets/work/seattle-king-roofing-desktop.jpg" alt="Seattle King Roofing website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-          <span><b>Seattle King Roofing</b>Roofing · Everett, WA</span>
-        </a>
-        <a class="dm-work" href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" data-cta="work_card" data-cta-location="demo_proof" data-cta-label="Golden Oak Painting">
-          <img src="assets/work/golden-oak-painting-desktop.jpg" alt="Golden Oak Painting website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async">
-          <span><b>Golden Oak Painting</b>Painting · Bothell, WA</span>
-        </a>
-    </div>
-  </div>
-</div>
+</section>
 
+</main>
+
+<!-- CA:FOOTER -->
 <footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
   <div class="wrap footer-main">
     <div class="footer-news" id="newsletter" data-nl-inline-wrap>
       <div>
@@ -444,49 +418,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Websites built for contractors who want more calls, estimate requests, and booked work.</p>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         <ul>
-          <li><a href="services">Contractor Websites</a></li>
-          <li><a href="seo">SEO</a></li>
-          <li><a href="ai-search">AEO + GEO</a></li>
-          <li><a href="google-business">Google Business</a></li>
-          <li><a href="lead-capture">Lead Capture</a></li>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="work">Work</a></li>
-          <li><a href="pricing">Pricing</a></li>
-          <li><a href="industries">Industries</a></li>
-          <li><a href="partner">Free CRM</a></li>
-          <li><a href="arsenal">Arsenal 001</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         <ul>
-          <li><a href="resources">Growth Library</a></li>
-          <li><a href="resources#websites">Websites</a></li>
-          <li><a href="resources#search-visibility">Search Visibility</a></li>
-          <li><a href="resources#google-business">Google Business</a></li>
-          <li><a href="resources#leads">Leads</a></li>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h2 class="footer-h">Service Areas</h2>
         <ul>
-          <li><a href="service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="service-areas/" style="font-weight:700;">View All Service Areas →</a></li>
+          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
+          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
+          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
+          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
+          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
+          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
         </ul>
       </div>
     </div>
@@ -494,13 +470,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
     <div class="footer-bottom-links">
-      <a href="privacy">Privacy</a>
-      <a href="terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="mailto:hello@contractorarsenal.com">Email</a>
     </div>
   </div>
 </footer>
+<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>

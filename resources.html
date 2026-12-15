@@ -22,24 +22,40 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:description" content="Practical guides on websites, search visibility, Google Business, leads, and Google Ads, written for contractors, not marketers.">
 <meta property="og:url" content="https://contractorarsenal.com/resources">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- CA:HEAD -->
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
+<script src="/site.js" defer></script>
+<!-- /CA:HEAD -->
 <style>
-.page-hero .h-sub{margin:1rem auto 0;}
-.res-note{font-size:.8rem;color:var(--faint);font-weight:600;margin-top:1rem;}
-.res-read-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-.res-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem auto 3rem;}
-.res-jump-link{font-size:.82rem;font-weight:700;color:var(--ink);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.5rem .95rem;background:var(--surface);transition:border-color .2s,background .2s,color .2s;}
-.res-jump-link:hover,.res-jump-link:focus-visible{border-color:var(--ink);background:var(--ink);color:#fff;}
-.res-jump-link.is-featured{border-color:var(--accent);color:var(--accent-deep);}
-.res-jump-link.is-featured:hover,.res-jump-link.is-featured:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;}
-.res-local-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;}
-.res-local-grid .res-start-card h3{font-size:1.15rem;}
-@media(max-width:1080px){.res-local-grid{grid-template-columns:1fr 1fr;}}
-@media(max-width:620px){.res-local-grid{grid-template-columns:1fr;}.res-jump{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch;}.res-jump-link{white-space:nowrap;flex-shrink:0;}}
-@media(prefers-reduced-motion:reduce){.res-jump-link{transition:none;}}
+/* Growth Library: editorial hub. Featured + category blocks are generated
+   (CA:GEN library-featured, CA:GEN library); search runs in main.js. */
+.lib-hero .ph-title{max-width:12ch;}
+.lib-masthead{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:1rem;margin-bottom:1.6rem;border-bottom:1px solid var(--ink);}
+.lib-masthead span:first-child{color:var(--accent);}
+.lib-search{margin-top:2.25rem;max-width:44rem;}
+.lib-search .res-toolbar{gap:1rem 1.25rem;}
+.lib-search .dir-search{border-color:var(--ink);min-height:3.4rem;}
+.lib-search .dir-search input{font-size:1rem;}
+.lib-search .dir-results-count{font-size:.82rem;font-weight:600;color:var(--muted);}
+html:not(.js) .lib-search{display:none;}
+.lib-nav{position:sticky;top:var(--nav-h);z-index:40;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+.lib-nav ul{display:flex;gap:.25rem;list-style:none;overflow-x:auto;padding:.6rem 0;scrollbar-width:none;}
+.lib-nav ul::-webkit-scrollbar{display:none;}
+.lib-nav a{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;font-size:.84rem;font-weight:700;color:var(--ink-soft);padding:.55rem .85rem;border-radius:var(--r-pill);transition:background .2s,color .2s;}
+.lib-nav a span{font-family:var(--display);color:var(--accent);}
+.lib-nav a:hover,.lib-nav a:focus-visible{background:var(--ink);color:#fff;}
+.lib-empty{padding:2.5rem 0;border-top:1px solid var(--ink);}
+.lib-empty p{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.6rem;color:var(--ink);}
+.lib-empty span{display:block;margin-top:.4rem;color:var(--muted);}
+.lib-empty a{font-weight:700;border-bottom:2px solid var(--accent);}
+.lib-sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center;padding:clamp(1.5rem,3vw,2.25rem);border:1px solid var(--ink);border-radius:var(--r-lg);background:var(--surface);}
+.lib-sub h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.3rem);line-height:.95;}
+.lib-sub p{margin-top:.5rem;color:var(--ink-soft);}
+@media(max-width:720px){.lib-sub{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -48,412 +64,225 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<!-- CA:NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Contractor Arsenal homepage">
+    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
       <span class="nav-logo-mark">
-        <img src="assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
+        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
+        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
       </span>
     </a>
-    <nav class="nav-links">
-      <a href="work">Work</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
       <div class="nav-drop">
-        <a href="services" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
+        <a href="/services" class="nav-drop-trigger" data-nav="services" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
         <div class="nav-drop-panel">
           <div class="nav-drop-label">Services</div>
-        <a href="services" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Websites</span>
-            <span class="nav-drop-row-title">Contractor Websites</span>
-            <span class="nav-drop-row-desc">Built around your services, market, and customers.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="seo" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Search</span>
-            <span class="nav-drop-row-title">SEO</span>
-            <span class="nav-drop-row-desc">Help Google understand what you do and where you work.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="ai-search" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">AI Search</span>
-            <span class="nav-drop-row-title">AEO + GEO</span>
-            <span class="nav-drop-row-desc">Help AI tools understand your business.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="google-business" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Local</span>
-            <span class="nav-drop-row-title">Google Business</span>
-            <span class="nav-drop-row-desc">Connect your site with your local Google presence.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="lead-capture" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Leads</span>
-            <span class="nav-drop-row-title">Lead Capture</span>
-            <span class="nav-drop-row-desc">Make it easy for visitors to call or request an estimate.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="nav-drop-foot">
             <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="services" class="nav-drop-foot-link">View All Services →</a>
+            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
           </div>
         </div>
       </div>
-      <a href="pricing">Pricing</a>
-      <a href="resources" class="active">Resources</a>
-      <a href="about">Company</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/resources" data-nav="resources" class="active" aria-current="page">Resources</a>
+      <a href="/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right">
-      <a href="demo" class="nav-cta hide-mobile">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-mobile" id="navMobile">
-  <a href="work">Work</a>
+  <a href="/work" data-nav="work">Work</a>
   <details class="nav-mobile-drop">
     <summary>Services</summary>
-    <a href="services">Contractor Websites</a>
-    <a href="seo">SEO</a>
-    <a href="ai-search">AEO + GEO</a>
-    <a href="google-business">Google Business</a>
-    <a href="lead-capture">Lead Capture</a>
+    <a href="/services">Contractor Websites</a>
+    <a href="/seo">Search Visibility</a>
+    <a href="/ai-search">AI Search</a>
+    <a href="/google-business">Google Business</a>
+    <a href="/lead-capture">Lead Capture</a>
+    <a href="/services#all-services">View All Services</a>
   </details>
-  <a href="pricing">Pricing</a>
-  <a href="resources">Resources</a>
-  <a href="about">Company</a>
-  <a href="demo" class="mob-cta">Get a Free Demo</a>
+  <a href="/pricing" data-nav="pricing">Pricing</a>
+  <a href="/resources" data-nav="resources" class="active" aria-current="page">Resources</a>
+  <a href="/about" data-nav="about">About</a>
+  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
 </div>
+<!-- /CA:NAV -->
 
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Contractor Growth Library</div>
-    <h1 class="h-display center">Contractor Growth<br>Library.</h1>
-    <p class="h-sub center">Practical guides on websites, search visibility, Google Business, leads, and Google Ads. Written for contractors, not marketers.</p>
-    <div class="res-note">New guides added regularly.</div>
-  </div>
-</section>
-
-<div class="content-medium res-toolbar-wrap">
-  <div class="res-toolbar">
-    <div class="res-search-wrap" data-res-search-wrap>
-      <div class="dir-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="resSearchInput" placeholder="Search websites, SEO, Google Business, leads…" data-res-search aria-label="Search the Growth Library" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resSearchResults" autocomplete="off">
+<main id="main">
+<header class="ph lib-hero" data-light>
+  <div class="wrap">
+    <p class="lib-masthead"><span>Contractor Growth Library</span><span>Websites</span><span>Search</span><span>Google Business</span><span>Leads</span><span>Google Ads</span></p>
+    <h1 class="ph-title">Straight answers for <em>contractors.</em></h1>
+    <p class="ph-sub">Practical guides on websites, search visibility, Google Business, leads and Google Ads. Written for contractors, not marketers, and honest about what nobody can promise.</p>
+    <div class="lib-search">
+      <div class="res-toolbar">
+        <div class="res-search-wrap" data-res-search-wrap>
+          <div class="dir-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="resSearchInput" placeholder="Search websites, SEO, Google Business, leads…" data-res-search aria-label="Search the Growth Library" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resSearchResults" autocomplete="off">
+          </div>
+          <div class="res-search-panel" id="resSearchResults" role="listbox" data-res-search-panel hidden></div>
+        </div>
+        <div class="dir-results-count" data-res-count aria-live="polite">15 guides available</div>
       </div>
-      <div class="res-search-panel" id="resSearchResults" role="listbox" data-res-search-panel hidden></div>
     </div>
-    <div class="dir-results-count" data-res-count style="margin-bottom:0;">15 guides available</div>
   </div>
-</div>
+</header>
 
-<nav class="content-medium res-jump" aria-label="Library sections">
-  <a href="#local-seo" class="res-jump-link is-featured">Get Found Locally</a>
-  <a href="#websites" class="res-jump-link">Websites</a>
-  <a href="#search-visibility" class="res-jump-link">Search Visibility</a>
-  <a href="#google-business" class="res-jump-link">Google Business</a>
-  <a href="#leads" class="res-jump-link">Leads</a>
-  <a href="#google-ads" class="res-jump-link">Google Ads</a>
-  <a href="#trade-guides" class="res-jump-link">Trade Guides</a>
+<nav class="lib-nav" aria-label="Library categories">
+  <div class="wrap"><ul><li><a href="#websites"><span>01</span>Websites</a></li><li><a href="#search-visibility"><span>02</span>Search Visibility</a></li><li><a href="#google-business"><span>03</span>Google Business</a></li><li><a href="#leads"><span>04</span>Leads</a></li><li><a href="#google-ads"><span>05</span>Google Ads</a></li><li><a href="#trade-guides"><span>06</span>Trade Guides</a></li></ul></div>
 </nav>
 
-<section id="local-seo" style="padding-top:0;">
+<section class="sec" aria-labelledby="start-title">
   <div class="wrap">
-    <div class="section-head split">
-      <div>
-        <div class="eyebrow">Featured Collection</div>
-        <h2 class="h-display" style="font-size:clamp(1.9rem,3.4vw,2.6rem);">Get found locally.</h2>
-        <p class="h-sub" style="margin-top:.9rem;">Start with the map. These four guides cover how Google picks local contractors, how to set up your profile, and what to check when you're not showing up.</p>
-      </div>
-      <a href="seo" style="font-size:.88rem;font-weight:700;border-bottom:2px solid var(--accent);" data-cta="search_visibility" data-cta-location="resources_local">How we handle search visibility →</a>
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">Featured</p><h2 class="sec-title" id="start-title">Read these <em>first.</em></h2></div>
+      <p class="sec-sub">The guides contractors get the most out of: how local search works, what belongs on a homepage, and what customers check before they call.</p>
     </div>
-    <div class="res-start-grid res-local-grid">
-      <a href="resources/why-contractor-not-showing-on-google-maps" class="res-start-card reveal" data-cta="local_collection" data-cta-location="resources_local" data-cta-label="why-contractor-not-showing-on-google-maps">
-        <span class="res-start-tag">Google Business · New</span>
-        <h3>Why Your Contractor Business Isn't Showing Up on Google Maps</h3>
-        <p>Not on the map at all, or there but never seen? How to tell which, and what to fix first.</p>
-        <div class="res-start-foot"><span class="res-read-time">5 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-      <a href="resources/local-contractor-ranking" class="res-start-card reveal reveal-d1" data-cta="local_collection" data-cta-location="resources_local" data-cta-label="local-contractor-ranking">
-        <span class="res-start-tag">Search Visibility</span>
-        <h3>How Google Decides Which Contractor Shows Up Locally</h3>
-        <p>Relevance, distance, and prominence in Google's own words, and what a contractor can do about each.</p>
-        <div class="res-start-foot"><span class="res-read-time">5 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-      <a href="resources/google-business-profile-optimization" class="res-start-card reveal reveal-d2" data-cta="local_collection" data-cta-location="resources_local" data-cta-label="google-business-profile-optimization">
-        <span class="res-start-tag">Google Business</span>
-        <h3>How to Optimize Your Google Business Profile as a Contractor</h3>
-        <p>Verification, service areas, categories, photos, and reviews.</p>
-        <div class="res-start-foot"><span class="res-read-time">5 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-      <a href="resources/website-vs-google-business" class="res-start-card reveal reveal-d3" data-cta="local_collection" data-cta-location="resources_local" data-cta-label="website-vs-google-business">
-        <span class="res-start-tag">Google Business</span>
-        <h3>Website vs. Google Business Profile: Why You Need Both</h3>
-        <p>What each one does, who controls it, and what has to match.</p>
-        <div class="res-start-foot"><span class="res-read-time">4 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-    </div>
+<!-- CA:GEN library-featured -->
+<a class="lib-lead" href="/resources/local-contractor-ranking" data-cta="article" data-cta-location="library_lead" data-cta-label="local-contractor-ranking">
+  <span class="lib-lead-kicker"><span>Start here</span><span>Search Visibility</span><span>5 min read</span></span>
+  <span class="lib-lead-title">How Google Decides Which Contractor Shows Up Locally</span>
+  <span class="lib-lead-desc">A straightforward explanation of relevance, location, website structure, Google Business, reviews, and authority.</span>
+  <span class="lib-lead-go">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+<div class="lib-grid lib-grid--start"><a class="lib-card" href="/resources/google-business-profile-optimization" data-cta="article" data-cta-location="related" data-cta-label="google-business-profile-optimization">
+    <span class="lib-card-cat">Google Business</span>
+    <span class="lib-card-title">How to Optimize Your Google Business Profile as a Contractor</span>
+    <span class="lib-card-desc">A practical checklist for setting up and maintaining a Google Business Profile that actually helps a contractor get found and get calls.</span>
+    <span class="lib-card-foot"><span>4 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a><a class="lib-card" href="/resources/website-vs-google-business" data-cta="article" data-cta-location="related" data-cta-label="website-vs-google-business">
+    <span class="lib-card-cat">Google Business</span>
+    <span class="lib-card-title">Website vs. Google Business Profile: Why You Need Both</span>
+    <span class="lib-card-desc">How your website and Google Business Profile serve different purposes, and how the two reinforce each other.</span>
+    <span class="lib-card-foot"><span>3 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a><a class="lib-card" href="/resources/why-contractor-not-showing-on-google-maps" data-cta="article" data-cta-location="related" data-cta-label="why-contractor-not-showing-on-google-maps">
+    <span class="lib-card-cat">Google Business</span>
+    <span class="lib-card-title">Why Your Contractor Business Isn't Showing Up on Google Maps</span>
+    <span class="lib-card-desc">A step-by-step check for contractors who can't find their business on Google Maps: verification, suspensions, service-area setup, distance, categories, and reviews.</span>
+    <span class="lib-card-foot"><span>5 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a><a class="lib-card" href="/resources/roofing-service-pages" data-cta="article" data-cta-location="related" data-cta-label="roofing-service-pages">
+    <span class="lib-card-cat">Search Visibility</span>
+    <span class="lib-card-title">Why Your Roofing Website Needs Separate Service Pages</span>
+    <span class="lib-card-desc">Why roof repair, roof replacement, and commercial roofing shouldn't all be buried on one page, and how that structure helps you rank.</span>
+    <span class="lib-card-foot"><span>3 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a><a class="lib-card" href="/resources/what-homeowners-look-for" data-cta="article" data-cta-location="related" data-cta-label="what-homeowners-look-for">
+    <span class="lib-card-cat">Leads</span>
+    <span class="lib-card-title">What Homeowners Actually Look For Before They Call</span>
+    <span class="lib-card-desc">Reviews, real project photos, service clarity, licensing, and what happens after they submit a form. What actually earns trust before the phone rings.</span>
+    <span class="lib-card-foot"><span>2 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a><a class="lib-card" href="/resources/contractor-homepage" data-cta="article" data-cta-location="related" data-cta-label="contractor-homepage">
+    <span class="lib-card-cat">Websites</span>
+    <span class="lib-card-title">What Should Be on a Contractor Homepage?</span>
+    <span class="lib-card-desc">What every contractor homepage needs to answer before a customer decides who to call: services, trust, location, and a clear way to contact you.</span>
+    <span class="lib-card-foot"><span>2 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a></div>
+<!-- /CA:GEN library-featured -->
   </div>
 </section>
 
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Start Here</div>
-      <h2 class="h-display" style="font-size:clamp(1.9rem,3.4vw,2.6rem);">Three guides to<br>read first.</h2>
-    </div>
-    <div class="res-start-grid">
-      <a href="resources/contractor-homepage" class="res-start-card reveal">
-        <span class="res-start-tag">Websites</span>
-        <h3>What Should Be on a Contractor Homepage?</h3>
-        <p>What every contractor homepage needs to answer before a customer decides who to call.</p>
-        <div class="res-start-foot"><span class="res-read-time">3 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-      <a href="resources/roofing-service-pages" class="res-start-card reveal reveal-d1">
-        <span class="res-start-tag">Search Visibility</span>
-        <h3>Why Your Roofing Website Needs Separate Service Pages</h3>
-        <p>Why each service needs a page of its own, what goes on it, and a real example.</p>
-        <div class="res-start-foot"><span class="res-read-time">4 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-      <a href="resources/what-homeowners-look-for" class="res-start-card reveal reveal-d2">
-        <span class="res-start-tag">Leads</span>
-        <h3>What Homeowners Actually Look For Before They Call</h3>
-        <p>Reviews, real project photos, service clarity, licensing, and what happens after they submit a form.</p>
-        <div class="res-start-foot"><span class="res-read-time">3 min read</span> <span class="res-read-sep" aria-hidden="true">·</span> <span class="res-read-link">Read Guide →</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0;">
+<section class="sec sec--tint" aria-labelledby="all-title">
   <div class="wrap" data-res-empty-scope>
-
-    <div class="res-category reveal" id="websites" data-res-cat>
-      <div class="res-category-head">
-        <div>
-          <div class="idx">01 / Websites</div>
-          <h2>Websites</h2>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">Build a site that explains what you do, earns trust, and makes contacting you easy.</p>
-
-      <a href="resources/contractor-homepage" class="res-article-row" data-res-row data-keywords="homepage contractor website design trust services location contact">
-        <div>
-          <div class="res-article-title">What Should Be on a Contractor Homepage?</div>
-          <div class="res-article-desc">What every contractor homepage needs to answer before a customer decides who to call.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/cheap-contractor-websites" class="res-article-row" data-res-row data-keywords="cheap affordable diy website builder cost budget templates">
-        <div>
-          <div class="res-article-title">Why Cheap Contractor Websites Usually Stop Working</div>
-          <div class="res-article-desc">Why the lowest-cost option often becomes expensive once updates, SEO, hosting, and support are needed.</div>
-        </div>
-        <span class="res-read-time">2 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
+    <div class="sec-head">
+      <p class="eyebrow">Every guide</p>
+      <h2 class="sec-title" id="all-title">The <em>library.</em></h2>
     </div>
-
-    <div class="res-category reveal" id="search-visibility" data-res-cat>
-      <div class="res-category-head">
-        <div>
-          <div class="idx">02 / Search Visibility</div>
-          <h2>Search Visibility</h2>
-        </div>
-        <div class="res-tag-filter" data-tag-filter>
-          <button class="res-tag-pill active" data-tag-filter-btn data-tag="all">All</button>
-          <button class="res-tag-pill" data-tag-filter-btn data-tag="seo">SEO</button>
-          <button class="res-tag-pill" data-tag-filter-btn data-tag="aeo">AEO</button>
-          <button class="res-tag-pill" data-tag-filter-btn data-tag="geo">GEO</button>
-          <button class="res-tag-pill" data-tag-filter-btn data-tag="local">Local</button>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">How contractors get found in Google search, AI answers, and AI chat tools.</p>
-
-      <a href="resources/roofing-service-pages" class="res-article-row" data-res-row data-tags="seo local" data-keywords="roofing seo service pages local search visibility ranking">
-        <div>
-          <div class="res-article-title">Why Your Roofing Website Needs Separate Service Pages</div>
-          <div class="res-article-desc">Why roof repair, roof replacement, and commercial roofing shouldn't all be buried on one page.</div>
-        </div>
-        <span class="res-read-time">4 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/local-contractor-ranking" class="res-article-row" data-res-row data-tags="seo local" data-keywords="local seo google ranking search visibility reviews">
-        <div>
-          <div class="res-article-title">How Google Decides Which Contractor Shows Up Locally</div>
-          <div class="res-article-desc">A straightforward explanation of relevance, location, website structure, Google Business, and reviews.</div>
-        </div>
-        <span class="res-read-time">5 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/what-is-aeo-answer-engine-optimization" class="res-article-row" data-res-row data-tags="aeo" data-keywords="aeo answer engine optimization ai voice assistant questions">
-        <div>
-          <div class="res-article-title">What Is AEO? How AI Assistants Choose Which Contractor to Mention</div>
-          <div class="res-article-desc">Answer Engine Optimization, explained simply, with example questions and no false promises.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/what-is-geo-generative-engine-optimization" class="res-article-row" data-res-row data-tags="geo" data-keywords="geo generative engine optimization chatgpt ai search">
-        <div>
-          <div class="res-article-title">What Is GEO? Getting Mentioned by ChatGPT and AI Search Tools</div>
-          <div class="res-article-desc">Generative Engine Optimization, explained simply, with no guarantees we can't back up.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
+<!-- CA:GEN library -->
+<section class="lib-cat" id="websites" data-res-cat aria-labelledby="cat-websites">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-websites">Websites</h2><p>Build a site that explains what you do, earns trust, and makes contacting you easy.</p><span class="lib-cat-count">2 guides</span></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/contractor-homepage" class="lib-row" data-res-row data-tags="" data-keywords="homepage contractor website design trust services location contact"><span class="lib-row-title res-article-title">What Should Be on a Contractor Homepage?</span><span class="lib-row-desc res-article-desc">What every contractor homepage needs to answer before a customer decides who to call: services, trust, location, and a clear way to contact you.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/cheap-contractor-websites" class="lib-row" data-res-row data-tags="" data-keywords="cheap affordable diy website builder cost budget templates"><span class="lib-row-title res-article-title">Why Cheap Contractor Websites Usually Stop Working</span><span class="lib-row-desc res-article-desc">Why the lowest-cost website option often becomes expensive once updates, SEO, hosting, and support are actually needed.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<section class="lib-cat" id="search-visibility" data-res-cat aria-labelledby="cat-search-visibility">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-search-visibility">Search Visibility</h2><p>How contractors get found in Google search, AI answers, and AI chat tools.</p><span class="lib-cat-count">4 guides</span><div class="lib-tags res-tag-filter" role="group" aria-label="Filter Search Visibility guides by topic" data-tag-filter><button type="button" class="res-tag-pill active" aria-pressed="true" data-tag-filter-btn data-tag="all">All</button><button type="button" class="res-tag-pill" aria-pressed="false" data-tag-filter-btn data-tag="seo">SEO</button><button type="button" class="res-tag-pill" aria-pressed="false" data-tag-filter-btn data-tag="aeo">AEO</button><button type="button" class="res-tag-pill" aria-pressed="false" data-tag-filter-btn data-tag="geo">GEO</button><button type="button" class="res-tag-pill" aria-pressed="false" data-tag-filter-btn data-tag="local">Local</button></div></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/local-contractor-ranking" class="lib-row" data-res-row data-tags="seo local" data-keywords="local seo google ranking search visibility reviews"><span class="lib-row-title res-article-title">How Google Decides Which Contractor Shows Up Locally</span><span class="lib-row-desc res-article-desc">A straightforward explanation of relevance, location, website structure, Google Business, reviews, and authority.</span><span class="lib-row-meta res-read-time">5 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/roofing-service-pages" class="lib-row" data-res-row data-tags="seo local" data-keywords="roofing seo service pages local search visibility ranking"><span class="lib-row-title res-article-title">Why Your Roofing Website Needs Separate Service Pages</span><span class="lib-row-desc res-article-desc">Why roof repair, roof replacement, and commercial roofing shouldn't all be buried on one page, and how that structure helps you rank.</span><span class="lib-row-meta res-read-time">3 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/what-is-aeo-answer-engine-optimization" class="lib-row" data-res-row data-tags="aeo" data-keywords="aeo answer engine optimization ai voice assistant questions"><span class="lib-row-title res-article-title">What Is AEO? How AI Assistants Choose Which Contractor to Mention</span><span class="lib-row-desc res-article-desc">AEO explained in plain terms: how voice assistants and AI answer engines decide which contractor to mention, and what actually influences it.</span><span class="lib-row-meta res-read-time">3 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/what-is-geo-generative-engine-optimization" class="lib-row" data-res-row data-tags="geo" data-keywords="geo generative engine optimization chatgpt ai search"><span class="lib-row-title res-article-title">What Is GEO? Getting Mentioned by ChatGPT and AI Search Tools</span><span class="lib-row-desc res-article-desc">GEO explained for contractors: how to structure your business information so generative AI tools like ChatGPT can accurately cite or mention you.</span><span class="lib-row-meta res-read-time">3 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<section class="lib-cat" id="google-business" data-res-cat aria-labelledby="cat-google-business">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-google-business">Google Business</h2><p>Your Google Business Profile and your website should work together, not compete.</p><span class="lib-cat-count">3 guides</span></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/google-business-profile-optimization" class="lib-row" data-res-row data-tags="local" data-keywords="google business profile gbp optimization reviews photos categories verification service area maps local"><span class="lib-row-title res-article-title">How to Optimize Your Google Business Profile as a Contractor</span><span class="lib-row-desc res-article-desc">A practical checklist for setting up and maintaining a Google Business Profile that actually helps a contractor get found and get calls.</span><span class="lib-row-meta res-read-time">4 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/website-vs-google-business" class="lib-row" data-res-row data-tags="local" data-keywords="google business profile gbp listing website maps local"><span class="lib-row-title res-article-title">Website vs. Google Business Profile: Why You Need Both</span><span class="lib-row-desc res-article-desc">How your website and Google Business Profile serve different purposes, and how the two reinforce each other.</span><span class="lib-row-meta res-read-time">3 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/why-contractor-not-showing-on-google-maps" class="lib-row" data-res-row data-tags="local" data-keywords="google maps not showing missing map pack verification suspended service area local gbp"><span class="lib-row-title res-article-title">Why Your Contractor Business Isn't Showing Up on Google Maps</span><span class="lib-row-desc res-article-desc">A step-by-step check for contractors who can't find their business on Google Maps: verification, suspensions, service-area setup, distance, categories, and reviews.</span><span class="lib-row-meta res-read-time">5 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<section class="lib-cat" id="leads" data-res-cat aria-labelledby="cat-leads">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-leads">Leads</h2><p>Traffic doesn't matter if visitors can't figure out how to reach you.</p><span class="lib-cat-count">2 guides</span></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/what-homeowners-look-for" class="lib-row" data-res-row data-tags="" data-keywords="homeowners trust reviews photos leads conversion"><span class="lib-row-title res-article-title">What Homeowners Actually Look For Before They Call</span><span class="lib-row-desc res-article-desc">Reviews, real project photos, service clarity, licensing, and what happens after they submit a form. What actually earns trust before the phone rings.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/click-to-call-placement" class="lib-row" data-res-row data-tags="" data-keywords="click to call phone number lead capture conversion mobile"><span class="lib-row-title res-article-title">Why Click-to-Call Placement Changes Conversion Rates</span><span class="lib-row-desc res-article-desc">Why your phone number and call button need to be obvious, especially on mobile, and where they usually get buried.</span><span class="lib-row-meta res-read-time">1 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<section class="lib-cat" id="google-ads" data-res-cat aria-labelledby="cat-google-ads">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-google-ads">Google Ads</h2><p>Whether paid search is worth it, and how the programs actually work.</p><span class="lib-cat-count">2 guides</span></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/google-ads-vs-local-services-ads" class="lib-row" data-res-row data-tags="" data-keywords="google ads local services ads lsa ppc guaranteed badge"><span class="lib-row-title res-article-title">Google Ads vs. Local Services Ads: What's the Difference for Contractors</span><span class="lib-row-desc res-article-desc">Google Ads and Local Services Ads are two different programs for contractors. Here's how setup, cost, and lead delivery actually differ between them.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/should-contractors-run-google-ads" class="lib-row" data-res-row data-tags="" data-keywords="google ads ppc paid search advertising cost"><span class="lib-row-title res-article-title">Should Your Contractor Business Run Google Ads?</span><span class="lib-row-desc res-article-desc">An honest breakdown of when Google Ads makes sense for a contractor, when it's a waste of money, and what has to be true on your website first.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<section class="lib-cat" id="trade-guides" data-res-cat aria-labelledby="cat-trade-guides">
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-trade-guides">Trade Guides</h2><p>Practical, trade-specific checklists for getting your website right.</p><span class="lib-cat-count">2 guides</span></div>
+  <ol class="lib-rows">
+    <li><a href="/resources/painting-contractor-website-checklist" class="lib-row" data-res-row data-tags="" data-keywords="painting checklist website trade guide before after"><span class="lib-row-title res-article-title">The Painting Contractor Website Checklist</span><span class="lib-row-desc res-article-desc">A practical checklist for painting contractor websites: the service pages, before/after photos, and lead capture that actually earn the job.</span><span class="lib-row-meta res-read-time">2 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="/resources/roofing-contractor-website-checklist" class="lib-row" data-res-row data-tags="" data-keywords="roofing checklist website trade guide"><span class="lib-row-title res-article-title">The Roofing Contractor Website Checklist</span><span class="lib-row-desc res-article-desc">A practical checklist for roofing contractor websites: the service pages, trust signals, storm response, and lead capture that actually matter.</span><span class="lib-row-meta res-read-time">3 min read</span><span class="lib-row-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+</section>
+<!-- /CA:GEN library -->
+    <div class="lib-empty" data-res-empty style="display:none">
+      <p>No guides match that search.</p>
+      <span>Try a shorter word, or <a href="/demo" data-cta="demo" data-cta-location="resources_empty">ask us directly with a free demo</a>.</span>
     </div>
-
-    <div class="res-category reveal" id="google-business" data-res-cat>
-      <div class="res-category-head">
-        <div>
-          <div class="idx">03 / Google Business</div>
-          <h2>Google Business</h2>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">Your Google Business Profile and your website should work together, not compete.</p>
-
-      <a href="resources/why-contractor-not-showing-on-google-maps" class="res-article-row" data-res-row data-tags="local" data-keywords="google maps not showing missing map pack verification suspended service area local gbp">
-        <div>
-          <div class="res-article-title">Why Your Contractor Business Isn't Showing Up on Google Maps</div>
-          <div class="res-article-desc">A step-by-step check: verification, suspensions, service-area setup, distance, categories, and reviews.</div>
-        </div>
-        <span class="res-read-time">5 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/website-vs-google-business" class="res-article-row" data-res-row data-tags="local" data-keywords="google business profile gbp listing website maps local">
-        <div>
-          <div class="res-article-title">Website vs. Google Business Profile: Why You Need Both</div>
-          <div class="res-article-desc">What each one does, who controls it, and what has to match between them.</div>
-        </div>
-        <span class="res-read-time">4 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/google-business-profile-optimization" class="res-article-row" data-res-row data-tags="local" data-keywords="google business profile gbp optimization reviews photos categories verification service area maps local">
-        <div>
-          <div class="res-article-title">How to Optimize Your Google Business Profile as a Contractor</div>
-          <div class="res-article-desc">Verification, service areas, categories, photos, and reviews, following Google's own guidelines.</div>
-        </div>
-        <span class="res-read-time">5 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-    </div>
-
-    <div class="res-category reveal" id="leads" data-res-cat>
-      <div class="res-category-head">
-        <div>
-          <div class="idx">04 / Leads</div>
-          <h2>Leads</h2>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">Traffic doesn't matter if visitors can't figure out how to reach you.</p>
-
-      <a href="resources/click-to-call-placement" class="res-article-row" data-res-row data-keywords="click to call phone number lead capture conversion mobile">
-        <div>
-          <div class="res-article-title">Why Click-to-Call Placement Changes Conversion Rates</div>
-          <div class="res-article-desc">Why your phone number and call button need to be obvious, especially on mobile.</div>
-        </div>
-        <span class="res-read-time">2 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/what-homeowners-look-for" class="res-article-row" data-res-row data-keywords="homeowners trust reviews photos leads conversion">
-        <div>
-          <div class="res-article-title">What Homeowners Actually Look For Before They Call</div>
-          <div class="res-article-desc">Reviews, real project photos, service clarity, licensing, and what happens after they submit a form.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-    </div>
-
-    <div class="res-category reveal" id="google-ads" data-res-cat>
-      <div class="res-category-head">
-        <div>
-          <div class="idx">05 / Google Ads</div>
-          <h2>Google Ads</h2>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">Whether paid search is worth it, and how the programs actually work.</p>
-
-      <a href="resources/should-contractors-run-google-ads" class="res-article-row" data-res-row data-keywords="google ads ppc paid search advertising cost">
-        <div>
-          <div class="res-article-title">Should Your Contractor Business Run Google Ads?</div>
-          <div class="res-article-desc">An honest breakdown of when ads make sense and when they're a waste of money.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/google-ads-vs-local-services-ads" class="res-article-row" data-res-row data-keywords="google ads local services ads lsa ppc guaranteed badge">
-        <div>
-          <div class="res-article-title">Google Ads vs. Local Services Ads: What's the Difference</div>
-          <div class="res-article-desc">Two different paid programs, two different cost structures. Which one fits your business.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-    </div>
-
-    <div class="res-category reveal" id="trade-guides" data-res-cat style="border-bottom:none;">
-      <div class="res-category-head">
-        <div>
-          <div class="idx">06 / Trade Guides</div>
-          <h2>Trade Guides</h2>
-        </div>
-      </div>
-      <p class="res-category-desc" style="margin-bottom:1.5rem;">Practical, trade-specific checklists for getting your website right.</p>
-
-      <a href="resources/roofing-contractor-website-checklist" class="res-article-row" data-res-row data-keywords="roofing checklist website trade guide">
-        <div>
-          <div class="res-article-title">The Roofing Contractor Website Checklist</div>
-          <div class="res-article-desc">Service pages, trust signals, storm response, and lead capture built for roofing specifically.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-      <a href="resources/painting-contractor-website-checklist" class="res-article-row" data-res-row data-keywords="painting checklist website trade guide before after">
-        <div>
-          <div class="res-article-title">The Painting Contractor Website Checklist</div>
-          <div class="res-article-desc">Before/after photos, service pages, and lead capture built for painting specifically.</div>
-        </div>
-        <span class="res-read-time">3 min read</span>
-        <span class="res-read-link">Read Guide →</span>
-      </a>
-    </div>
-
-    <div class="res-empty" data-res-empty>No guides match that search. <a href="demo" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">Get a free demo instead →</a></div>
-
   </div>
 </section>
 
-<section class="final-cta">
+<section class="sec" aria-labelledby="sub-title">
   <div class="wrap">
-    <h2 class="h-display on-dark">See what your website<br>could <em>look like.</em></h2>
-    <p class="h-sub on-dark center">We build a free demo around your real company, services, and market. No payment and no obligation.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent">Get My Free Demo</a>
-      <a href="seo" class="btn btn-ghost-dark">See How Search Visibility Works</a>
+    <div class="lib-sub">
+      <div><h2 id="sub-title">New guides, by email.</h2><p>Short, practical and only when there is something worth reading. Sign up at the bottom of any page.</p></div>
+      <a class="btn btn-outline" href="#newsletter" data-cta="newsletter" data-cta-location="resources_sub">Get New Guides <span class="arr" aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
+<section class="close" data-light aria-labelledby="close-title">
+  <div class="wrap">
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Reading is good. <em>Seeing is better.</em></h2>
+    <p>Get a free demo of a website built around your real company, services and market. You see it before you commit.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="resources_close">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/work" class="btn btn-ghost-dark" data-cta="see_work" data-cta-location="resources_close">View Our Work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="resources_mobile_bar">Get My Free Demo</a>
+</div>
+
+<!-- CA:FOOTER -->
 <footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
   <div class="wrap footer-main">
     <div class="footer-news" id="newsletter" data-nl-inline-wrap>
       <div>
@@ -475,49 +304,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Websites built for contractors who want more calls, estimate requests, and booked work.</p>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         <ul>
-          <li><a href="services">Contractor Websites</a></li>
-          <li><a href="seo">SEO</a></li>
-          <li><a href="ai-search">AEO + GEO</a></li>
-          <li><a href="google-business">Google Business</a></li>
-          <li><a href="lead-capture">Lead Capture</a></li>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="work">Work</a></li>
-          <li><a href="pricing">Pricing</a></li>
-          <li><a href="industries">Industries</a></li>
-          <li><a href="partner">Free CRM</a></li>
-          <li><a href="arsenal">Arsenal 001</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         <ul>
-          <li><a href="resources">Growth Library</a></li>
-          <li><a href="resources#websites">Websites</a></li>
-          <li><a href="resources#search-visibility">Search Visibility</a></li>
-          <li><a href="resources#google-business">Google Business</a></li>
-          <li><a href="resources#leads">Leads</a></li>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h2 class="footer-h">Service Areas</h2>
         <ul>
-          <li><a href="service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="service-areas/" style="font-weight:700;">View All Service Areas →</a></li>
+          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
+          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
+          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
+          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
+          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
+          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
         </ul>
       </div>
     </div>
@@ -525,13 +356,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
     <div class="footer-bottom-links">
-      <a href="privacy">Privacy</a>
-      <a href="terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="mailto:hello@contractorarsenal.com">Email</a>
     </div>
   </div>
 </footer>
+<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>

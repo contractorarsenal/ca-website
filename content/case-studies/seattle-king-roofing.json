@@ -1,0 +1,93 @@
+{
+  "slug": "seattle-king-roofing",
+  "name": "Seattle King Roofing",
+  "seoTitle": "Seattle King Roofing Website Case Study",
+  "description": "How Contractor Arsenal built the Seattle King Roofing website: dedicated service pages, service-area structure, a two-step inspection request, and project content.",
+  "trade": "Roofing",
+  "tradeKey": "roofing",
+  "tradeLabel": "Roofing",
+  "basedIn": "Everett, WA",
+  "basedLabel": "Based in",
+  "serves": "King & Snohomish Counties",
+  "liveUrl": "https://seattlekingroofing.com/",
+  "domain": "seattlekingroofing.com",
+  "summary": "A roofing website for an Everett-based contractor serving King and Snohomish Counties, built around dedicated service pages, service areas, and a short inspection request.",
+  "shots": "seattle-king-roofing",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A roofing site built around the inspection request.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Two-step inspection form",
+      "text": "The free roof inspection request sits in the hero and is split into two short steps, so a visitor can start without scrolling."
+    },
+    {
+      "title": "A page per service",
+      "text": "Roof replacement, repair, emergency repair, flat roofing, moss removal, gutters, siding, and more each have their own page."
+    },
+    {
+      "title": "Service-area structure",
+      "text": "A service areas section covers the cities the company works in across King and Snohomish Counties."
+    },
+    {
+      "title": "Emergency path",
+      "text": "A separate prompt for an active leak gives urgent visitors a faster route than the standard estimate request."
+    },
+    {
+      "title": "Call from anywhere",
+      "text": "Click-to-call appears in the header and through the page, with a fixed call and inspection bar on phones."
+    },
+    {
+      "title": "Project gallery and answers",
+      "text": "A projects section shows completed work, and a questions section answers what homeowners ask before they call."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Ten service pages, not one long list.",
+  "structureIntro": "Each service has its own page, so a homeowner searching for a specific job lands on a page about that job.",
+  "pages": [
+    "Roof Replacement",
+    "Roof Repair",
+    "Emergency Roof Repair",
+    "Residential Roofing",
+    "Commercial Roofing",
+    "Flat & TPO/EPDM Roofing",
+    "Roof Cleaning & Moss Removal",
+    "Inspections & Storm Damage",
+    "Gutters",
+    "Siding"
+  ],
+  "relatedProjects": [
+    "jba-roofing",
+    "highline-roofing",
+    "refined-painting"
+  ],
+  "demoLabel": "Get My Free Roofing Demo →",
+  "order": 1,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#0E1619",
+    "#426E8B",
+    "#6F8C9B",
+    "#F6F8F5"
+  ],
+  "accent": "#6F9FC0"
+}

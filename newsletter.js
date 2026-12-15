@@ -13,9 +13,12 @@
   var EMAIL_RE=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   /* Conversion, application, checkout-style and legal pages: no popup. */
   var EXCLUDED=/\/(demo|apply|arsenal|partner|privacy|terms)(\.html)?\/?$|\/prez(\/|$)/;
-  /* The popup only opens automatically on the Resources hub and resource articles.
+  /* The popup only opens automatically on the Growth Library hub. Articles show
+     the website review prompt instead (review.js); the two never compete:
+     at most one automatic prompt per browsing session (ca_popup_seen).
      Everywhere else, signup is voluntary through the footer form. */
-  var POPUP_PAGES=/^\/resources(\.html)?\/?$|^\/resources\/[^\/]+\/?$/;
+  var POPUP_PAGES=/^\/resources(\.html)?\/?$/;
+  var KEY_ANY_POPUP='ca_popup_seen';
 
   function store(kind){try{return kind==='session'?window.sessionStorage:window.localStorage;}catch(e){return null;}}
   function get(key,kind){var s=store(kind);try{return s?s.getItem(key):null;}catch(e){return null;}}
@@ -99,7 +102,7 @@
   if(isSubscribed())return;
   var dismissedAt=parseInt(get(KEY_DISMISSED)||'0',10);
   if(dismissedAt&&Date.now()-dismissedAt<COOLDOWN_MS)return;
-  if(get(KEY_SEEN_SESSION,'session')==='1')return;
+  if(get(KEY_SEEN_SESSION,'session')==='1'||get(KEY_ANY_POPUP,'session')==='1')return;
   if(typeof HTMLDialogElement!=='function')return;
 
   /* Reuse the nav's own light mark so the relative path is right in subfolders too. */
@@ -193,7 +196,8 @@
     if(document.hidden||busy()){setTimeout(open,2500);return;}
     if(isSubscribed())return;
     if(!dialog)build();
-    set(KEY_SEEN_SESSION,'1','session');
+    if(get(KEY_ANY_POPUP,'session')==='1')return;
+    set(KEY_SEEN_SESSION,'1','session');set(KEY_ANY_POPUP,'1','session');
     document.documentElement.classList.add('nl-lock');
     dialog.showModal();
     dialog.querySelector('#nl-title').focus({preventScroll:true});

@@ -1,0 +1,89 @@
+{
+  "slug": "refined-painting",
+  "name": "Refined Painting",
+  "seoTitle": "Refined Painting Website Case Study",
+  "description": "How Contractor Arsenal built the Refined Painting website: project galleries, mobile-optimized video, lead capture, and local search structure for a Seattle and Eastside painter.",
+  "trade": "Painting",
+  "tradeKey": "painting",
+  "tradeLabel": "Painting",
+  "basedIn": "Seattle, WA",
+  "basedLabel": "Based in",
+  "serves": "Seattle & the Eastside",
+  "liveUrl": "https://refinedpainting.co/",
+  "domain": "refinedpainting.co",
+  "summary": "A painting website for a Seattle and Eastside contractor, built around project galleries, mobile-optimized video, lead capture, and local search.",
+  "shots": "refined-painting",
+  "services": [
+    {
+      "label": "Contractor website",
+      "href": "/services"
+    },
+    {
+      "label": "Search structure",
+      "href": "/seo"
+    },
+    {
+      "label": "Lead capture",
+      "href": "/lead-capture"
+    }
+  ],
+  "builtEyebrow": "What We Built",
+  "builtHeading": "A painting site that shows the work first.",
+  "builtIntro": "Everything on this list is live on the site today. Open it and check.",
+  "features": [
+    {
+      "title": "Video up front",
+      "text": "The homepage opens on real job-site footage, optimized so it plays cleanly on phones."
+    },
+    {
+      "title": "Project galleries",
+      "text": "A projects section lets visitors look through completed interior, exterior, and cabinet work."
+    },
+    {
+      "title": "A page per service",
+      "text": "Interior, exterior, cabinet refinishing, deck and fence staining, carpentry, and commercial painting each have their own page."
+    },
+    {
+      "title": "Estimate requests",
+      "text": "A free estimate button and a call button sit side by side in the hero, with the estimate button repeated in the header."
+    },
+    {
+      "title": "Service areas",
+      "text": "A service areas section covers Seattle and the Eastside cities the company works in."
+    },
+    {
+      "title": "Process explained",
+      "text": "A four-step process section tells a homeowner what happens from estimate to final walkthrough."
+    }
+  ],
+  "structureEyebrow": "Site Structure",
+  "structureHeading": "Six service pages, each with one job.",
+  "structureIntro": "Each service has its own page, so a homeowner searching for a specific job lands on a page about that job.",
+  "pages": [
+    "Interior Painting",
+    "Exterior Painting",
+    "Cabinet Refinishing",
+    "Deck & Fence Staining",
+    "Carpentry Services",
+    "Commercial Painting"
+  ],
+  "relatedProjects": [
+    "golden-oak-painting",
+    "agave-welding",
+    "seattle-king-roofing"
+  ],
+  "demoLabel": "Get My Free Painting Demo →",
+  "order": 2,
+  "background": "",
+  "challenge": "",
+  "approach": "",
+  "results": [],
+  "status": "published",
+  "palette": [
+    "#0E1E30",
+    "#5CC2CD",
+    "#C73E30",
+    "#F2F2F2"
+  ],
+  "accent": "#5CC2CD"
+}

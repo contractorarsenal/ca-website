@@ -1,0 +1,18 @@
+# GitHub Pages (legacy Jekyll build from main) also publishes this repository at
+# contractorarsenal.github.io/ca-website/. Production is Cloudflare (dist/ allowlist).
+# Keep internal files off the GitHub Pages copy too. Not copied to dist/.
+exclude:
+  - CLAUDE.md
+  - Claude.MD
+  - HERMES-CONTENT.md
+  - docs/
+  - content/
+  - templates/
+  - scripts/
+  - worker/
+  - dist/
+  - wrangler.jsonc
+  - node_modules/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock

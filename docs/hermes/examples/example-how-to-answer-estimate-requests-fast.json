@@ -1,0 +1,19 @@
+{
+  "notes": "EXAMPLE ONLY. Lives in docs/hermes/examples, never in content/. Copy, give it a real slug without the example- prefix, and replace the copy with owner-approved text.",
+  "slug": "example-how-to-answer-estimate-requests-fast",
+  "title": "How to Answer Estimate Requests Before a Competitor Does",
+  "seoTitle": "How to Answer Estimate Requests Faster | Contractor Arsenal",
+  "description": "A practical routine for contractors to respond to website estimate requests quickly, without living on their phone between jobs.",
+  "category": "leads",
+  "tags": ["leads"],
+  "keywords": "estimate request response time follow up lead form callback",
+  "author": "contractor-arsenal",
+  "intro": "Most homeowners contact more than one contractor. A simple response routine helps you be the one who actually calls back.",
+  "faq": [
+    { "q": "Do I need special software to respond faster?", "a": "No. A clear form, notifications on your phone, and a short routine you actually follow matter more than any tool." }
+  ],
+  "related": ["click-to-call-placement", "what-homeowners-look-for", "contractor-homepage"],
+  "relatedServices": ["/lead-capture"],
+  "featured": false,
+  "status": "draft"
+}

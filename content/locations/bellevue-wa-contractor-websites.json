@@ -1,0 +1,78 @@
+{
+  "slug": "bellevue-wa-contractor-websites",
+  "city": "Bellevue",
+  "state": "WA",
+  "title": "Contractor Website Design Bellevue, WA",
+  "description": "Custom contractor websites for companies competing in the Bellevue market. Built for how Bellevue homeowners search, compare, and hire. From $297/month.",
+  "headline": "Websites for Bellevue contractors.",
+  "intro": "A website built for Eastside homeowners who compare contractors carefully before they call, especially on bigger remodel and renovation jobs.",
+  "summary": "Eastside homeowners, higher-end remodel and renovation work.",
+  "marketHeading": "Built for contractors competing in Bellevue.",
+  "market": "Bellevue is an Eastside market that runs more affluent than the Seattle average, with bigger remodel and renovation budgets and a smaller, higher-end field of competitors. Homeowners here tend to research thoroughly before they hire, your website is often doing that convincing before the phone ever rings.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are examples of how a Bellevue homeowner might search, not a ranking guarantee.",
+  "searchExamples": [
+    "roofer Bellevue",
+    "Bellevue remodeling contractor",
+    "kitchen remodel Bellevue",
+    "landscaping Bellevue WA",
+    "electrician Bellevue"
+  ],
+  "searchBody": "That means dedicated service pages instead of one page trying to cover everything, your Bellevue service area built into the site's architecture, a Google Business Profile that works with your website instead of against it, and the technical basics, schema, metadata, site speed, that search engines actually read.",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Bellevue service area.",
+    "aeo": "Give clear, direct answers to the questions Bellevue customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Selected Contractor Arsenal work.",
+  "workIntro": "Real websites we've built and manage across Washington and beyond.",
+  "work": [
+    {
+      "slug": "highline-roofing",
+      "note": "Website built around storm damage response, roof replacement, and fast estimate requests."
+    },
+    {
+      "slug": "jc-grading-paving",
+      "note": "Website built around before/after project photos and fast estimate requests."
+    },
+    {
+      "slug": "golden-oak-painting",
+      "note": "Website built around project photos, service pages, and free quote requests."
+    }
+  ],
+  "faqHeading": "Bellevue contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you only work with Bellevue contractors?",
+      "a": "No. We build and manage contractor websites for companies throughout Washington and nationwide, Bellevue is one of many markets we serve, including the rest of the Eastside."
+    },
+    {
+      "q": "What does a contractor website cost in Bellevue?",
+      "a": "Plans start at $297/month. That covers your custom website, hosting, the search visibility structure built into the site, and ongoing support. There's no setup fee."
+    },
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Every site we build accounts for traditional SEO, AI-generated answers, and AI search tools from the start. We won't promise specific rankings, no honest agency can make that guarantee."
+    },
+    {
+      "q": "Can you help with our Google Business Profile?",
+      "a": "Yes. We make sure your Google Business Profile and your website work together instead of competing for the same searches."
+    },
+    {
+      "q": "How long does a website take?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    }
+  ],
+  "order": 2,
+  "status": "published"
+}

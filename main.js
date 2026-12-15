@@ -1,21 +1,32 @@
 /* Contractor Arsenal: shared site behavior */
 
-/* Transparent-to-black nav on scroll */
+/* Keep the floating header visible in both scroll directions. */
 (function(){
   var nav=document.querySelector('.nav');
   if(!nav)return;
-  var ticking=false;
-  function update(){
-    nav.classList.toggle('scrolled',window.scrollY>60);
-    ticking=false;
-  }
+  function update(){nav.classList.toggle('scrolled',window.scrollY>60);}
   update();
-  window.addEventListener('scroll',function(){
-    if(!ticking){
-      window.requestAnimationFrame(update);
-      ticking=true;
+  window.addEventListener('scroll',update,{passive:true});
+
+  /* Hover highlight that glides between top-level links (desktop pointers). */
+  var links=nav.querySelector('.nav-links');
+  if(links&&window.matchMedia&&window.matchMedia('(hover:hover)').matches){
+    var hl=document.createElement('span');hl.className='nav-hl';hl.setAttribute('aria-hidden','true');
+    links.insertBefore(hl,links.firstChild);
+    var targets=links.querySelectorAll(':scope > a, :scope > .nav-drop > .nav-drop-trigger');
+    function moveTo(el){
+      var lr=links.getBoundingClientRect(),r=el.getBoundingClientRect();
+      hl.style.setProperty('--hl-x',(r.left-lr.left)+'px');
+      hl.style.setProperty('--hl-w',r.width+'px');
+      links.classList.add('has-hl');
     }
-  },{passive:true});
+    Array.prototype.forEach.call(targets,function(t){
+      t.addEventListener('mouseenter',function(){moveTo(t);});
+      t.addEventListener('focus',function(){moveTo(t);});
+    });
+    links.addEventListener('mouseleave',function(){links.classList.remove('has-hl');});
+    links.addEventListener('focusout',function(e){if(!links.contains(e.relatedTarget))links.classList.remove('has-hl');});
+  }
 })();
 
 /* Services / Resources nav dropdowns. Visibility is pure CSS (:hover / :focus-within
@@ -44,6 +55,7 @@
   var toggle=document.getElementById('navToggle');
   var mobile=document.getElementById('navMobile');
   if(toggle&&mobile){
+    toggle.setAttribute('aria-controls','navMobile');
     function closeMobile(){
       mobile.classList.remove('open');
       document.body.classList.remove('nav-open');
@@ -57,6 +69,15 @@
     mobile.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click',closeMobile);
     });
+    /* Escape or a tap on the dimmed page closes the sheet. */
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&mobile.classList.contains('open')){closeMobile();toggle.focus();}
+    });
+    document.addEventListener('click',function(e){
+      if(!mobile.classList.contains('open'))return;
+      if(mobile.contains(e.target)||toggle.contains(e.target))return;
+      closeMobile();
+    });
     /* Resizing or rotating past the nav breakpoint while the mobile menu is
        open would otherwise leave body scroll locked (CSS force-hides the
        panel at 1181px+, but the JS-applied classes don't know that). */
@@ -69,6 +90,7 @@
 
 (function(){
   if(!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('rv');
   var obs=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
@@ -110,8 +132,12 @@
     btn.addEventListener('click',function(){
       var item=btn.closest('.faq-item');
       var isOpen=item.classList.contains('open');
-      item.parentElement.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+      item.parentElement.querySelectorAll('.faq-item.open').forEach(function(i){
+        i.classList.remove('open');
+        var q=i.querySelector('.faq-q');if(q)q.setAttribute('aria-expanded','false');
+      });
       if(!isOpen)item.classList.add('open');
+      btn.setAttribute('aria-expanded',isOpen?'false':'true');
     });
   });
 })();
@@ -414,5 +440,34 @@
     }
     bar.addEventListener('scroll',update,{passive:true});
     update();
+  });
+})();
+
+/* Signature micro-interactions, opt-in by attribute, fine pointers only,
+   never under reduced motion:
+   [data-magnetic]  the element leans a few px toward the cursor.
+   [data-light]     sets --lx/--ly so CSS can draw a cursor-following light. */
+(function(){
+  var mm=window.matchMedia;
+  if(!mm||!mm('(hover:hover) and (pointer:fine)').matches||mm('(prefers-reduced-motion: reduce)').matches)return;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-magnetic]'),function(el){
+    var raf=0,tx=0,ty=0;
+    function paint(){raf=0;el.style.transform=tx||ty?'translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0)':'';}
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();
+      tx=((e.clientX-r.left)/r.width-.5)*10;ty=((e.clientY-r.top)/r.height-.5)*8;
+      if(!raf)raf=requestAnimationFrame(paint);
+    });
+    el.addEventListener('pointerleave',function(){tx=ty=0;if(!raf)raf=requestAnimationFrame(paint);});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-light]'),function(el){
+    var raf=0,x=0,y=0;
+    function paint(){raf=0;el.style.setProperty('--lx',x+'px');el.style.setProperty('--ly',y+'px');}
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect();x=Math.round(e.clientX-r.left);y=Math.round(e.clientY-r.top);
+      if(!raf)raf=requestAnimationFrame(paint);
+      el.classList.add('is-lit');
+    });
+    el.addEventListener('pointerleave',function(){el.classList.remove('is-lit');});
   });
 })();

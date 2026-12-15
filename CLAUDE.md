@@ -1,6 +1,43 @@
 # CONTRACTOR ARSENAL — V7 (CONTRACTOR ARSENAL 2.0)
 
+## TESTING AND BROWSER RULES (PERMANENT, set by the owner, override everything below)
+
+The owner does ALL testing and visual review personally. Automated browser runs previously launched many Chrome instances into the Dock.
+
+- Do not launch Chrome, Chromium, Safari or any other browser, headless or not.
+- Do not run Playwright, Puppeteer, Lighthouse, Chrome DevTools MCP or the Claude in Chrome tools.
+- Do not capture screenshots or screen recordings.
+- Do not run automated tests, and do not launch background testing processes.
+- Do not automatically open localhost.
+- Do not run additional verification unless the owner explicitly asks for it.
+
+Workflow for every change:
+1. Make the requested code changes.
+2. Reuse the existing development server whenever possible (`node /Volumes/AI-WORKSPACE/agents/ca-preview/preview.mjs /Volumes/AI-WORKSPACE/agents/ca-website-release-candidate 8911`, which serves only HTTP and opens no browser).
+3. Give the owner the localhost URL (http://localhost:8911/).
+4. Say exactly what changed.
+5. Wait for the owner's own testing and feedback.
+
+Filename note: the ca-website repo tracks both `CLAUDE.md` and `Claude.MD`, but the case-insensitive disk holds only one file (`CLAUDE.md`). Edit that one file in place; never rename it or `git rm` either entry. When committing it, stage the `CLAUDE.md` index entry explicitly (`git update-index --cacheinfo 100644,$(git hash-object -w CLAUDE.md),CLAUDE.md`, as `ca-preview/release-preview.sh` does) and never stage `Claude.MD`.
+
+
 V7 supersedes V6 below wherever the two disagree. V6's token system, header contrast rule, and copy rules still apply. Read this section first.
+
+## V8 REDESIGN (branch redesign/interactive-experience, supersedes V7/V6 where they disagree)
+
+- **Shared layer:** `site.css` + `site.js` load on every page via the `<!-- CA:HEAD -->` block, after `styles.css`. Shared components (`.ph` heroes, `.sec`, devices `.dev`, `.erows`, `.inc-grid`, cards, `.faq-wrap`, `.close`, `.mcta`, `.footer-mark`, article/case-study/location/hub/work layouts) live there; `home.css`/`home.js` are homepage-only. Don't re-add those rules to page `<style>` blocks.
+- **One nav, one footer:** `templates/shared/nav.html` and `footer.html` are the only source. The build copies them into every hand-built page between `<!-- CA:NAV -->`, `<!-- CA:FOOTER -->` markers. Edit the template, then run the build; never hand-edit a page's nav/footer. Nav order: Work / Services (dropdown: Contractor Websites, Search Visibility, AI Search, Google Business, Lead Capture, View All Services -> /services#all-services) / Pricing / Resources / About / Get a Free Demo. All nav/footer links are root-absolute.
+- **Content system:** `content/` (JSON + Markdown records), `templates/`, `scripts/content/` (zero-dependency Node CLI, see `HERMES-CONTENT.md`). `node scripts/content/build.mjs` regenerates the 15 articles, 8 case studies and 6 city pages (files carrying `<meta name="generator" content="ca-content-generated">`), the hub blocks `<!-- CA:GEN work|library|library-featured|locations|industries -->`, sitemap.xml and the llms.txt block. Edit records, not generated HTML. The build refuses to overwrite hand-built pages.
+- **Never served:** `.assetsignore` excludes `/content`, `/templates`, `/scripts`, `/docs`, `*.md`, `*.mjs`, `*.py`.
+- **Claims:** the validator flags percentages, dollar figures, guarantees, ranking/AI promises, numeric results and testimonials unless reviewed (`claims` in the record). Case-study results/testimonials need `verified: true` and a `source`.
+- **Labels:** real client screenshots say "Real client site"; every mock search/AI/map/lead UI says "Illustration" or "Demonstration". The lead-capture demo must never submit anywhere.
+- **Growth Library:** search popover still uses main.js hooks; the V6 per-category tag chips were dropped in V8.
+- **Hermes:** preview branches only, `approve.mjs` is owner-only, never pushes main. Setup is documented but not connected.
+- **Pre-launch (V8.1):** Cloudflare serves `dist/`, built by `scripts/build-public.mjs` from an explicit allowlist (Wrangler `build.command`). New public root files must match its allowlist or they will not deploy. `dist/` is gitignored; never commit it.
+- **Generator boundaries:** `scripts/content/lib/build-core.mjs` writes only `GENERATED_OUT` paths, marker regions of `MANAGED_PAGES`, sitemap.xml and the llms.txt block; it plans everything first, refuses any change outside markers, writes atomically, and deletes only with `--prune`. Never edit hand-built pages with bulk regex scripts (that is how the homepage CSS was once lost).
+- **Closing CTA:** internal pages use the compact `.close` in site.css; the homepage keeps its larger approved size via home.css.
+- **Growth Library leads:** articles load `review.js` (non-modal website-review prompt after 60% depth + 15s active reading, once per session, 7-day dismissal, inline form near the end). Posts to the demo form's Web3Forms intake with subject "New Website Review Request (Growth Library)". The newsletter popup now opens automatically only on the /resources hub. Event list: docs/TRACKING.md.
+- **Preview noindex:** the CA:HEAD block adds `noindex, nofollow` on any host that is not contractorarsenal.com.
 
 ## WHAT CHANGED IN V7
 
@@ -41,7 +78,7 @@ Static multi-page HTML site. No build step, no framework, no package.json.
 
 - `styles.css` — shared design tokens + component classes, linked from every page. **Page-specific `<style>` blocks must never redefine `.page-hero` padding, `.nav-logo-mark` size, or `.nav-h`/hero-gap tokens.** Those are centralized (see HEADER + HERO SYSTEM below) specifically because per-page spacing overrides caused the site to swing between "too tight" and "too much whitespace" across several passes. Page `<style>` blocks are for layout that genuinely differs per page (grids, card visuals, page-specific components), not vertical rhythm.
 - `main.js` — shared behavior: nav scroll-to-black, mobile nav toggle, scroll-reveal, count-up stats, FAQ accordion, nav-dropdown `aria-expanded` sync (visibility itself is pure CSS), demo plan-radio panel swap, Growth Library search + popover + tag filters, directory search/filter/sort, article TOC highlighting.
-- Forms (`demo.html` #demoForm, `apply.html` #applyForm, `arsenal.html` #arsenal001Form) submit via inline `<script>` at the bottom of each page to Web3Forms/UseBasin. Field `name` attributes are the API contract, never rename them without checking the receiving Zap/automation.
+- Forms (`demo.html` #demoForm, `apply.html` #applyForm, `arsenal.html` #arsenal001Form) submit via inline `<script>` at the bottom of each page to Web3Forms (all lead forms, including Arsenal 001 since the pre-launch pass; Basin is no longer used). Field `name` attributes are the API contract, never rename them without checking the receiving Zap/automation.
 - GTM `GTM-5PKHXQ2R` must stay byte-identical in the `<head>` and `<body>` noscript of every page. **Never hand-type this block into a new file.** Always `cp` an existing page and edit around it. Verify with: `for f in *.html resources/*.html service-areas/*.html; do grep -A3 "<!-- Google Tag Manager -->" "$f" | md5; done | sort | uniq -c` and confirm exactly one hash across all ~35 pages (excluding `dotcomjay/`, an unrelated project living in this folder that must never be touched).
 - `[id]{scroll-margin-top:calc(var(--nav-h) + 20px);}` is global so anchor targets never land under the fixed nav.
 - Background agents used for bulk content (new articles, new city pages) have self-reported success on work that was actually incomplete or unedited more than once. **Always independently verify agent-authored batches** (grep the actual files for leftover placeholder text, check title tags, diff against the template) rather than trusting the agent's own summary.

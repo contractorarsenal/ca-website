@@ -22,24 +22,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:description" content="Premium contractor websites for every trade. $297/month. Built to rank and convert in your market.">
 <meta property="og:url" content="https://contractorarsenal.com/industries">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- CA:HEAD -->
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
+<script src="/site.js" defer></script>
+<!-- /CA:HEAD -->
 <style>
-.page-hero .h-sub{margin:1rem auto 0;}
-.trade-detail{padding:64px 0;border-bottom:1px solid var(--border-soft);}
-.trade-detail-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3.5rem;align-items:start;}
-.trade-stat-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:1.75rem;}
-.trade-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
-.trade-stat{background:var(--surface);border-radius:var(--r-md);padding:1.1rem;text-align:center;border:1px solid var(--border-soft);}
-.trade-stat-num{font-family:var(--display);font-size:1.7rem;color:var(--ink);}
-.trade-stat-label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.15rem;}
-.trade-wins{display:flex;flex-direction:column;gap:.6rem;margin:1.25rem 0;}
-.trade-wins li{display:flex;gap:.6rem;font-size:.9rem;color:var(--ink-soft);}
-.trade-wins li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:.5rem;flex-shrink:0;}
-.live-link{display:block;text-align:center;margin-top:.85rem;font-size:.8rem;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border);}
-@media(max-width:860px){.trade-detail-grid{grid-template-columns:1fr;}}
+/* Industries: one alternating block per trade, each with a real example. */
+.ind-jump{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:2rem;list-style:none;}
+.ind-jump a{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;padding:.6rem 1rem;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);transition:background .2s,color .2s,border-color .2s;}
+.ind-jump a span{font-family:var(--display);color:var(--accent);}
+.ind-jump a:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+.ind-gen{margin-top:1.5rem;}
+.ind-gen .hub-empty{font-size:.88rem;}
+.ind-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;}
+.ind--flip .ind-media{order:-1;}
+.ind-media{position:sticky;top:calc(var(--nav-h) + 24px);}
+.ind-idx{display:flex;align-items:center;gap:.7rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.ind-idx span{font-family:var(--display);font-size:1rem;color:var(--accent);}
+.ind-h{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .7rem;}
+.ind-needs{list-style:none;border-top:1px solid var(--ink);}
+.ind-needs li{padding:.75rem 0 .75rem 1.4rem;border-bottom:1px solid var(--border);position:relative;font-size:.97rem;color:var(--ink);}
+.ind-needs li::before{content:'';position:absolute;left:0;top:1.2rem;width:8px;height:8px;background:var(--accent);}
+.ind-prove{font-size:.97rem;line-height:1.65;color:var(--ink-soft);}
+.ind-actions{margin-top:2rem;align-items:center;gap:1rem 1.5rem;}
+.ind-ex-h{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .5rem;}
+.ind-ex{list-style:none;border-top:1px solid var(--ink);}
+.ind-ex a{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--border);}
+.ind-ex span{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.25rem;color:var(--ink);}
+.ind-ex small{font-size:.8rem;color:var(--muted);}
+.ind-ex svg{width:16px;height:16px;transition:transform .3s var(--ease-out);}
+.ind-ex a:hover span{color:var(--accent);}
+.ind-ex a:hover svg{transform:translateX(3px);color:var(--accent);}
+.ind-more{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:center;}
+.ind-more .chips li{font-size:.9rem;padding:.55rem .9rem;}
+@media(max-width:1000px){.ind-grid,.ind-more{grid-template-columns:1fr;}.ind--flip .ind-media{order:0;}.ind-media{position:static;}}
 </style>
 </head>
 <body>
@@ -48,333 +68,319 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<!-- CA:NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Contractor Arsenal homepage">
+    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
       <span class="nav-logo-mark">
-        <img src="assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
+        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
+        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
       </span>
     </a>
-    <nav class="nav-links">
-      <a href="work">Work</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
       <div class="nav-drop">
-        <a href="services" class="nav-drop-trigger" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
+        <a href="/services" class="nav-drop-trigger" data-nav="services" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
         <div class="nav-drop-panel">
           <div class="nav-drop-label">Services</div>
-        <a href="services" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Websites</span>
-            <span class="nav-drop-row-title">Contractor Websites</span>
-            <span class="nav-drop-row-desc">Built around your services, market, and customers.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="seo" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Search</span>
-            <span class="nav-drop-row-title">SEO</span>
-            <span class="nav-drop-row-desc">Help Google understand what you do and where you work.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="ai-search" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">AI Search</span>
-            <span class="nav-drop-row-title">AEO + GEO</span>
-            <span class="nav-drop-row-desc">Help AI tools understand your business.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="google-business" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Local</span>
-            <span class="nav-drop-row-title">Google Business</span>
-            <span class="nav-drop-row-desc">Connect your site with your local Google presence.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="lead-capture" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Leads</span>
-            <span class="nav-drop-row-title">Lead Capture</span>
-            <span class="nav-drop-row-desc">Make it easy for visitors to call or request an estimate.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="nav-drop-foot">
             <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="services" class="nav-drop-foot-link">View All Services →</a>
+            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
           </div>
         </div>
       </div>
-      <a href="pricing">Pricing</a>
-      <a href="resources">Resources</a>
-      <a href="about">Company</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/resources" data-nav="resources">Resources</a>
+      <a href="/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right">
-      <a href="demo" class="nav-cta hide-mobile">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-mobile" id="navMobile">
-  <a href="work">Work</a>
+  <a href="/work" data-nav="work">Work</a>
   <details class="nav-mobile-drop">
     <summary>Services</summary>
-    <a href="services">Contractor Websites</a>
-    <a href="seo">SEO</a>
-    <a href="ai-search">AEO + GEO</a>
-    <a href="google-business">Google Business</a>
-    <a href="lead-capture">Lead Capture</a>
+    <a href="/services">Contractor Websites</a>
+    <a href="/seo">Search Visibility</a>
+    <a href="/ai-search">AI Search</a>
+    <a href="/google-business">Google Business</a>
+    <a href="/lead-capture">Lead Capture</a>
+    <a href="/services#all-services">View All Services</a>
   </details>
-  <a href="pricing">Pricing</a>
-  <a href="resources">Resources</a>
-  <a href="about">Company</a>
-  <a href="demo" class="mob-cta">Get a Free Demo</a>
+  <a href="/pricing" data-nav="pricing">Pricing</a>
+  <a href="/resources" data-nav="resources">Resources</a>
+  <a href="/about" data-nav="about">About</a>
+  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
 </div>
+<!-- /CA:NAV -->
 
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Who We Build For</div>
-    <h1 class="h-display center">Built for every<br><em>trade.</em></h1>
-    <p class="h-sub center">Contractors across Washington and beyond. We know what it takes to win jobs in your market.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
-      <a href="demo" class="btn btn-primary">Get My Free Demo</a>
-      <a href="services" class="btn btn-outline">See Pricing</a>
-    </div>
-  </div>
-</section>
-
-<!-- OVERVIEW LIST -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
+<main id="main">
+<header class="ph" data-light>
   <div class="wrap">
-    <div class="industry-list">
-      <div class="industry-row">
-        <h3>Roofing</h3>
-        <div class="industry-row-meta">Storm damage · Replacement · Commercial &amp; residential</div>
-        <a href="#roofing" class="industry-row-link">View details →</a>
+    <p class="eyebrow">Who We Build For</p>
+    <h1 class="ph-title">Every trade sells <em>differently.</em></h1>
+    <p class="ph-sub">A roofer, a painter and a welder do not win work the same way. Each site below starts from what that trade's customers need to see before they call, and every example is a real, live website.</p>
+    <ul class="ind-jump" aria-label="Jump to a trade"><li><a href="#roofing"><span>01</span>Roofing</a></li><li><a href="#painting"><span>02</span>Painting</a></li><li><a href="#landscaping"><span>03</span>Landscaping</a></li><li><a href="#concrete"><span>04</span>Concrete &amp; Paving</a></li><li><a href="#welding"><span>05</span>Welding &amp; Fabrication</a></li></ul>
+    <div class="ind-gen">
+<!-- CA:GEN industries -->
+<p class="hub-empty">Dedicated trade guides are on the way. Every trade below is one we build for today.</p>
+<!-- /CA:GEN industries -->
+    </div>
+  </div>
+</header>
+
+<section class="sec ind" id="roofing" aria-labelledby="ind-roofing-title">
+  <div class="wrap ind-grid">
+    <div class="ind-copy">
+      <p class="ind-idx"><span>01</span>Roofing</p>
+      <h2 class="sec-title" id="ind-roofing-title">Win the call <em>before anyone else does.</em></h2>
+      <p class="sec-sub">A homeowner searching for a roofer usually has a problem to solve now. The site has to look credible in seconds and make calling you the obvious next step.</p>
+      <h3 class="ind-h">What the site needs</h3>
+      <ul class="ind-needs"><li>A separate page for each roofing service and the areas you cover</li><li>Storm damage, repair and replacement explained in plain words</li><li>A short inspection or estimate request on every page</li></ul>
+      <h3 class="ind-h">What it has to prove</h3>
+      <p class="ind-prove">Licensing and insurance, real roof photos, warranty terms and the exact area you cover.</p>
+      <h3 class="ind-h">Searches it is built around</h3>
+      <ul class="chips"><li>roof replacement</li><li>storm damage</li><li>roofing near me</li><li>local roofer</li></ul>
+      <div class="hero-actions ind-actions">
+        <a href="/demo" class="btn btn-primary" data-cta="demo" data-cta-location="industries_roofing">Get My Free Roofing Demo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="text-link" href="/resources/roofing-contractor-website-checklist" data-cta="article" data-cta-location="industries_roofing">Guide: The Roofing Contractor Website Checklist →</a>
       </div>
-      <div class="industry-row">
-        <h3>Painting</h3>
-        <div class="industry-row-meta">Interior · Exterior · Cabinet refinishing</div>
-        <a href="#painting" class="industry-row-link">View details →</a>
+    </div>
+    <div class="ind-media" data-rv>
+      <div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>seattlekingroofing.com</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 640px"><img src="/assets/work/seattle-king-roofing-desktop-1120.webp" alt="Seattle King Roofing website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-mobile-240.webp 240w, /assets/work/seattle-king-roofing-mobile.webp 400w" sizes="(max-width:900px) 34vw, 180px"><img src="/assets/work/seattle-king-roofing-mobile.webp" alt="Seattle King Roofing website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div>
+      <p class="ind-ex-h">Built for this trade</p>
+      <ul class="ind-ex"><li><a href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="industries_roofing" data-cta-label="Seattle King Roofing"><span>Seattle King Roofing</span><small>Everett, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/case-studies/highline-roofing" data-cta="case_study" data-cta-location="industries_roofing" data-cta-label="Highline Roofing WA"><span>Highline Roofing WA</span><small>Everett, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/case-studies/jba-roofing" data-cta="case_study" data-cta-location="industries_roofing" data-cta-label="JBA Roofing"><span>JBA Roofing</span><small>Northwest Washington</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    </div>
+  </div>
+</section><section class="sec ind ind--flip sec--tint" id="painting" aria-labelledby="ind-painting-title">
+  <div class="wrap ind-grid">
+    <div class="ind-copy">
+      <p class="ind-idx"><span>02</span>Painting</p>
+      <h2 class="sec-title" id="ind-painting-title">Show the work. <em>Earn the trust.</em></h2>
+      <p class="sec-sub">Painting is a high-trust trade. Customers want to see real finished work and a professional they feel confident handing their house to before they ever pick up the phone.</p>
+      <h3 class="ind-h">What the site needs</h3>
+      <ul class="ind-needs"><li>Interior, exterior and cabinet pages that each stand on their own</li><li>Project galleries placed where customers decide</li><li>A free estimate request that is never more than a tap away</li></ul>
+      <h3 class="ind-h">What it has to prove</h3>
+      <p class="ind-prove">Before and after project photos, clear expectations on how estimates work, and reviews from real customers.</p>
+      <h3 class="ind-h">Searches it is built around</h3>
+      <ul class="chips"><li>house painting</li><li>interior painter</li><li>cabinet painting</li><li>painter near me</li></ul>
+      <div class="hero-actions ind-actions">
+        <a href="/demo" class="btn btn-primary" data-cta="demo" data-cta-location="industries_painting">Get My Free Painting Demo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="text-link" href="/resources/painting-contractor-website-checklist" data-cta="article" data-cta-location="industries_painting">Guide: The Painting Contractor Website Checklist →</a>
       </div>
-      <div class="industry-row">
-        <h3>Landscaping</h3>
-        <div class="industry-row-meta">Design · Installation · Maintenance</div>
-        <a href="#landscaping" class="industry-row-link">View details →</a>
+    </div>
+    <div class="ind-media" data-rv>
+      <div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>refinedpainting.co</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/refined-painting-desktop-640.webp 640w, /assets/work/refined-painting-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 640px"><img src="/assets/work/refined-painting-desktop-1120.webp" alt="Refined Painting website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/refined-painting-mobile-240.webp 240w, /assets/work/refined-painting-mobile.webp 400w" sizes="(max-width:900px) 34vw, 180px"><img src="/assets/work/refined-painting-mobile.webp" alt="Refined Painting website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div>
+      <p class="ind-ex-h">Built for this trade</p>
+      <ul class="ind-ex"><li><a href="/case-studies/refined-painting" data-cta="case_study" data-cta-location="industries_painting" data-cta-label="Refined Painting"><span>Refined Painting</span><small>Seattle, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/case-studies/golden-oak-painting" data-cta="case_study" data-cta-location="industries_painting" data-cta-label="Golden Oak Painting"><span>Golden Oak Painting</span><small>Bothell, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    </div>
+  </div>
+</section><section class="sec ind" id="landscaping" aria-labelledby="ind-landscaping-title">
+  <div class="wrap ind-grid">
+    <div class="ind-copy">
+      <p class="ind-idx"><span>03</span>Landscaping</p>
+      <h2 class="sec-title" id="ind-landscaping-title">Plan it. Build it. <em>Win the yard.</em></h2>
+      <p class="sec-sub">Landscaping clients plan bigger investments: patios, full installs, ongoing maintenance. They research before they call, so the site has to show the work and make it easy to reach you.</p>
+      <h3 class="ind-h">What the site needs</h3>
+      <ul class="ind-needs"><li>Design, installation and maintenance explained separately</li><li>Real project transformations up front</li><li>An estimate form in the first screen</li></ul>
+      <h3 class="ind-h">What it has to prove</h3>
+      <p class="ind-prove">Real project transformations, maintenance options and clear service-area coverage.</p>
+      <h3 class="ind-h">Searches it is built around</h3>
+      <ul class="chips"><li>landscaping near me</li><li>landscape design</li><li>lawn care</li><li>hardscape</li></ul>
+      <div class="hero-actions ind-actions">
+        <a href="/demo" class="btn btn-primary" data-cta="demo" data-cta-location="industries_landscaping">Get My Free Landscaping Demo <span class="arr" aria-hidden="true">→</span></a>
+        
       </div>
-      <div class="industry-row">
-        <h3>Concrete &amp; Paving</h3>
-        <div class="industry-row-meta">Driveways · Grading · Flatwork</div>
-        <a href="#concrete" class="industry-row-link">View details →</a>
+    </div>
+    <div class="ind-media" data-rv>
+      <div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>contractorarsenal.github.io/DGOGREEN</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/dgo-green-desktop-640.webp 640w, /assets/work/dgo-green-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 640px"><img src="/assets/work/dgo-green-desktop-1120.webp" alt="DGO Green website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/dgo-green-mobile-240.webp 240w, /assets/work/dgo-green-mobile.webp 400w" sizes="(max-width:900px) 34vw, 180px"><img src="/assets/work/dgo-green-mobile.webp" alt="DGO Green website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div>
+      <p class="ind-ex-h">Built for this trade</p>
+      <ul class="ind-ex"><li><a href="/case-studies/dgo-green" data-cta="case_study" data-cta-location="industries_landscaping" data-cta-label="DGO Green"><span>DGO Green</span><small>Snohomish County, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    </div>
+  </div>
+</section><section class="sec ind ind--flip sec--tint" id="concrete" aria-labelledby="ind-concrete-title">
+  <div class="wrap ind-grid">
+    <div class="ind-copy">
+      <p class="ind-idx"><span>04</span>Concrete &amp; Paving</p>
+      <h2 class="sec-title" id="ind-concrete-title">Big-ticket jobs. <em>One clear decision.</em></h2>
+      <p class="sec-sub">Concrete, grading and paving jobs are large, one-time decisions. The site has to show finished work and make requesting an estimate simple.</p>
+      <h3 class="ind-h">What the site needs</h3>
+      <ul class="ind-needs"><li>Driveway, paving, grading and flatwork pages</li><li>Project work that shows scale and finish</li><li>Estimate requests that ask only what you need</li></ul>
+      <h3 class="ind-h">What it has to prove</h3>
+      <p class="ind-prove">Finished project photos, what your crew and equipment can take on, and a clear service radius.</p>
+      <h3 class="ind-h">Searches it is built around</h3>
+      <ul class="chips"><li>concrete driveway</li><li>paving contractor</li><li>land grading</li><li>flatwork near me</li></ul>
+      <div class="hero-actions ind-actions">
+        <a href="/demo" class="btn btn-primary" data-cta="demo" data-cta-location="industries_concrete">Get My Free Concrete Demo <span class="arr" aria-hidden="true">→</span></a>
+        
       </div>
-      <div class="industry-row">
-        <h3>Welding</h3>
-        <div class="industry-row-meta">Custom fabrication · Gates · Structural</div>
-        <a href="#welding" class="industry-row-link">View details →</a>
+    </div>
+    <div class="ind-media" data-rv>
+      <div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>jcgradingpavingsolution.com</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/jc-grading-paving-desktop-640.webp 640w, /assets/work/jc-grading-paving-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 640px"><img src="/assets/work/jc-grading-paving-desktop-1120.webp" alt="JC Grading &amp; Paving Solution website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/jc-grading-paving-mobile-240.webp 240w, /assets/work/jc-grading-paving-mobile.webp 400w" sizes="(max-width:900px) 34vw, 180px"><img src="/assets/work/jc-grading-paving-mobile.webp" alt="JC Grading &amp; Paving Solution website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div>
+      <p class="ind-ex-h">Built for this trade</p>
+      <ul class="ind-ex"><li><a href="/case-studies/jc-grading-paving" data-cta="case_study" data-cta-location="industries_concrete" data-cta-label="JC Grading &amp; Paving Solution"><span>JC Grading &amp; Paving Solution</span><small>South Bay, CA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    </div>
+  </div>
+</section><section class="sec ind" id="welding" aria-labelledby="ind-welding-title">
+  <div class="wrap ind-grid">
+    <div class="ind-copy">
+      <p class="ind-idx"><span>05</span>Welding &amp; Fabrication</p>
+      <h2 class="sec-title" id="ind-welding-title">Work that lasts. <em>A site that shows it.</em></h2>
+      <p class="sec-sub">Welders and fabricators build things that last decades. The website should show it: custom gates, repairs, structural work and one-off fabrication.</p>
+      <h3 class="ind-h">What the site needs</h3>
+      <ul class="ind-needs"><li>Custom fabrication, gates, repair and structural pages</li><li>A portfolio built around real pieces</li><li>Quote requests that let customers describe the job</li></ul>
+      <h3 class="ind-h">What it has to prove</h3>
+      <p class="ind-prove">Real fabrication photos, certifications where they apply, and what to expect on turnaround for custom work.</p>
+      <h3 class="ind-h">Searches it is built around</h3>
+      <ul class="chips"><li>welding near me</li><li>custom fabrication</li><li>metal gates</li><li>structural welding</li></ul>
+      <div class="hero-actions ind-actions">
+        <a href="/demo" class="btn btn-primary" data-cta="demo" data-cta-location="industries_welding">Get My Free Welding Demo <span class="arr" aria-hidden="true">→</span></a>
+        
       </div>
-      <div class="industry-row">
-        <h3>General Contractors</h3>
-        <div class="industry-row-meta">New builds · Additions · Renovations</div>
-        <a href="demo" class="industry-row-link">Get a demo →</a>
-      </div>
-      <div class="industry-row">
-        <h3>Decks &amp; Outdoor</h3>
-        <div class="industry-row-meta">Decks · Pergolas · Outdoor structures</div>
-        <a href="demo" class="industry-row-link">Get a demo →</a>
-      </div>
-      <div class="industry-row">
-        <h3>Fencing</h3>
-        <div class="industry-row-meta">Wood · Vinyl · Chain link · Custom gates</div>
-        <a href="demo" class="industry-row-link">Get a demo →</a>
-      </div>
+    </div>
+    <div class="ind-media" data-rv>
+      <div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>agavewelding.com</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/agave-welding-desktop-640.webp 640w, /assets/work/agave-welding-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 640px"><img src="/assets/work/agave-welding-desktop-1120.webp" alt="Agave Welding website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/agave-welding-mobile-240.webp 240w, /assets/work/agave-welding-mobile.webp 400w" sizes="(max-width:900px) 34vw, 180px"><img src="/assets/work/agave-welding-mobile.webp" alt="Agave Welding website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
+  </div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div>
+      <p class="ind-ex-h">Built for this trade</p>
+      <ul class="ind-ex"><li><a href="/case-studies/agave-welding" data-cta="case_study" data-cta-location="industries_welding" data-cta-label="Agave Welding"><span>Agave Welding</span><small>Seattle, WA</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
     </div>
   </div>
 </section>
 
-<!-- ROOFING -->
-<div class="trade-detail" id="roofing">
-  <div class="wrap trade-detail-grid">
-    <div>
-      <div class="eyebrow">Roofing</div>
-      <h2 class="h-display h-section">Win the jobs before anyone else calls.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">A homeowner searching for a roofer usually has a problem to solve now. Your site has to look credible and make it easy to call.</p>
-      <ul class="trade-wins">
-        <li>Rank for storm damage, re-roof, and replacement searches</li>
-        <li>Service pages for every roofing type and city you cover</li>
-        <li>Trust-building content that justifies premium pricing</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">roof replacement</span><span class="tag">storm damage</span><span class="tag">roofing near me</span><span class="tag">local roofer</span>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-top:1rem;">What the page needs to prove: licensing &amp; insurance, real roof photos, warranty terms, and the exact area you cover.</p>
-      <p style="font-size:.84rem;margin-top:.5rem;"><a href="resources/roofing-service-pages" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">Guide: Why Your Roofing Website Needs Separate Service Pages →</a></p>
+<section class="sec sec--dark" data-light aria-labelledby="more-title">
+  <div class="wrap ind-more">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">More trades</p>
+      <h2 class="sec-title" id="more-title">Don't see <em>your trade?</em></h2>
+      <p class="sec-sub">We build for any trade doing residential or commercial work. The demo is built around your real services, so the trade does not need to be on this page.</p>
+      <div class="hero-actions" style="margin-top:1.75rem"><a href="/demo" class="btn btn-accent" data-cta="demo" data-cta-location="industries_more">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
-    <div class="trade-stat-box reveal">
-      <div class="trade-stat-grid">
-        <div class="trade-stat"><div class="trade-stat-num">Custom</div><div class="trade-stat-label">Design for your trade</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">Search</div><div class="trade-stat-label">Service pages built in</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">48hr</div><div class="trade-stat-label">Launch after demo approval</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">$297</div><div class="trade-stat-label">Per month</div></div>
-      </div>
-      <a href="demo" class="btn btn-outline btn-sm btn-block">Get My Free Roofing Demo →</a>
-      <a href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: Seattle King Roofing →</a>
-      <a href="https://www.highlineroofingwa.com/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: Highline Roofing WA →</a>
-    </div>
-  </div>
-</div>
-
-<!-- PAINTING -->
-<div class="trade-detail" id="painting">
-  <div class="wrap trade-detail-grid">
-    <div>
-      <div class="eyebrow">Painting</div>
-      <h2 class="h-display h-section">Get in front of buyers, not browsers.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Painting is a high-trust trade. Customers want to see real work and a professional they feel confident handing their house to, before they ever pick up the phone.</p>
-      <ul class="trade-wins">
-        <li>Interior, exterior, and cabinet refinishing pages</li>
-        <li>Gallery-ready layouts to showcase your work</li>
-        <li>Rank for painting in every city you serve</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">house painting</span><span class="tag">interior painter</span><span class="tag">cabinet painting</span><span class="tag">painter near me</span>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-top:1rem;">What the page needs to prove: before/after project photos, clear pricing expectations, and reviews from real customers.</p>
-    </div>
-    <div class="trade-stat-box reveal">
-      <div class="trade-stat-grid">
-        <div class="trade-stat"><div class="trade-stat-num">Custom</div><div class="trade-stat-label">Design for your trade</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">Gallery</div><div class="trade-stat-label">Project photos up front</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">48hr</div><div class="trade-stat-label">Launch after demo approval</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">$297</div><div class="trade-stat-label">Per month</div></div>
-      </div>
-      <a href="demo" class="btn btn-outline btn-sm btn-block">Get My Free Painting Demo →</a>
-      <a href="https://www.goldenoakpainting.com/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: Golden Oak Painting →</a>
-    </div>
-  </div>
-</div>
-
-<!-- LANDSCAPING -->
-<div class="trade-detail" id="landscaping">
-  <div class="wrap trade-detail-grid">
-    <div>
-      <div class="eyebrow">Landscaping</div>
-      <h2 class="h-display h-section">Design it. Build it. Win the yard.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Landscaping clients plan big investments: patios, full installs, ongoing maintenance. They research before they call, so your site needs to show the work and make it easy to reach you.</p>
-      <ul class="trade-wins">
-        <li>Design, install, and maintenance service pages</li>
-        <li>Project gallery to showcase real transformations</li>
-        <li>Rank for landscaping in every city you work</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">landscaping near me</span><span class="tag">landscape design</span><span class="tag">lawn care</span><span class="tag">hardscape</span>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-top:1rem;">What the page needs to prove: real project transformations, maintenance plan options, and clear service-area coverage.</p>
-    </div>
-    <div class="trade-stat-box reveal">
-      <div class="trade-stat-grid">
-        <div class="trade-stat"><div class="trade-stat-num">Custom</div><div class="trade-stat-label">Design for your trade</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">Plans</div><div class="trade-stat-label">Maintenance options shown</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">48hr</div><div class="trade-stat-label">Launch after demo approval</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">$297</div><div class="trade-stat-label">Per month</div></div>
-      </div>
-      <a href="demo" class="btn btn-outline btn-sm btn-block">Get My Free Landscaping Demo →</a>
-      <a href="https://contractorarsenal.github.io/DGOGREEN/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: DGO Green →</a>
-    </div>
-  </div>
-</div>
-
-<!-- CONCRETE -->
-<div class="trade-detail" id="concrete">
-  <div class="wrap trade-detail-grid">
-    <div>
-      <div class="eyebrow">Concrete &amp; Paving</div>
-      <h2 class="h-display h-section">Driveways, grading, paving. Own it all.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Concrete and paving jobs are big-ticket, one-time decisions. Your site needs to show finished work and make requesting an estimate simple.</p>
-      <ul class="trade-wins">
-        <li>Driveway, paving, and grading service pages</li>
-        <li>Before/after project galleries that build trust fast</li>
-        <li>Rank for concrete and paving across your service area</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">concrete driveway</span><span class="tag">paving contractor</span><span class="tag">land grading</span><span class="tag">flatwork near me</span>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-top:1rem;">What the page needs to prove: before/after project photos, equipment &amp; crew capability, and a clear service radius.</p>
-    </div>
-    <div class="trade-stat-box reveal">
-      <div class="trade-stat-grid">
-        <div class="trade-stat"><div class="trade-stat-num">Custom</div><div class="trade-stat-label">Design for your trade</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">Photos</div><div class="trade-stat-label">Before and after work</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">48hr</div><div class="trade-stat-label">Launch after demo approval</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">$297</div><div class="trade-stat-label">Per month</div></div>
-      </div>
-      <a href="demo" class="btn btn-outline btn-sm btn-block">Get My Free Concrete Demo →</a>
-      <a href="https://jcgradingpavingsolution.com/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: JC Grading &amp; Paving →</a>
-    </div>
-  </div>
-</div>
-
-<!-- WELDING -->
-<div class="trade-detail" id="welding" style="border-bottom:none;">
-  <div class="wrap trade-detail-grid">
-    <div>
-      <div class="eyebrow">Welding</div>
-      <h2 class="h-display h-section">Show your craft. Get paid what it's worth.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:none;">Welders do work that lasts decades. Your website should show it: custom gates, structural work, and fabrication.</p>
-      <ul class="trade-wins">
-        <li>Custom fab, gate, repair, and structural service pages</li>
-        <li>Portfolio layout built to show off real work</li>
-        <li>Local SEO to rank when buyers search near you</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">welding near me</span><span class="tag">custom fabrication</span><span class="tag">metal gates</span><span class="tag">structural welding</span>
-      </div>
-      <p style="font-size:.84rem;color:var(--muted);margin-top:1rem;">What the page needs to prove: real fabrication photos, certifications, and turnaround time on custom work.</p>
-    </div>
-    <div class="trade-stat-box reveal">
-      <div class="trade-stat-grid">
-        <div class="trade-stat"><div class="trade-stat-num">Custom</div><div class="trade-stat-label">Design for your trade</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">Portfolio</div><div class="trade-stat-label">Your fabrication work</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">48hr</div><div class="trade-stat-label">Launch after demo approval</div></div>
-        <div class="trade-stat"><div class="trade-stat-num">$297</div><div class="trade-stat-label">Per month</div></div>
-      </div>
-      <a href="demo" class="btn btn-outline btn-sm btn-block">Get My Free Welding Demo →</a>
-      <a href="https://agavewelding.com/" target="_blank" rel="noopener noreferrer" class="live-link">Live example: Agave Welding →</a>
-    </div>
-  </div>
-</div>
-
-<!-- OTHER TRADES CTA -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);text-align:center;">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">More Trades</div>
-    <h2 class="h-display h-section center">GC, decks, fencing, HVAC &amp; more.</h2>
-    <p class="h-sub center" style="margin-top:1.1rem;">We build for general contractors, deck builders, fencing companies, HVAC techs, plumbers, electricians, and any trade doing residential or commercial work.</p>
-    <a href="demo" class="btn btn-primary" style="margin-top:1.75rem;">Get My Free Demo</a>
+    <ul class="chips"><li>General contractors</li><li>Decks &amp; outdoor</li><li>Fencing</li><li>HVAC</li><li>Plumbing</li><li>Electrical</li><li>Remodeling</li><li>Gutters</li><li>Siding</li><li>Windows</li></ul>
   </div>
 </section>
 
-<section class="final-cta">
+<section class="sec" aria-labelledby="guides-title">
   <div class="wrap">
-    <h2 class="h-display on-dark">Your trade deserves<br>a site that <em>wins jobs.</em></h2>
-    <p class="h-sub on-dark center">$297/month. Everything included. See your site before you commit.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
+    <div class="sec-head sec-head--split">
+      <div><p class="eyebrow">Trade guides</p><h2 class="sec-title" id="guides-title">Go deeper on <em>your trade.</em></h2></div>
+      <a class="text-link" href="/resources#trade-guides" data-cta="library" data-cta-location="industries_guides">All trade guides →</a>
+    </div>
+    <div class="lib-grid">
+  <a class="lib-card" href="/resources/roofing-contractor-website-checklist" data-cta="article" data-cta-location="related" data-cta-label="roofing-contractor-website-checklist">
+    <span class="lib-card-cat">Trade Guides</span>
+    <span class="lib-card-title">The Roofing Contractor Website Checklist</span>
+    <span class="lib-card-desc">A practical checklist for roofing contractor websites: the service pages, trust signals, storm response, and lead capture that actually matter.</span>
+    <span class="lib-card-foot"><span>3 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a>
+  <a class="lib-card" href="/resources/painting-contractor-website-checklist" data-cta="article" data-cta-location="related" data-cta-label="painting-contractor-website-checklist">
+    <span class="lib-card-cat">Trade Guides</span>
+    <span class="lib-card-title">The Painting Contractor Website Checklist</span>
+    <span class="lib-card-desc">A practical checklist for painting contractor websites: the service pages, before/after photos, and lead capture that actually earn the job.</span>
+    <span class="lib-card-foot"><span>2 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a>
+  <a class="lib-card" href="/resources/what-homeowners-look-for" data-cta="article" data-cta-location="related" data-cta-label="what-homeowners-look-for">
+    <span class="lib-card-cat">Leads</span>
+    <span class="lib-card-title">What Homeowners Actually Look For Before They Call</span>
+    <span class="lib-card-desc">Reviews, real project photos, service clarity, licensing, and what happens after they submit a form. What actually earns trust before the phone rings.</span>
+    <span class="lib-card-foot"><span>2 min read</span><span class="lib-card-go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a>
     </div>
   </div>
 </section>
 
+<section class="sec" aria-labelledby="ind-faq-title">
+  <div class="wrap faq-wrap">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2 class="sec-title" id="ind-faq-title">Questions about <em>your trade.</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ind-faq-a0">Do you only build for the trades on this page?</button>
+        <div class="faq-a" id="ind-faq-a0"><div class="faq-a-inner">No. These are the trades in our portfolio today. We also build for general contractors, deck builders, fencing companies, HVAC, plumbing, electrical and other residential or commercial trades.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ind-faq-a1">Will my site look like one of these examples?</button>
+        <div class="faq-a" id="ind-faq-a1"><div class="faq-a-inner">No. Every site is designed around your company, your services and your market. The examples show the approach, not a template you get a copy of.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ind-faq-a2">Can each of my services have its own page?</button>
+        <div class="faq-a" id="ind-faq-a2"><div class="faq-a-inner">Yes. Core services get their own pages so a customer looking for that service lands on a page about it, not a general list.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ind-faq-a3">What does a website cost?</button>
+        <div class="faq-a" id="ind-faq-a3"><div class="faq-a-inner">Plans start at $297 a month with no setup fee. The pricing page shows what each plan includes.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="ind-faq-a4">Can I see my site before I pay?</button>
+        <div class="faq-a" id="ind-faq-a4"><div class="faq-a-inner">Yes. We build a free demo around your real company first. If you approve it, the site can launch within 48 hours.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" data-light aria-labelledby="close-title">
+  <div class="wrap">
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">Your trade. <em>Your website.</em></h2>
+    <p>Tell us what you do and where you work. We will build a free demo around your real services and market.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="industries_close">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/work" class="btn btn-ghost-dark" data-cta="see_work" data-cta-location="industries_close">View Our Work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="industries_mobile_bar">Get My Free Demo</a>
+</div>
+
+<!-- CA:FOOTER -->
 <footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
   <div class="wrap footer-main">
     <div class="footer-news" id="newsletter" data-nl-inline-wrap>
       <div>
@@ -396,49 +402,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Websites built for contractors who want more calls, estimate requests, and booked work.</p>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         <ul>
-          <li><a href="services">Contractor Websites</a></li>
-          <li><a href="seo">SEO</a></li>
-          <li><a href="ai-search">AEO + GEO</a></li>
-          <li><a href="google-business">Google Business</a></li>
-          <li><a href="lead-capture">Lead Capture</a></li>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="work">Work</a></li>
-          <li><a href="pricing">Pricing</a></li>
-          <li><a href="industries">Industries</a></li>
-          <li><a href="partner">Free CRM</a></li>
-          <li><a href="arsenal">Arsenal 001</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         <ul>
-          <li><a href="resources">Growth Library</a></li>
-          <li><a href="resources#websites">Websites</a></li>
-          <li><a href="resources#search-visibility">Search Visibility</a></li>
-          <li><a href="resources#google-business">Google Business</a></li>
-          <li><a href="resources#leads">Leads</a></li>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h2 class="footer-h">Service Areas</h2>
         <ul>
-          <li><a href="service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="service-areas/" style="font-weight:700;">View All Service Areas →</a></li>
+          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
+          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
+          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
+          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
+          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
+          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
         </ul>
       </div>
     </div>
@@ -446,13 +454,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
     <div class="footer-bottom-links">
-      <a href="privacy">Privacy</a>
-      <a href="terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="mailto:hello@contractorarsenal.com">Email</a>
     </div>
   </div>
 </footer>
+<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>

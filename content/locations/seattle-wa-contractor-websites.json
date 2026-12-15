@@ -1,0 +1,78 @@
+{
+  "slug": "seattle-wa-contractor-websites",
+  "city": "Seattle",
+  "state": "WA",
+  "title": "Seattle Web Design for Contractors",
+  "description": "Seattle web design for contractors, from an agency based in Eastlake. Custom contractor websites with service pages, project galleries, local search structure, and lead capture. From $297/month.",
+  "headline": "Seattle web design for contractors.",
+  "intro": "Seattle homeowners compare several contractors online before they call anyone. We are a web design team based in Eastlake that builds websites for contractors, so yours wins that comparison instead of just existing.",
+  "summary": "One of the most competitive contractor markets in the state.",
+  "marketHeading": "Built for contractors competing in Seattle.",
+  "market": "Seattle is one of the most competitive contractor markets in the state, dense with companies across every trade, all chasing the same searches. A generic template site doesn't hold up here, Seattle homeowners research online before they call and move on fast if a site looks generic or dated. We're based in the Eastlake neighborhood of Seattle , so we build with this specific market in mind, not a template reused across every city.",
+  "trades": [
+    "Roofing",
+    "Painting",
+    "Landscaping",
+    "Remodeling",
+    "HVAC",
+    "Plumbing",
+    "Electrical",
+    "General Contractors"
+  ],
+  "searchHeading": "Show up when customers search.",
+  "searchNote": "These are visual examples of how a Seattle homeowner might search, not a ranking promise.",
+  "searchExamples": [
+    "roofer Seattle",
+    "roof repair Seattle",
+    "Seattle painting contractor",
+    "landscaping company Seattle",
+    "HVAC repair Seattle"
+  ],
+  "searchBody": "We build the structure behind those searches: dedicated service pages instead of one page trying to cover everything, your Seattle service area built into the site's architecture, a Google Business Profile that reinforces your website instead of competing with it, and the technical foundation, schema, metadata, site speed, that search engines actually read. Curious how Google actually decides who shows up locally? Read the breakdown →",
+  "aeo": {
+    "seo": "Help traditional search engines understand your services and your Seattle service area.",
+    "aeo": "Give clear, direct answers to the questions Seattle customers actually ask.",
+    "geo": "Structure trustworthy business information so AI search experiences can understand your company."
+  },
+  "workHeading": "Seattle-area contractor websites we built.",
+  "workIntro": "Real sites for contractors based in or serving the Seattle area. Open any of them.",
+  "work": [
+    {
+      "slug": "refined-painting",
+      "note": "Website built around project galleries, mobile-optimized video, lead capture, and local search for a Seattle and Eastside painter."
+    },
+    {
+      "slug": "agave-welding",
+      "note": "Website built around a work portfolio, six services, location pages, and direct quote requests."
+    },
+    {
+      "slug": "seattle-king-roofing",
+      "note": "Website for an Everett-based roofer serving King and Snohomish Counties, with a page per service and a two-step inspection request."
+    }
+  ],
+  "faqHeading": "Seattle contractor website FAQs.",
+  "faq": [
+    {
+      "q": "Do you only work with Seattle contractors?",
+      "a": "No. We build and manage contractor websites for companies across Washington and nationwide. Seattle is one of many markets we serve."
+    },
+    {
+      "q": "How much does a contractor website cost?",
+      "a": "Plans start at $297/month, which includes your custom website, hosting, search visibility structure, and ongoing support. No setup fee."
+    },
+    {
+      "q": "Can you help with Google Business?",
+      "a": "Yes. We help make sure your Google Business Profile and your website reinforce each other instead of competing."
+    },
+    {
+      "q": "Do you handle SEO?",
+      "a": "Yes. Every site is built with search visibility in mind, covering traditional SEO, AI-generated answers, and AI search tools. We don't promise specific rankings, no legitimate agency can."
+    },
+    {
+      "q": "How long does a website take?",
+      "a": "Your site launches within 48 hours after you review and approve your demo."
+    }
+  ],
+  "order": 1,
+  "status": "published"
+}

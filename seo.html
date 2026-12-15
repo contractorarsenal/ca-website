@@ -15,152 +15,86 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Search Visibility: SEO, AEO &amp; GEO for Contractors | Contractor Arsenal</title>
-<meta name="description" content="How Contractor Arsenal builds contractor websites for Google search, AI answers, and AI search tools. SEO, AEO, and GEO explained simply, with no guarantees we can't back up.">
+<meta name="description" content="Get found when homeowners search. How we build contractor websites Google can understand, explained in plain English, with no ranking promises.">
 <link rel="canonical" href="https://contractorarsenal.com/seo">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="Search Visibility: Built for Google and AI Search | Contractor Arsenal">
-<meta property="og:description" content="SEO, AEO, and GEO explained simply. We build the structure search engines and AI tools need. Honestly, with no guarantees we can't back up.">
+<meta property="og:description" content="Get found when homeowners search for your services. Search visibility for contractors, explained in plain English.">
 <meta property="og:url" content="https://contractorarsenal.com/seo">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- CA:HEAD -->
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
+<script src="/site.js" defer></script>
+<!-- /CA:HEAD -->
 <style>
-.page-hero .h-sub{margin:1rem auto 0;max-width:620px;}
-.honesty-list{display:flex;flex-direction:column;gap:.85rem;}
-.honesty-list li{display:flex;gap:.75rem;font-size:.92rem;color:var(--ink-soft);line-height:1.6;}
-.honesty-list li::before{content:'';width:8px;height:2px;background:var(--faint);margin-top:.55rem;flex-shrink:0;}
+/* Search Visibility page (plain-English rewrite) */
+.sv-panel{position:relative;background:var(--black);border-radius:var(--r-lg);padding:1.25rem;box-shadow:0 40px 70px -40px rgba(0,0,0,.6);}
+.sv-panel .sdemo{border:0;padding:.25rem;background:transparent;}
+.sv-results{list-style:none;margin-top:1rem;display:grid;gap:.6rem;}
+.sv-results li{background:#fff;border-radius:var(--r-md);padding:.85rem 1rem;}
+.sv-results small{display:block;font-size:.72rem;color:#4a7b4a;}
+.sv-results strong{display:block;font-size:.95rem;color:#1a3fa8;margin:.15rem 0 .45rem;}
+.sv-results i{display:block;height:7px;border-radius:4px;background:#e6e6e6;margin-top:5px;}
+.sv-results i + i{width:70%;}
+.sv-results li.is-you{outline:2px solid var(--accent);outline-offset:-2px;}
+.sv-results li.is-you small::after{content:'Your page';float:right;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.6rem;color:var(--accent);}
 
-/* SEARCH -> SEO -> QUESTION -> AEO -> AI -> GEO journey visual */
-.journey-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch;margin:2.5rem 0;}
-.journey-node{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;}
-.journey-label{display:inline-block;font-family:var(--display);font-weight:800;font-size:.78rem;letter-spacing:.06em;color:#fff;background:var(--accent);padding:.25rem .6rem;border-radius:var(--r-sm);margin-bottom:.9rem;}
-.journey-action{font-family:monospace;font-size:.84rem;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.55rem .75rem;margin-bottom:.75rem;}
-.journey-desc{font-size:.84rem;color:var(--muted);line-height:1.55;}
-.journey-arrow{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--border);padding:0 .35rem;}
-@media(max-width:860px){
-  .journey-strip{grid-template-columns:1fr;gap:1rem;}
-  .journey-arrow{transform:rotate(90deg);padding:.1rem 0;}
-}
+.seo-ex{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin-top:1.4rem;}
+.seo-ex li{font:600 .85rem/1 ui-monospace,Menlo,monospace;padding:.6rem .85rem;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--border);color:var(--ink);}
+.sec--dark .seo-ex li{background:rgba(255,255,255,.04);border-color:var(--border-inv);color:#e8e8e8;}
 
-.concept-block{padding:2.5rem 0;border-top:1px solid var(--border-soft);}
-.concept-block:first-of-type{border-top:none;padding-top:0;}
-.concept-head{display:flex;align-items:center;gap:.85rem;margin-bottom:.9rem;}
-.concept-tag{font-family:var(--display);font-weight:800;font-size:.82rem;letter-spacing:.05em;color:#fff;background:var(--ink);padding:.3rem .65rem;border-radius:var(--r-sm);flex-shrink:0;}
-.concept-head h3{font-family:var(--display);font-weight:700;font-size:1.5rem;text-transform:uppercase;color:var(--ink);}
-.concept-def{font-size:.98rem;color:var(--ink-soft);line-height:1.65;max-width:680px;margin-bottom:1.4rem;}
-.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.25rem;}
-.concept-label{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:.6rem;}
-.concept-examples{display:flex;flex-direction:column;gap:.5rem;}
-.concept-example{font-family:monospace;font-size:.82rem;color:var(--ink-soft);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.5rem .7rem;}
-.concept-work ul{display:flex;flex-direction:column;gap:.4rem;}
-.concept-work li{display:flex;align-items:flex-start;gap:.55rem;font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
-.concept-work li::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;margin-top:.4rem;flex-shrink:0;}
-.concept-honest{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:var(--r-md);padding:.9rem 1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
-.concept-honest strong{color:var(--ink);}
-.concept-more{display:inline-block;margin-top:1rem;font-size:.86rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-@media(max-width:700px){.concept-grid{grid-template-columns:1fr;gap:1.25rem;}}
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
+.why-list{list-style:none;border-top:1px solid var(--ink);}
+.why-list li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:.75rem;padding:1.15rem 0;border-bottom:var(--rule);}
+.why-list b{font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.06em;color:var(--accent);}
+.why-list strong{display:block;color:var(--ink);font-size:1.02rem;margin-bottom:.2rem;}
+.why-list span{font-size:.95rem;line-height:1.55;color:var(--ink-soft);}
+.why-note{margin-top:1.25rem;font-size:.92rem;line-height:1.6;color:var(--ink-soft);}
+.why-note a,.loc-text a{color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);}
 
-/* SEARCH VISIBILITY 2.0: AI answer illustration + Google Business */
-.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center;}
-.ai-needs{list-style:none;padding:0;margin:1.75rem 0 0;display:flex;flex-direction:column;gap:.85rem;}
-.ai-needs li{position:relative;padding-left:1.3rem;font-size:.95rem;line-height:1.55;color:var(--muted-inv);}
-.ai-needs li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--accent);}
-.ai-needs b{color:#fff;}
-.ai-demo{background:#161616;border:1px solid var(--border-inv);border-radius:var(--r-lg);padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;}
-.ai-tag,.gb-tag{align-self:flex-start;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:var(--r-sm);padding:.28rem .5rem;}
-.ai-tag{color:var(--muted-inv);border:1px solid var(--border-inv);}
-.ai-demo span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem;}
-.ai-q{background:#222;border-radius:var(--r-md);padding:1rem 1.1rem;font-size:1rem;line-height:1.5;color:#fff;font-weight:600;}
-.ai-chips{display:flex;flex-wrap:wrap;gap:.4rem;}
-.ai-chips i{font-style:normal;font-size:.76rem;font-weight:600;color:var(--ink-inv);border:1px solid var(--border-inv);border-radius:var(--r-pill);padding:.32rem .7rem;opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);}
-.ai-demo.visible .ai-chips i{opacity:1;transform:none;}
-.ai-chips i:nth-child(2){transition-delay:.15s;}.ai-chips i:nth-child(3){transition-delay:.3s;}.ai-chips i:nth-child(4){transition-delay:.45s;}.ai-chips i:nth-child(5){transition-delay:.6s;}
-.ai-a{border-top:1px solid var(--border-inv);padding-top:1.1rem;}
-.ai-lines{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.9rem;}
-.ai-lines b{display:block;height:9px;border-radius:2px;background:rgba(255,255,255,.16);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out);}
-.ai-lines b:nth-child(1){width:92%;transition-delay:.8s;}.ai-lines b:nth-child(2){width:78%;transition-delay:.95s;}.ai-lines b:nth-child(3){width:86%;transition-delay:1.1s;}.ai-lines b:nth-child(4){width:54%;transition-delay:1.25s;}
-.ai-demo.visible .ai-lines b{transform:scaleX(1);}
-.ai-a p{font-size:.84rem;line-height:1.55;color:var(--muted-inv);}
-.gb-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2rem;align-items:start;}
-.gb-card{border:1.5px solid var(--ink);border-radius:var(--r-lg);padding:1.5rem;background:var(--surface);box-shadow:0 22px 50px -34px rgba(0,0,0,.4);}
-.gb-tag{color:var(--muted);border:1px solid var(--border);margin-bottom:1rem;display:inline-block;}
-.gb-name{font-family:var(--display);font-weight:800;font-size:1.7rem;text-transform:uppercase;line-height:1;color:var(--ink);}
-.gb-cat{font-size:.86rem;font-weight:700;color:var(--accent-deep);margin-top:.35rem;}
-.gb-rows{margin:1.1rem 0 0;border-top:1px solid var(--border-soft);}
-.gb-rows div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--border-soft);font-size:.84rem;}
-.gb-rows dt{color:var(--muted);font-weight:600;flex-shrink:0;}
-.gb-rows dd{margin:0;color:var(--ink);font-weight:600;text-align:right;}
-.gb-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:1.1rem;}
-.gb-photos span{aspect-ratio:1;border-radius:var(--r-sm);background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface-3) 6px 12px);border:1px solid var(--border-soft);}
-.gb-photos-label{margin-top:.5rem;font-size:.74rem;color:var(--muted);}
-.gb-items{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.gb-item{padding:1.35rem 1.4rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .2s;}
-.gb-item:nth-child(2n){border-right:0;}
-.gb-item:nth-last-child(-n+2){border-bottom:0;}
-.gb-item:hover{background:var(--surface-2);}
-.gb-item .idx{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:var(--accent);}
-.gb-item h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05;margin:.35rem 0 .45rem;color:var(--ink);}
-.gb-item p{font-size:.87rem;line-height:1.55;color:var(--ink-soft);}
-.gb-how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2rem;margin-top:2rem;padding:1.6rem 1.75rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 var(--r-lg) var(--r-lg) 0;}
-.gb-how h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;margin-bottom:.6rem;color:var(--ink);}
-.gb-how p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);}
-.gb-links{display:flex;flex-direction:column;gap:.7rem;justify-content:center;}
-.gb-links a{font-size:.9rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);align-self:flex-start;}
-html:not(.js-motion) .ai-chips i{opacity:1;transform:none;}
-html:not(.js-motion) .ai-lines b{transform:scaleX(1);}
-@media(max-width:900px){.ai-grid,.gb-grid,.gb-how{grid-template-columns:1fr;gap:1.75rem;}}
-@media(max-width:520px){.gb-items{grid-template-columns:1fr;}.gb-item{border-right:0;border-bottom:1px solid var(--border) !important;}.gb-item:last-child{border-bottom:0 !important;}.gb-rows div{flex-direction:column;gap:.15rem;}.gb-rows dd{text-align:left;}}
-@media(prefers-reduced-motion:reduce){.ai-chips i,.ai-lines b{transition:none;opacity:1;transform:none;}.ai-lines b{transform:scaleX(1);}}
+.bp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-inv);border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;}
+.bp-card{background:var(--black);padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1rem;}
+.bp-num{font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.08em;color:var(--red-hi);}
+.bp-card h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:.95;color:#fff;}
+.bp-card p{font-size:.95rem;line-height:1.6;color:#c4c4c4;}
+.bp-card p a{color:#fff;border-bottom:2px solid var(--red-hi);}
+.bp-vis{margin-top:auto;}
+.bp-card .tree{padding:1.25rem;font-size:.88rem;}
+.bp-chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;}
+.bp-chips li{font-size:.8rem;font-weight:600;padding:.5rem .8rem;border:1px solid var(--border-inv);border-radius:var(--r-pill);color:#e8e8e8;}
+.bp-chips li.is-on{border-color:var(--red-hi);color:#fff;background:rgba(226,69,61,.14);}
+.links-svg{width:100%;height:auto;display:block;}
+.links-svg line{stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-dasharray:4 4;}
+.links-svg rect{fill:#151515;stroke:rgba(255,255,255,.4);}
+.links-svg rect.home{stroke:var(--red-hi);}
+.links-svg text{fill:#e8e8e8;font:600 11px ui-monospace,Menlo,monospace;}
 
-/* SERVICE PAGES: shared components */
-.sv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:start;}
-.sv-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem;}
-.sv-list li{position:relative;padding-left:1.35rem;font-size:.96rem;line-height:1.6;color:var(--ink-soft);}
-.sv-list li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent);}
-.sv-list b{color:var(--ink);}
-.on-dark .sv-list li{color:var(--muted-inv);}.on-dark .sv-list b{color:#fff;}
-.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.sv-cell{padding:1.5rem 1.45rem 1.6rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0;transition:background .2s;}
-.sv-cell:hover{background:var(--surface-2);}
-.sv-cell .idx{font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.08em;color:var(--accent);}
-.sv-cell h3{font-family:var(--display);font-weight:800;font-size:1.25rem;text-transform:uppercase;line-height:1.05;margin:.4rem 0 .5rem;color:var(--ink);}
-.sv-cell p{font-size:.88rem;line-height:1.58;color:var(--ink-soft);}
-.sv-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
-.sv-ex-card{border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.35rem 1.4rem 1.5rem;background:var(--surface);}
-.sv-ex-tag{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
-.sv-ex-q{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.5;color:var(--ink);background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--r-md);padding:.7rem .8rem;margin:.6rem 0 .9rem;}
-.sv-ex-card p{font-size:.88rem;line-height:1.58;color:var(--ink-soft);}
-.sv-ex-card p b{color:var(--ink);}
-.sv-proof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);}
-.sv-proof-shot{display:block;background:#161616;border-right:1px solid var(--border-soft);overflow:hidden;}
-.sv-proof-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease-out);}
-.sv-proof:hover .sv-proof-shot img{transform:scale(1.03);}
-.sv-proof-body{padding:2rem 2.1rem;display:flex;flex-direction:column;justify-content:center;gap:.7rem;}
-.sv-proof-kicker{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.sv-proof-body h3{font-family:var(--display);font-weight:800;font-size:1.9rem;text-transform:uppercase;line-height:1;color:var(--ink);}
-.sv-proof-body p{font-size:.94rem;line-height:1.62;color:var(--ink-soft);}
-.sv-proof-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:.3rem;}
-.sv-proof-links a{font-size:.86rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);}
-.sv-note{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 var(--r-lg) var(--r-lg) 0;padding:1.4rem 1.6rem;font-size:.94rem;line-height:1.65;color:var(--ink-soft);}
-.sv-note strong{color:var(--ink);}
-.sv-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}
-.sv-rel{display:block;border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.2rem 1.25rem 1.3rem;background:var(--surface);transition:border-color .2s,transform .25s var(--ease-out);}
-.sv-rel:hover{border-color:var(--ink);transform:translateY(-3px);}
-.sv-rel span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
-.sv-rel b{display:block;font-family:var(--display);font-weight:800;font-size:1.2rem;text-transform:uppercase;line-height:1.05;color:var(--ink);margin:.35rem 0 .4rem;}
-.sv-rel i{display:block;font-style:normal;font-size:.84rem;line-height:1.5;color:var(--ink-soft);}
-.sv-cmp{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;}
-.sv-cmp > div{padding:1.6rem 1.7rem;}
-.sv-cmp > div:first-child{border-right:1px solid var(--border);background:var(--surface-2);}
-.sv-cmp h3{font-family:var(--display);font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--ink);margin-bottom:.9rem;}
-@media(max-width:900px){.sv-split,.sv-proof{grid-template-columns:1fr;gap:1.75rem;}.sv-proof{gap:0;}.sv-proof-shot{border-right:0;border-bottom:1px solid var(--border-soft);}.sv-grid,.sv-ex{grid-template-columns:1fr 1fr;}.sv-related{grid-template-columns:1fr 1fr;}.sv-proof-body{padding:1.5rem;}}
-@media(max-width:560px){.sv-grid,.sv-ex,.sv-cmp{grid-template-columns:1fr;}.sv-cmp > div:first-child{border-right:0;border-bottom:1px solid var(--border);}.sv-related{grid-template-columns:1fr;}}
-@media(prefers-reduced-motion:reduce){.sv-rel,.sv-proof-shot img,.sv-cell{transition:none;}.sv-rel:hover{transform:none;}.sv-proof:hover .sv-proof-shot img{transform:none;}}
+.no-promise{margin-top:2rem;padding:1.1rem 1.3rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:var(--r-md);font-size:.95rem;line-height:1.6;color:var(--ink-soft);}
+.no-promise strong{color:var(--ink);}
+.real-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center;margin-top:clamp(3rem,6vw,4.5rem);}
+.real-split h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,4vw,3.2rem);line-height:.9;margin:.5rem 0 .9rem;}
+.real-split p{color:var(--ink-soft);line-height:1.65;}
+.real-meta{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);}
+.real-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
+.loc-text p{font-size:1.02rem;line-height:1.7;color:var(--ink-soft);}
+.loc-text p + p{margin-top:1rem;}
+.loc-next{list-style:none;display:grid;gap:.75rem;}
+.loc-next a{position:relative;display:block;padding:1.15rem 3.25rem 1.15rem 1.25rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);transition:border-color .25s,transform .4s var(--ease-out);}
+.loc-next strong{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1;color:var(--ink);}
+.loc-next span{display:block;margin-top:.35rem;font-size:.9rem;line-height:1.5;color:var(--ink-soft);}
+.loc-next svg{position:absolute;right:1.2rem;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--ink);transition:transform .3s var(--ease-out),color .2s;}
+.loc-next a:hover{border-color:var(--ink);transform:translateY(-2px);}
+.loc-next a:hover svg{color:var(--accent);transform:translateX(4px);}
+@media(max-width:1000px){.why,.bp,.real-split,.loc{grid-template-columns:1fr;}}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you guarantee a ranking?", "acceptedAnswer": {"@type": "Answer", "text": "No. No one legitimately can. We build a structure that can compete and keep improving it. Where you rank depends on your market, your competitors, and Google."}}, {"@type": "Question", "name": "How long does SEO take?", "acceptedAnswer": {"@type": "Answer", "text": "It varies with your market and how established your competitors are, so we don't quote a timeline. The structure is in place from the day your site launches. Results build from there."}}, {"@type": "Question", "name": "Do you build a page for every city?", "acceptedAnswer": {"@type": "Answer", "text": "Not by copying one page and swapping the city name. A location page needs something true about working in that place. We build service-area content where you actually work."}}, {"@type": "Question", "name": "What is the difference between SEO and AI search?", "acceptedAnswer": {"@type": "Answer", "text": "SEO is about showing up in the list of results. AI search is about being understood by tools that write one answer. The second is built on the first. See our AI search page."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SEO, in plain English?", "acceptedAnswer": {"@type": "Answer", "text": "SEO stands for search engine optimization. It means building your website so Google can understand what you do and where you work, so your business has a fair chance of showing up when someone nearby searches for it."}}, {"@type": "Question", "name": "Can you guarantee a ranking?", "acceptedAnswer": {"@type": "Answer", "text": "No. No one legitimately can. We build a website that gives Google clear, honest information and keep improving it. Where you show up depends on your market, your competitors, and Google."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your market and how established your competitors are, so we don't quote a timeline. The groundwork is in place the day your site launches, and it builds from there."}}, {"@type": "Question", "name": "Do you build a page for every city?", "acceptedAnswer": {"@type": "Answer", "text": "Not by copying one page and swapping the city name. Google sees through that, and so do homeowners. We describe the areas you really serve, with content that is true about working there."}}, {"@type": "Question", "name": "Do I still need a Google Business Profile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your profile is what shows up on the map, and your website backs it up. They work best when they say the same thing about your services and service area."}}, {"@type": "Question", "name": "What is the difference between SEO and AI search?", "acceptedAnswer": {"@type": "Answer", "text": "SEO is about showing up in the list of Google results. AI search is about being understood by tools that write a single answer. Both start with a clear, well organized website."}}]}
 </script>
 </head>
 <body>
@@ -170,354 +104,258 @@ html:not(.js-motion) .ai-lines b{transform:scaleX(1);}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<!-- CA:NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Contractor Arsenal homepage">
+    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
       <span class="nav-logo-mark">
-        <img src="assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
+        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
+        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
       </span>
     </a>
-    <nav class="nav-links">
-      <a href="work">Work</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/work" data-nav="work">Work</a>
       <div class="nav-drop">
-        <a href="services" class="nav-drop-trigger active" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
+        <a href="/services" class="nav-drop-trigger active" data-nav="services" aria-current="page" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
         <div class="nav-drop-panel">
           <div class="nav-drop-label">Services</div>
-        <a href="services" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Websites</span>
-            <span class="nav-drop-row-title">Contractor Websites</span>
-            <span class="nav-drop-row-desc">Built around your services, market, and customers.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="seo" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Search</span>
-            <span class="nav-drop-row-title">SEO</span>
-            <span class="nav-drop-row-desc">Help Google understand what you do and where you work.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="ai-search" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">AI Search</span>
-            <span class="nav-drop-row-title">AEO + GEO</span>
-            <span class="nav-drop-row-desc">Help AI tools understand your business.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="google-business" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Local</span>
-            <span class="nav-drop-row-title">Google Business</span>
-            <span class="nav-drop-row-desc">Connect your site with your local Google presence.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="lead-capture" class="nav-drop-row">
-          <span class="nav-drop-row-bar"></span>
-          <span class="nav-drop-row-text">
-            <span class="nav-drop-row-eyebrow">Leads</span>
-            <span class="nav-drop-row-title">Lead Capture</span>
-            <span class="nav-drop-row-desc">Make it easy for visitors to call or request an estimate.</span>
-          </span>
-          <svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="nav-drop-foot">
             <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="services" class="nav-drop-foot-link">View All Services →</a>
+            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
           </div>
         </div>
       </div>
-      <a href="pricing">Pricing</a>
-      <a href="resources">Resources</a>
-      <a href="about">Company</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/resources" data-nav="resources">Resources</a>
+      <a href="/about" data-nav="about">About</a>
     </nav>
     <div class="nav-right">
-      <a href="demo" class="nav-cta hide-mobile">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </header>
 <div class="nav-mobile" id="navMobile">
-  <a href="work">Work</a>
+  <a href="/work" data-nav="work">Work</a>
   <details class="nav-mobile-drop">
     <summary>Services</summary>
-    <a href="services">Contractor Websites</a>
-    <a href="seo">SEO</a>
-    <a href="ai-search">AEO + GEO</a>
-    <a href="google-business">Google Business</a>
-    <a href="lead-capture">Lead Capture</a>
+    <a href="/services">Contractor Websites</a>
+    <a href="/seo">Search Visibility</a>
+    <a href="/ai-search">AI Search</a>
+    <a href="/google-business">Google Business</a>
+    <a href="/lead-capture">Lead Capture</a>
+    <a href="/services#all-services">View All Services</a>
   </details>
-  <a href="pricing">Pricing</a>
-  <a href="resources">Resources</a>
-  <a href="about">Company</a>
-  <a href="demo" class="mob-cta">Get a Free Demo</a>
+  <a href="/pricing" data-nav="pricing">Pricing</a>
+  <a href="/resources" data-nav="resources">Resources</a>
+  <a href="/about" data-nav="about">About</a>
+  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
 </div>
+<!-- /CA:NAV -->
 
-<section class="page-hero page-hero--center">
-  <div class="wrap-narrow">
-    <div class="eyebrow center">Search Visibility</div>
-    <h1 class="h-display center">Built for search.<br><em>Built for AI.</em></h1>
-    <p class="h-sub center">We build your website so Google can tell who you are, what you do, and where you work: a real page for each service, clear service areas, and a site that loads fast and reads cleanly. Not a promise of rankings.</p>
-    <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
-      <a href="demo" class="btn btn-primary" data-cta="demo" data-cta-location="seo_hero">Get My Free Demo</a>
-      <a href="work" class="btn btn-outline" data-cta="see_work" data-cta-location="seo_hero">See Our Work</a>
+<main id="main">
+<header class="ph" data-light>
+  <div class="wrap ph-split">
+    <div>
+      <p class="eyebrow">Search Visibility (SEO)</p>
+      <h1 class="ph-title">Get found when <em>homeowners search.</em></h1>
+      <p class="ph-sub">When someone near you types &ldquo;roofer near me&rdquo; into Google, a short list of businesses shows up. We build your website so Google understands what you do and where you work, so your business has a real shot at being on that list.</p>
+      <div class="hero-actions ph-actions">
+        <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="seo_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+        <a href="/work" class="btn btn-outline" data-cta="see_work" data-cta-location="seo_hero">View Our Work</a>
+      </div>
+    </div>
+    <div class="sv-panel" data-rv>
+      <div class="sdemo" data-sdemo aria-label="Illustration of example contractor searches">
+        <span class="illus-tag">Illustration · example searches, not rankings</span>
+        <div class="sdemo-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-sdemo-q>roofer near me</span></div>
+        <ul class="sdemo-list"><li data-sdemo-item>roofer near me</li><li data-sdemo-item>interior painters in Bellevue</li><li data-sdemo-item>landscaping company in Seattle</li><li data-sdemo-item>emergency roof leak repair</li></ul>
+        <ul class="sv-results" aria-hidden="true">
+          <li class="is-you"><small>yourcompany.com › services</small><strong>Your Service in Your City | Your Company</strong><i></i><i></i></li>
+          <li><small>example.com</small><strong>Home Services</strong><i></i><i></i></li>
+        </ul>
+        <p class="sdemo-note">Made-up searches and results. A clear page for the exact service, in the area you serve, gives Google something to show.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" aria-labelledby="search-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">01 · The search</p><h2 class="sec-title" id="search-title">What happens when someone searches for <em>your services?</em></h2></div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">1</span><h3 class="erow-title">They type what they need</h3><p class="erow-text">Usually a service and a place. &ldquo;Roofer near me.&rdquo; &ldquo;Interior painters in Bellevue.&rdquo; &ldquo;Landscaping company in Seattle.&rdquo;</p></li>
+      <li class="erow" data-rv><span class="erow-num">2</span><h3 class="erow-title">Google picks a short list</h3><p class="erow-text">It shows a map with a few local businesses and a list of websites. It picks the ones it believes best match the service and the area.</p></li>
+      <li class="erow" data-rv><span class="erow-num">3</span><h3 class="erow-title">They call one of the first few</h3><p class="erow-text">Most people look at a handful of options, then call or request an estimate. If you are not on that list, you are not part of the decision.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="why-title">
+  <div class="wrap why">
+    <div class="sec-head"><p class="eyebrow">02 · The gap</p><h2 class="sec-title" id="why-title">Why competitors might appear <em>before you.</em></h2><p class="sec-sub">It is rarely because they do better work. Usually their website simply tells Google more clearly what they do and where.</p></div>
+    <div data-rv>
+      <ul class="why-list">
+        <li><b>01</b><div><strong>All your services are on one page.</strong><span>Google has nothing specific to show for &ldquo;roof repair&rdquo; if roof repair is one line on your homepage.</span></div></li>
+        <li><b>02</b><div><strong>Your website doesn't say where you work.</strong><span>If the cities you serve aren't clearly stated, Google has to guess.</span></div></li>
+        <li><b>03</b><div><strong>The site is slow or hard to use on a phone.</strong><span>Most searches happen on phones. A clumsy site loses people and gives Google a poor signal.</span></div></li>
+        <li><b>04</b><div><strong>Your website and Google profile don't match.</strong><span>Different names, phone numbers or service areas make your business harder to trust.</span></div></li>
+        <li><b>05</b><div><strong>They have been at it longer.</strong><span>Reviews and years online count too. Those take time, and nobody can shortcut them for you.</span></div></li>
+      </ul>
+      <p class="why-note">More detail: <a href="/resources/local-contractor-ranking">how Google decides which contractor shows up</a> and <a href="/resources/why-contractor-not-showing-on-google-maps">why you might not show up on Google Maps</a>.</p>
     </div>
   </div>
 </section>
 
-<!-- SEO -->
-<section>
+<section class="sec sec--dark" data-light aria-labelledby="bp-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:680px;">
-      <div class="eyebrow">Search Engine Optimization</div>
-      <h2 class="h-display h-section">Show up when they search.</h2>
-      <p class="h-sub" style="margin-top:1.1rem;max-width:640px;">Most homeowners still start by typing what they need into Google. Whether your company appears depends on what your website says, how it is organized, whether it works properly, and how clearly it shows where you work.</p>
-    </div>
-    <div class="concept-block" style="border-top:none;padding-top:0;">
-      <div class="concept-head"><span class="concept-tag">SEO</span><h3>Showing up when they search</h3></div>
-      <p class="concept-def">Someone types what they need into Google and gets a list of websites. The work of getting your site onto that list is called search engine optimization, or SEO. Everything else on this page is built on top of it.</p>
-      <div class="concept-grid">
-        <div>
-          <div class="concept-label">Example searches</div>
-          <div class="concept-examples">
-            <div class="concept-example">"roof repair near me"</div>
-            <div class="concept-example">"roofing contractor Seattle WA"</div>
-          </div>
+    <div class="sec-head"><p class="eyebrow">03 · How we help</p><h2 class="sec-title" id="bp-title">How we help Google <em>understand your business.</em></h2><p class="sec-sub">Four things built into your website from day one.</p></div>
+    <div class="bp">
+      <article class="bp-card" data-rv>
+        <span class="bp-num">01 · Service pages</span>
+        <h3>A page for every service</h3>
+        <p>Each main service gets its own page that explains what you do, so Google has something specific to show for that search. <a href="/resources/roofing-service-pages">Why service pages matter</a></p>
+        <div class="bp-vis tree" aria-label="Example site structure">
+          <p class="tree-root">Home</p>
+          <ul><li><span class="tree-branch" aria-hidden="true">└──</span>Roofing</li><li><span class="tree-branch" aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;├──</span>Roof Replacement</li><li><span class="tree-branch" aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;├──</span>Roof Repair</li><li><span class="tree-branch" aria-hidden="true">&nbsp;&nbsp;&nbsp;&nbsp;└──</span>Gutters</li></ul>
         </div>
-        <div class="concept-work">
-          <div class="concept-label">What we work on</div>
-          <ul>
-            <li>Service pages built around real search terms</li>
-            <li>City and service-area targeting</li>
-            <li>Technical setup: schema, metadata, site speed</li>
-          </ul>
-        </div>
-      </div>
-      <p class="concept-honest"><strong>What we don't promise:</strong> a #1 ranking or a guaranteed spot on page one. No one legitimately can.</p>
-    </div>
-    <div class="sv-grid reveal" style="margin-top:.5rem;">
-      <div class="sv-cell"><span class="idx">01</span><h3>Content</h3><p>A real page for each service you want calls for, written in the words customers use.</p></div>
-      <div class="sv-cell"><span class="idx">02</span><h3>Structure</h3><p>Pages organized and linked so both people and Google can find every service and area.</p></div>
-      <div class="sv-cell"><span class="idx">03</span><h3>Technical health</h3><p>Fast pages, a layout that works on phones, clean titles and descriptions, and markup search engines can read.</p></div>
-      <div class="sv-cell"><span class="idx">04</span><h3>Local signals</h3><p>The cities you serve stated on the site, and details that match your Google Business Profile.</p></div>
-      <div class="sv-cell"><span class="idx">05</span><h3>Ongoing work</h3><p>We keep improving the structure as your services, cities, and content grow.</p></div>
-      <div class="sv-cell"><span class="idx">06</span><h3>No tricks</h3><p>No thin city pages, no invented locations, and no promises about a ranking.</p></div>
+      </article>
+      <article class="bp-card" data-rv>
+        <span class="bp-num">02 · Location pages</span>
+        <h3>The areas you really serve</h3>
+        <p>Your service area is stated clearly across the site, with location content for the places you actually work. No made-up cities, no copy-and-paste pages.</p>
+        <ul class="bp-vis bp-chips" aria-label="Example service areas"><li class="is-on">Seattle</li><li>Bellevue</li><li>Tacoma</li><li class="is-on">Everett</li></ul>
+      </article>
+      <article class="bp-card" data-rv>
+        <span class="bp-num">03 · Technical setup</span>
+        <h3>A site that works properly</h3>
+        <p>Fast pages, a layout that works on phones, clear page titles, and behind-the-scenes labels (called schema) that tell Google your business name, services and area.</p>
+        <ul class="bp-vis bp-chips" aria-label="Technical items"><li>Fast loading</li><li>Works on phones</li><li>Clear page titles</li><li>Schema labels</li></ul>
+      </article>
+      <article class="bp-card" data-rv>
+        <span class="bp-num">04 · Internal links</span>
+        <h3>Pages that point to each other</h3>
+        <p>Your pages link to one another, so visitors and Google can always find the next useful page: from a service to the areas you serve to a helpful guide.</p>
+        <svg class="bp-vis links-svg" viewBox="0 0 360 150" role="img" aria-label="Diagram: the homepage links to service pages, service area pages and guides, which link back to each other">
+          <line x1="180" y1="35" x2="60" y2="115"/><line x1="180" y1="35" x2="180" y2="115"/><line x1="180" y1="35" x2="300" y2="115"/><line x1="60" y1="115" x2="180" y2="115"/><line x1="180" y1="115" x2="300" y2="115"/>
+          <rect class="home" x="140" y="18" width="80" height="34" rx="4"/><text x="180" y="40" text-anchor="middle">Home</text>
+          <rect x="15" y="98" width="90" height="34" rx="4"/><text x="60" y="120" text-anchor="middle">Service</text>
+          <rect x="135" y="98" width="90" height="34" rx="4"/><text x="180" y="120" text-anchor="middle">Area</text>
+          <rect x="255" y="98" width="90" height="34" rx="4"/><text x="300" y="120" text-anchor="middle">Guide</text>
+        </svg>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- HAND-OFFS: AI SEARCH + GOOGLE BUSINESS -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);">
+<section class="sec" aria-labelledby="do-title">
   <div class="wrap">
-    <div class="section-head" style="max-width:680px;">
-      <div class="eyebrow">Two Related Services</div>
-      <h2 class="h-display h-section">Search is not only the list of links anymore.</h2>
-    </div>
-    <div class="sv-related" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-      <a class="sv-rel reveal" href="ai-search" data-cta="service" data-cta-location="seo_handoff" data-cta-label="AEO + GEO"><span>AI Search</span><b>AEO + GEO</b><i>Homeowners now ask a question and get one answer back. See how we build your site so AI tools can read it, with labeled examples and no placement promises.</i></a>
-      <a class="sv-rel reveal" href="google-business" id="google-business" data-cta="service" data-cta-location="seo_handoff" data-cta-label="Google Business"><span>Local</span><b>Google Business</b><i>The map results often show before any website. See what matters on a Google Business Profile and how your website backs it up.</i></a>
-    </div>
+    <div class="sec-head"><p class="eyebrow">04 · What you get</p><h2 class="sec-title" id="do-title">What we actually <em>do for you.</em></h2><p class="sec-sub">You don't need to learn any of this. It is part of every website we build.</p></div>
+    <ol class="erows">
+      <li class="erow" data-rv><span class="erow-num">01</span><h3 class="erow-title">Write and build your service pages</h3><p class="erow-text">One clear page per main service, written in the words your customers actually search for.</p></li>
+      <li class="erow" data-rv><span class="erow-num">02</span><h3 class="erow-title">Set up your service area</h3><p class="erow-text">The cities and neighborhoods you serve, stated plainly where people and Google can see them.</p></li>
+      <li class="erow" data-rv><span class="erow-num">03</span><h3 class="erow-title">Handle the technical side</h3><p class="erow-text">Speed, phone layout, page titles, descriptions and schema labels. Done for you, and kept up to date.</p></li>
+      <li class="erow" data-rv><span class="erow-num">04</span><h3 class="erow-title">Match your Google Business Profile</h3><p class="erow-text">Your website and your <a class="text-link" href="/google-business">Google Business Profile</a> say the same thing about who you are and where you work.</p></li>
+      <li class="erow" data-rv><span class="erow-num">05</span><h3 class="erow-title">Keep improving after launch</h3><p class="erow-text">As you add services or areas, we add pages and links to match. It is not a one-time setup.</p></li>
+    </ol>
+    <p class="no-promise"><strong>What we don't promise:</strong> a #1 ranking or a guaranteed spot on page one of Google. No one legitimately can. We build a website that gives your business a fair, honest chance to show up, and we keep improving it.</p>
+    <div class="real-split">
+      <div data-rv><div class="dev" data-dev data-view="both">
+  <div class="dev-stage">
+    <figure class="dev-desk"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>seattlekingroofing.com</span></div>
+      <picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:900px) 92vw, 760px"><img src="/assets/work/seattle-king-roofing-desktop-1120.webp" alt="Seattle King Roofing website on desktop" width="1120" height="700" loading="lazy" decoding="async"></picture></figure>
+    <figure class="dev-phone"><picture><source type="image/webp" srcset="/assets/work/seattle-king-roofing-mobile-240.webp 240w, /assets/work/seattle-king-roofing-mobile.webp 400w" sizes="(max-width:900px) 34vw, 200px"><img src="/assets/work/seattle-king-roofing-mobile.webp" alt="Seattle King Roofing website on a phone" width="400" height="865" loading="lazy" decoding="async"></picture></figure>
   </div>
-</section>
-
-<!-- TECHNICAL BREAKDOWN -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);">
-  <div class="wrap">
-    <div class="section-head" style="max-width:620px;">
-      <div class="eyebrow">What We Actually Build</div>
-      <h2 class="h-display h-section">The structure behind<br>your search visibility.</h2>
-    </div>
-
-    <div class="tech-row reveal-left">
-      <div class="tech-copy">
-        <div class="idx">01</div>
-        <h3>Service Structure</h3>
-        <p>Give every major service its own clear page, not a paragraph buried on the homepage. That's what gives a service a place to rank on its own.</p>
-      </div>
-      <div class="tech-visual">
-        <div class="tech-sitemap">
-<span class="tm-line">HOME</span>
-<span class="tm-line">│</span>
-<span class="tm-line">└── </span><span class="tm-root">ROOFING</span>
-<span class="tm-line">    ├── </span><span class="tm-active">Roof Replacement</span>
-<span class="tm-line">    ├── Roof Repair</span>
-<span class="tm-line">    ├── Commercial Roofing</span>
-<span class="tm-line">    └── Flat Roofing</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tech-row flip reveal-right">
-      <div class="tech-copy">
-        <div class="idx">02</div>
-        <h3>Local Relevance</h3>
-        <p>Cities and service areas are built into the site's architecture from day one, not bolted on later as an afterthought.</p>
-      </div>
-      <div class="tech-visual">
-        <div class="tech-nodes">
-          <span class="tech-node is-active">Seattle</span>
-          <span class="tech-node">Bellevue</span>
-          <span class="tech-node">Tacoma</span>
-          <span class="tech-node">Everett</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tech-row reveal-left">
-      <div class="tech-copy">
-        <div class="idx">03</div>
-        <h3>Search Foundation</h3>
-        <p>Metadata, heading structure, internal linking, schema markup, responsive layout, and crawlability. These are the parts Google actually reads.</p>
-      </div>
-      <div class="tech-visual">
-        <div class="tech-nodes">
-          <span class="tech-node is-active">Title Tag</span>
-          <span class="tech-node">Meta Description</span>
-          <span class="tech-node">Schema</span>
-          <span class="tech-node">Alt Text</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tech-row flip reveal-right">
-      <div class="tech-copy">
-        <div class="idx">04</div>
-        <h3>Clear Answers</h3>
-        <p>Real questions get real answers, written so both people and AI tools can find them fast. More on that on our <a href="ai-search" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">AI search page</a>.</p>
-      </div>
-      <div class="tech-visual">
-        <div class="tech-nodes">
-          <span class="tech-node is-active">FAQ Blocks</span>
-          <span class="tech-node">Direct Answers</span>
-          <span class="tech-node">Question Headers</span>
-          <span class="tech-node">Schema Markup</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tech-row reveal-left">
-      <div class="tech-copy">
-        <div class="idx">05</div>
-        <h3>Brand Signals</h3>
-        <p>Your website and Google Business Profile should reinforce each other, not compete or contradict one another. <a href="resources/website-vs-google-business" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">Read the guide →</a></p>
-      </div>
-      <div class="tech-visual">
-        <div class="tech-nodes">
-          <span class="tech-node is-active">Profile Setup</span>
-          <span class="tech-node">Hours</span>
-          <span class="tech-node">Reviews</span>
-          <span class="tech-node">Photos</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tech-row full reveal" style="border-bottom:none;">
-      <div class="tech-copy">
-        <div class="idx">06</div>
-        <h3>Ongoing Improvement</h3>
-        <p>None of this is a one-time setup. We keep improving the site's structure after launch as your services, cities, and content grow. Read more in the <a href="resources" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">Contractor Growth Library →</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REAL SITE -->
-<section>
-  <div class="wrap">
-    <div class="section-head"><div class="eyebrow">A Real Site</div><h2 class="h-display h-section">This structure, built.</h2></div>
-    <div class="sv-proof reveal">
-      <div class="sv-proof-shot"><img src="assets/work/seattle-king-roofing-desktop.jpg" alt="Seattle King Roofing website built by Contractor Arsenal" width="1120" height="700" loading="lazy" decoding="async"></div>
-      <div class="sv-proof-body">
-        <div class="sv-proof-kicker">Roofing · Everett, WA</div>
+  <p class="real-tag"><span class="real-dot" aria-hidden="true"></span>Real client website. Screenshot of the live site.</p>
+</div></div>
+      <div data-rv>
+        <p class="real-meta">A real example · Roofing · Everett, WA</p>
         <h3>Seattle King Roofing</h3>
-        <p>Ten separate service pages, from roof replacement to moss removal, each standing alone, plus a section for the areas served across King and Snohomish Counties.</p>
-        <div class="sv-proof-links"><a href="case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="service_proof" data-cta-label="Seattle King Roofing">Read the case study →</a><a href="resources/roofing-service-pages" data-cta="case_study" data-cta-location="service_proof" data-cta-label="Seattle King Roofing">Why service pages matter →</a></div>
+        <p>Ten separate service pages, from roof replacement to moss removal, each standing on its own, plus a section for the areas served across King and Snohomish Counties.</p>
+        <div class="real-links"><a class="btn btn-primary" href="/case-studies/seattle-king-roofing" data-cta="case_study" data-cta-location="seo_real" data-cta-label="Seattle King Roofing">Read the case study <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-outline" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer" data-cta="live_site" data-cta-location="seo_real" data-cta-label="Seattle King Roofing">Visit live site ↗</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HONESTY SECTION -->
-<section>
-  <div class="wrap-narrow">
-    <div class="eyebrow">What We Don't Promise</div>
-    <h2 class="h-display h-section">Real search visibility, not guarantees.</h2>
-    <ul class="honesty-list" style="margin-top:1.5rem;">
-      <li>We don't promise "#1 on Google." No one legitimately can.</li>
-      <li>We don't promise an AI assistant or ChatGPT will recommend your business by name. We don't control that, and no one else does either.</li>
-      <li>We don't build dozens of thin city pages to game rankings.</li>
-      <li>We don't invent locations you don't actually serve.</li>
-      <li>We build a foundation that can legitimately grow, month over month, across search and AI alike.</li>
+<section class="sec sec--tint" aria-labelledby="local-title">
+  <div class="wrap loc">
+    <div>
+      <div class="sec-head"><p class="eyebrow">05 · Local</p><h2 class="sec-title" id="local-title">Why local visibility <em>matters.</em></h2></div>
+      <div class="loc-text" data-rv>
+        <p>Homeowners hire someone who can get to their house. So they search with a place in mind, or let Google use their location with &ldquo;near me.&rdquo;</p>
+        <p>That is local SEO: making it obvious which services you offer and exactly where you offer them. It is how a painter in Bellevue shows up for people in Bellevue, not for someone three states away.</p>
+        <ul class="seo-ex" aria-label="Example local searches"><li>roofer near me</li><li>interior painters in Bellevue</li><li>landscaping company in Seattle</li></ul>
+      </div>
+    </div>
+    <ul class="loc-next" data-rv>
+      <li><a href="/google-business" data-cta="related_service" data-cta-location="seo_local" data-cta-label="Google Business"><strong>Google Business</strong><span>Your map listing, backed up by a website that says the same thing.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="/ai-search" data-cta="related_service" data-cta-location="seo_local" data-cta-label="AI Search"><strong>AI Search</strong><span>Clear information that AI tools like ChatGPT can read and understand.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="/lead-capture" data-cta="related_service" data-cta-location="seo_local" data-cta-label="Lead Capture"><strong>Lead Capture</strong><span>Once they find you, make calling or requesting an estimate easy.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     </ul>
   </div>
 </section>
 
-<!-- FAQ -->
-<section>
-  <div class="wrap-narrow">
-    <div class="section-head center">
-      <div class="eyebrow center">FAQ</div>
-      <h2 class="h-display h-section center">Common questions.</h2>
-    </div>
+<section class="sec" id="faq" aria-labelledby="seo-faq-title">
+  <div class="wrap faq-wrap">
+    <div class="section-head"><p class="eyebrow">06 · FAQ</p><h2 class="sec-title" id="seo-faq-title">Common questions.</h2></div>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q">Can you guarantee a ranking?</button>
-        <div class="faq-a"><div class="faq-a-inner">No. No one legitimately can. We build a structure that can compete and keep improving it. Where you rank depends on your market, your competitors, and Google.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a0">What is SEO, in plain English?</button>
+        <div class="faq-a" id="seo-faq-a0"><div class="faq-a-inner">SEO stands for search engine optimization. It means building your website so Google can understand what you do and where you work, so your business has a fair chance of showing up when someone nearby searches for it.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">How long does SEO take?</button>
-        <div class="faq-a"><div class="faq-a-inner">It varies with your market and how established your competitors are, so we don't quote a timeline. The structure is in place from the day your site launches. Results build from there.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a1">Can you guarantee a ranking?</button>
+        <div class="faq-a" id="seo-faq-a1"><div class="faq-a-inner">No. No one legitimately can. We build a website that gives Google clear, honest information and keep improving it. Where you show up depends on your market, your competitors, and Google.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Do you build a page for every city?</button>
-        <div class="faq-a"><div class="faq-a-inner">Not by copying one page and swapping the city name. A location page needs something true about working in that place. We build service-area content where you actually work.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a2">How long does it take?</button>
+        <div class="faq-a" id="seo-faq-a2"><div class="faq-a-inner">It depends on your market and how established your competitors are, so we don't quote a timeline. The groundwork is in place the day your site launches, and it builds from there.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">What is the difference between SEO and AI search?</button>
-        <div class="faq-a"><div class="faq-a-inner">SEO is about showing up in the list of results. AI search is about being understood by tools that write one answer. The second is built on the first. See our <a href="ai-search" style="color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);">AI search page</a>.</div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a3">Do you build a page for every city?</button>
+        <div class="faq-a" id="seo-faq-a3"><div class="faq-a-inner">Not by copying one page and swapping the city name. Google sees through that, and so do homeowners. We describe the areas you really serve, with content that is true about working there.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a4">Do I still need a Google Business Profile?</button>
+        <div class="faq-a" id="seo-faq-a4"><div class="faq-a-inner">Yes. Your profile is what shows up on the map, and your website backs it up. They work best when they say the same thing about your services and service area.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="seo-faq-a5">What is the difference between SEO and AI search?</button>
+        <div class="faq-a" id="seo-faq-a5"><div class="faq-a-inner">SEO is about showing up in the list of Google results. AI search is about being understood by tools that write a single answer. Both start with a clear, well organized website.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RELATED SERVICES -->
-<section style="background:var(--surface-2);border-top:1px solid var(--border-soft);">
+<section class="close" data-light aria-labelledby="close-title">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Related Services</div>
-      <h2 class="h-display h-section">It all works together.</h2>
-    </div>
-    <div class="sv-related">
-      <a class="sv-rel reveal" href="services" data-cta="service" data-cta-location="seo_related" data-cta-label="Contractor Websites"><span>Websites</span><b>Contractor Websites</b><i>Custom sites built around your services, market, and customers.</i></a>
-      <a class="sv-rel reveal" href="ai-search" data-cta="service" data-cta-location="seo_related" data-cta-label="AEO + GEO"><span>AI Search</span><b>AEO + GEO</b><i>A site AI tools can read, so they can understand your business.</i></a>
-      <a class="sv-rel reveal" href="google-business" data-cta="service" data-cta-location="seo_related" data-cta-label="Google Business"><span>Local</span><b>Google Business</b><i>Your website and your Google profile saying the same thing.</i></a>
-      <a class="sv-rel reveal" href="lead-capture" data-cta="service" data-cta-location="seo_related" data-cta-label="Lead Capture"><span>Leads</span><b>Lead Capture</b><i>Click-to-call and short forms that turn visits into requests.</i></a>
+    <p class="close-kicker"><span>Free demo</span><span>No setup fee</span><span>Launch within 48 hours of approval</span></p>
+    <h2 id="close-title">See how you could <em>get found.</em></h2>
+    <p>We will build a free demo for your trade and the area you serve, so you can see the pages before you commit.</p>
+    <div class="hero-actions">
+      <a href="/demo" class="btn btn-accent" data-magnetic data-cta="demo" data-cta-location="seo_final">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+      <a href="/pricing" class="btn btn-ghost-dark" data-cta="pricing" data-cta-location="seo_final">See Pricing</a>
     </div>
   </div>
 </section>
+</main>
 
-<section class="final-cta">
-  <div class="wrap">
-    <h2 class="h-display on-dark">A homepage alone<br>isn't a <em>search strategy.</em></h2>
-    <p class="h-sub on-dark center">See what a real search visibility structure looks like for your trade and city.</p>
-    <div class="btn-row">
-      <a href="demo" class="btn btn-accent" data-cta="demo" data-cta-location="seo_final">Get My Free Demo</a>
-      <a href="services" class="btn btn-ghost-dark">See What's Included</a>
-    </div>
-  </div>
-</section>
+<div class="mcta" data-mcta aria-hidden="true">
+  <a href="/demo" class="btn btn-accent" tabindex="-1" data-cta="demo" data-cta-location="seo_mobile_bar">Get My Free Demo</a>
+</div>
 
+<!-- CA:FOOTER -->
 <footer class="footer">
+  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
   <div class="wrap footer-main">
     <div class="footer-news" id="newsletter" data-nl-inline-wrap>
       <div>
@@ -539,49 +377,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Websites built for contractors who want more calls, estimate requests, and booked work.</p>
+        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
+        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h2 class="footer-h">Services</h2>
         <ul>
-          <li><a href="services">Contractor Websites</a></li>
-          <li><a href="seo">SEO</a></li>
-          <li><a href="ai-search">AEO + GEO</a></li>
-          <li><a href="google-business">Google Business</a></li>
-          <li><a href="lead-capture">Lead Capture</a></li>
+          <li><a href="/services">Contractor Websites</a></li>
+          <li><a href="/seo">Search Visibility</a></li>
+          <li><a href="/ai-search">AI Search</a></li>
+          <li><a href="/google-business">Google Business</a></li>
+          <li><a href="/lead-capture">Lead Capture</a></li>
+          <li><a href="/pricing">Pricing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2 class="footer-h">Company</h2>
         <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="work">Work</a></li>
-          <li><a href="pricing">Pricing</a></li>
-          <li><a href="industries">Industries</a></li>
-          <li><a href="partner">Free CRM</a></li>
-          <li><a href="arsenal">Arsenal 001</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/partner">Free CRM</a></li>
+          <li><a href="/arsenal">Arsenal 001</a></li>
+          <li><a href="/apply">Apply</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h2 class="footer-h">Resources</h2>
         <ul>
-          <li><a href="resources">Growth Library</a></li>
-          <li><a href="resources#websites">Websites</a></li>
-          <li><a href="resources#search-visibility">Search Visibility</a></li>
-          <li><a href="resources#google-business">Google Business</a></li>
-          <li><a href="resources#leads">Leads</a></li>
+          <li><a href="/resources">Growth Library</a></li>
+          <li><a href="/resources#websites">Websites</a></li>
+          <li><a href="/resources#search-visibility">Search Visibility</a></li>
+          <li><a href="/resources#google-business">Google Business</a></li>
+          <li><a href="/resources#leads">Leads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h2 class="footer-h">Service Areas</h2>
         <ul>
-          <li><a href="service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="service-areas/" style="font-weight:700;">View All Service Areas →</a></li>
+          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
+          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
+          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
+          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
+          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
+          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
+          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
         </ul>
       </div>
     </div>
@@ -589,13 +429,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
     <div class="footer-bottom-links">
-      <a href="privacy">Privacy</a>
-      <a href="terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="mailto:hello@contractorarsenal.com">Email</a>
     </div>
   </div>
 </footer>
+<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
 <script src="newsletter.js" defer></script>
