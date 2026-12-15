@@ -50,6 +50,7 @@ git clone https://github.com/contractorarsenal/ca-website.git ~/ca-website
 cd ~/ca-website
 git config user.name "Hermes (Contractor Arsenal content agent)"
 ```
+Then check that the tooling is on the default branch: `ls scripts/content/build.mjs HERMES-CONTENT.md`. If they are missing, the website redesign has not been merged into `main` yet. Stop and tell me; do not check out other branches unless I tell you which one.
 Ask me which email address to use, then run `git config user.email "<that address>"`. Do not guess it.
 
 STEP 5. Set the Hermes environment variable. Ask me how Hermes is launched on this machine (launch agent, shell profile used only by Hermes, its own config file). Add `CA_CONTENT_AGENT=1` to the environment Hermes runs in. If I do not know, explain the options and wait. This variable makes `approve.mjs` (owner-only) refuse to run.
