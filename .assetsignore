@@ -1,4 +1,4 @@
-# Files in the repo root that are not part of the public site.
+# Defense in depth only: Cloudflare now serves dist/ (scripts/build-public.mjs allowlist). These rules apply if the assets directory is ever pointed back at the repo root.
 .git
 .wrangler
 .dev.vars
