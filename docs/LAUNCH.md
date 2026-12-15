@@ -12,6 +12,10 @@ Branch `redesign/interactive-experience` into `main`. Nothing here has been test
 | Asset config in production today | `assets.directory "."` (repo root, filtered by `.assetsignore`) |
 | Asset config after launch | `assets.directory "./dist"`, built by `node scripts/build-public.mjs` (Wrangler `build.command`) |
 
+**Recorded at launch approval (2026-12-14):** `main` = `bcc64a665dd4fb05e682443fc88645ad2b0a4d5b`, Cloudflare Workers Builds check success at 2026-11-14T05:03Z, version `189f675e-319b-4291-9302-67c0b9fd1502`, build `b00ffa1e-48eb-4242-821f-3efc41f4f2e2`. No newer `main` commit exists, so this is the rollback target.
+
+**GitHub Pages:** the repo also has a legacy GitHub Pages build from `main` at https://contractorarsenal.github.io/ca-website/ (no custom domain, so contractorarsenal.com is not affected). `_config.yml` excludes internal files from that copy. Consider turning GitHub Pages off (repo Settings › Pages) since production is Cloudflare.
+
 The version ID comes from the GitHub check run on `main`'s HEAD. If anything was rolled back or deployed by hand in the Cloudflare dashboard since then, the dashboard's Deployments list is the source of truth: note the active version there before merging.
 
 ## 2. Deploy (after explicit owner approval only)
