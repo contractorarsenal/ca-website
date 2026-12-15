@@ -29,7 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="styles.css">
 <!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
@@ -43,11 +43,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .hero-type-text{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,4vw,3rem);color:var(--accent);letter-spacing:.01em;line-height:1.1;white-space:nowrap;}
 .hero-type-cursor{display:inline-block;width:2px;height:.85em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:cursor-blink .8s step-end infinite;}
 @keyframes cursor-blink{0%,100%{opacity:1;}50%{opacity:0;}}
-.hero-stats{display:flex;border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;max-width:600px;margin:2.5rem auto 0;}
+.hero-stats{list-style:none;display:flex;border:1px solid var(--border-inv);border-radius:var(--r-lg);overflow:hidden;max-width:600px;margin:2.5rem auto 0;}
 .hero-stat{flex:1;padding:1.1rem 1rem;text-align:center;border-right:1px solid var(--border-inv);}
 .hero-stat:last-child{border-right:none;}
-.hero-stat-num{font-family:var(--display);font-size:1.7rem;color:var(--ink-inv);}
-.hero-stat-label{font-size:.68rem;font-weight:600;color:var(--muted-inv);text-transform:uppercase;letter-spacing:.05em;}
+.hero-stat-num{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.45rem;line-height:1.1;color:var(--ink-inv);}
+.hero-stat-label{margin-top:.3rem;font-size:.68rem;font-weight:600;line-height:1.35;color:var(--muted-inv);text-transform:uppercase;letter-spacing:.05em;}
 
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
 .why-visual{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:2.25rem;text-align:center;}
@@ -202,12 +202,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#apply" class="btn btn-accent">Apply for Membership</a>
       <a href="#why" class="btn btn-ghost-dark">Why Arsenal?</a>
     </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num">3.2%</div><div class="hero-stat-label">Acceptance</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">25</div><div class="hero-stat-label">Members</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">States</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">$24M+</div><div class="hero-stat-label">Combined Rev</div></div>
-    </div>
+    <ul class="hero-stats" aria-label="How Arsenal 001 works">
+      <li class="hero-stat"><div class="hero-stat-num">Apply</div><div class="hero-stat-label">Membership is by application</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Refer</div><div class="hero-stat-label">Across trades and markets</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Meet</div><div class="hero-stat-label">Calls and in-person events</div></li>
+      <li class="hero-stat"><div class="hero-stat-num">Grow</div><div class="hero-stat-label">Playbooks and accountability</div></li>
+    </ul>
   </div>
 </section>
 
@@ -244,7 +244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li class="inc-item" data-rv><span class="inc-num">01</span><h3>Private Referral Network</h3><p>Send and receive high-quality referrals from members across industries and markets.</p></li>
       <li class="inc-item" data-rv><span class="inc-num">02</span><h3>Monthly Mastermind Calls</h3><p>Live group calls with top-performing members. Share what's working, get feedback.</p></li>
       <li class="inc-item" data-rv><span class="inc-num">03</span><h3>In-Person Events &amp; Retreats</h3><p>Annual meetups in cities across the country. Relationships that go beyond LinkedIn.</p></li>
-      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Business Growth Resources</h3><p>Templates, hiring guides, sales scripts, and playbooks from members doing $1M–$10M+.</p></li>
+      <li class="inc-item" data-rv><span class="inc-num">04</span><h3>Business Growth Resources</h3><p>Templates, hiring guides, sales scripts, and playbooks shared by experienced members.</p></li>
       <li class="inc-item" data-rv><span class="inc-num">05</span><h3>Group Vendor Deals</h3><p>Collective buying power on software, materials, and services.</p></li>
       <li class="inc-item" data-rv><span class="inc-num">06</span><h3>Accountability &amp; Growth</h3><p>Quarterly check-ins with members at your level or higher. Set goals publicly.</p></li>
     </ul>

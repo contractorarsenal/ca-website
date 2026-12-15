@@ -37,15 +37,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTeamMod
 <link rel="stylesheet" href="styles.css">
 <!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
 /* About: one founder story, told in four short chapters. Layout from site.css. */
-.ab-hero .ph-title{font-size:clamp(2.5rem,6.2vw,5.9rem);max-width:17ch;}
-.ab-sign{display:flex;align-items:center;gap:.9rem;margin-top:1.6rem;font-size:.92rem;color:var(--ink-soft);}
-.ab-sign b{display:block;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.3rem;line-height:1;color:var(--ink);}
-.ab-sign i{width:44px;height:44px;border-radius:50%;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;font:800 1.05rem/1 var(--display);font-style:normal;flex-shrink:0;box-shadow:inset 0 -3px 0 var(--accent);}
+.ab-hero .ph-title{font-size:clamp(2.4rem,5vw,4.8rem);max-width:17ch;}
+.ab-hero .ph-split{align-items:center;}
+.ab-sign{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .75rem;margin-top:1.6rem;padding-top:1rem;border-top:2px solid var(--accent);max-width:22rem;font-size:.92rem;color:var(--ink-soft);}
+.ab-sign b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1;color:var(--ink);}
+.ab-mark{margin:0;padding:clamp(1.4rem,3vw,2rem);border-radius:var(--r-lg);background:var(--black);color:#e8e8e8;box-shadow:0 40px 70px -40px rgba(0,0,0,.55);}
+.ab-mark svg{display:block;width:100%;height:auto;}
+.ab-mark-stroke{stroke:var(--accent);}
+.ab-mark-btn{fill:var(--accent);stroke:none;}
+.ab-mark figcaption{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border-inv);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.25rem;line-height:1.1;color:#fff;}
+.ab-mark figcaption span{font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--red-hi);align-self:center;}
+html.js .ab-mark-stroke{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.2s var(--ease-out) .25s;}
+html.js .ab-mark.is-in .ab-mark-stroke{stroke-dashoffset:0;}
+@media(prefers-reduced-motion:reduce){html.js .ab-mark-stroke{stroke-dashoffset:0;transition:none;}}
 .ab-then{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5rem);align-items:start;}
 .ab-then .sec-head{position:sticky;top:calc(var(--nav-h) + 24px);margin-bottom:0;}
 .ab-bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(1rem,3vw,2.5rem);align-items:center;}
@@ -133,14 +142,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="main">
 <header class="ph ab-hero" data-light>
-  <div class="wrap">
-    <p class="eyebrow">About Contractor Arsenal</p>
-    <h1 class="ph-title">I used to help contractors finish the job. <em>Now I help them find the next one.</em></h1>
-    <div class="ab-sign"><i aria-hidden="true">J</i><span><b>Jay</b>Founder, Contractor Arsenal</span></div>
-    <div class="hero-actions ph-actions">
-      <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="about_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
-      <a href="/work" class="btn btn-outline" data-cta="see_work" data-cta-location="about_hero">View Our Work</a>
+  <div class="wrap ph-split">
+    <div>
+      <p class="eyebrow">About Contractor Arsenal</p>
+      <h1 class="ph-title">I used to help contractors finish the job. <em>Now I help them find the next one.</em></h1>
+      <p class="ab-sign"><b>Jay</b><span>Founder, Contractor Arsenal</span></p>
+      <div class="hero-actions ph-actions">
+        <a href="/demo" class="btn btn-primary" data-magnetic data-cta="demo" data-cta-location="about_hero">Get My Free Demo <span class="arr" aria-hidden="true">→</span></a>
+        <a href="/work" class="btn btn-outline" data-cta="see_work" data-cta-location="about_hero">View Our Work</a>
+      </div>
     </div>
+    <figure class="ab-mark" data-rv>
+      <svg viewBox="0 0 320 240" fill="none" aria-hidden="true">
+        <g class="ab-mark-house" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M30 120 L100 64 L170 120"/><path d="M44 110 V196 H156 V110"/><path d="M86 196 V150 H114 V196"/><path d="M58 128 H78 V146 H58 Z"/><path d="M122 128 H142 V146 H122 Z"/>
+        </g>
+        <path class="ab-mark-stroke" d="M16 214 C70 206 120 222 176 210 S260 196 304 206" stroke-width="10" stroke-linecap="round"/>
+        <g class="ab-mark-site" stroke="currentColor" stroke-width="1.5">
+          <rect x="196" y="58" width="108" height="78" rx="5"/><path d="M196 72 H304"/><circle cx="205" cy="65" r="2"/><circle cx="213" cy="65" r="2"/>
+          <path d="M206 86 H262"/><path d="M206 96 H284"/><rect x="206" y="108" width="44" height="14" rx="3" class="ab-mark-btn"/>
+        </g>
+        <path d="M176 120 C186 110 190 100 194 96" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+      </svg>
+      <figcaption><span>Then</span>Finish the job <span>Now</span>Find the next one</figcaption>
+    </figure>
   </div>
 </header>
 

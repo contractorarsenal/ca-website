@@ -27,16 +27,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="styles.css">
 <!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-/* Work page: stat line under the hero. Everything else comes from site.css. */
+/* Work page: hero type and stat line matched to the homepage. Everything else comes from site.css. */
+.wk-hero .ph-title{font-size:clamp(2.9rem,6.9vw,7.2rem);line-height:.86;max-width:12ch;}
 .wk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--ink);}
-.wk-stats div{padding:1rem 1rem 0 0;}
+.wk-stats div{padding:1.1rem 1rem 0 0;}
+.wk-stats div + div{padding-left:1.25rem;border-left:1px solid var(--border);}
 .wk-stats dt{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;color:var(--ink);}
-.wk-stats dd{margin-top:.35rem;font-size:.82rem;color:var(--muted);}
-@media(max-width:720px){.wk-stats{grid-template-columns:1fr 1fr;row-gap:1rem;}}
+.wk-stats dd{margin-top:.4rem;font-size:.82rem;line-height:1.4;color:var(--muted);}
+@media(max-width:720px){
+  .wk-hero .ph-title{font-size:clamp(2.7rem,13.4vw,4.4rem);line-height:.88;}
+  .wk-stats{grid-template-columns:1fr 1fr;row-gap:1.1rem;}
+  .wk-stats div:nth-child(3){padding-left:0;border-left:0;}
+}
 </style>
 </head>
 <body>
@@ -103,7 +109,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<header class="ph" data-light>
+<header class="ph wk-hero" data-light>
   <div class="wrap">
     <p class="eyebrow">Our Work</p>
     <h1 class="ph-title">Different businesses. <em>Different websites.</em></h1>
@@ -113,10 +119,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/pricing" class="btn btn-outline" data-cta="pricing" data-cta-location="work_hero">See Pricing</a>
     </div>
     <dl class="wk-stats">
-      <div><dt>8</dt><dd>Live client websites</dd></div>
-      <div><dt>5</dt><dd>Trades in the portfolio</dd></div>
-      <div><dt>48hr</dt><dd>Launch after demo approval</dd></div>
-      <div><dt>$297</dt><dd>Starting monthly price</dd></div>
+      <div data-rv><dt>8</dt><dd>Live client websites</dd></div>
+      <div data-rv style="--rv-d:0.06s"><dt>5</dt><dd>Trades in the portfolio</dd></div>
+      <div data-rv style="--rv-d:0.12s"><dt>48hr</dt><dd>Launch after demo approval</dd></div>
+      <div data-rv style="--rv-d:0.18s"><dt>$297</dt><dd>Starting monthly price</dd></div>
     </dl>
   </div>
 </header>
