@@ -11,7 +11,7 @@ export const TRACKING = () => read('tracking.html').trimEnd();
 
 export const HEAD_BLOCK = `<!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(!/(^|\\.)contractorarsenal\\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->`;
 
@@ -75,7 +75,7 @@ export function jsonld(obj) {
   return `<script type="application/ld+json">\n${JSON.stringify(obj).replace(/</g, '\\u003c')}\n</script>`;
 }
 
-export function renderPage({ rel, title, description, canonical, robots = 'index, follow', ogType = 'website', ogImage, schema = [], main, locations, source, bodyClass = '' }) {
+export function renderPage({ rel, title, description, canonical, robots = 'index, follow', ogType = 'website', ogImage, schema = [], main, locations, source, bodyClass = '', scripts = [] }) {
   const img = ogImage || 'https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -122,7 +122,8 @@ ${footerHTML(locations)}
 
 <script src="/main.js"></script>
 <script src="/newsletter.js" defer></script>
-${TRACKING()}
+${scripts.map((src) => `<script src="${esc(src)}" defer></script>
+`).join('')}${TRACKING()}
 </body>
 </html>
 `;

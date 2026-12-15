@@ -12,6 +12,15 @@ const CAT_DESC = {
   'trade-guides': 'Practical, trade-specific checklists for getting your website right.',
 };
 
+// Topic filters (SEO / AEO / GEO / Local) for a category whose guides carry
+// at least two of those tags. Filtering itself is main.js ([data-tag-filter]).
+const TOPICS = [['seo', 'SEO'], ['aeo', 'AEO'], ['geo', 'GEO'], ['local', 'Local']];
+function topicChips(list, cat) {
+  const present = TOPICS.filter(([k]) => list.some((a) => (a.tags || []).includes(k)));
+  if (present.length < 2) return '';
+  return `<div class="lib-tags res-tag-filter" role="group" aria-label="Filter ${esc(CATEGORIES[cat])} guides by topic" data-tag-filter><button type="button" class="res-tag-pill active" aria-pressed="true" data-tag-filter-btn data-tag="all">All</button>${present.map(([k, l]) => `<button type="button" class="res-tag-pill" aria-pressed="false" data-tag-filter-btn data-tag="${k}">${l}</button>`).join('')}</div>`;
+}
+
 export function hubBlocks(ctx, pub) {
   const arts = pub.filter((r) => r._type === 'article').sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title));
   const cases = pub.filter((r) => r._type === 'case-study').sort((a, b) => (a.order || 99) - (b.order || 99));
@@ -32,7 +41,7 @@ export function hubBlocks(ctx, pub) {
     const list = arts.filter((a) => a.category === cat);
     if (!list.length) return '';
     return `<section class="lib-cat" id="${cat}" data-res-cat aria-labelledby="cat-${cat}">
-  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-${cat}">${esc(CATEGORIES[cat])}</h2><p>${esc(CAT_DESC[cat])}</p><span class="lib-cat-count">${list.length} guide${list.length === 1 ? '' : 's'}</span></div>
+  <div class="lib-cat-head"><h2 class="lib-cat-title" id="cat-${cat}">${esc(CATEGORIES[cat])}</h2><p>${esc(CAT_DESC[cat])}</p><span class="lib-cat-count">${list.length} guide${list.length === 1 ? '' : 's'}</span>${topicChips(list, cat)}</div>
   <ol class="lib-rows">
 ${list.map((a) => `    <li><a href="/resources/${a.slug}" class="lib-row" data-res-row data-tags="${esc((a.tags || []).join(' '))}" data-keywords="${esc(a.keywords || '')}"><span class="lib-row-title res-article-title">${esc(a.title)}</span><span class="lib-row-desc res-article-desc">${esc(a.description)}</span><span class="lib-row-meta res-read-time">${ctx.read(a)} min read</span><span class="lib-row-go" aria-hidden="true">${arrow}</span></a></li>`).join('\n')}
   </ol>

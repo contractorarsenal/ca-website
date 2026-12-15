@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/styles.css">
 <!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <script type="application/ld+json">
@@ -109,7 +109,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- /CA:NAV -->
 
 <main id="main">
-<article class="art" data-cat="google-ads">
+<article class="art" data-cat="google-ads" data-review-article data-review-title="Should Your Contractor Business Run Google Ads?" data-review-category="Google Ads" data-review-variant="review_default" data-review-headline="Want us to take a look at your website?">
   <header class="ph ph--art">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/resources">Growth Library</a></li><li><a href="/resources#google-ads">Google Ads</a></li><li><span aria-current="page">Should Your Contractor Business Run Google Ads?</span></li></ol></nav>
@@ -160,6 +160,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </article>
+
+<section class="rvw-inline" aria-labelledby="rvw-inline-title" data-review-inline>
+  <div class="wrap">
+    <div class="rvw-card">
+      <div class="rvw-copy">
+        <p class="eyebrow">Free website review</p>
+        <h2 class="rvw-title" id="rvw-inline-title">Want us to take a look at your website?</h2>
+        <p class="rvw-desc">Tell us a little about your business and we'll show you what we would improve.</p>
+      </div>
+      <form class="rvw-form" data-review-form action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c">
+        <input type="hidden" name="subject" value="New Website Review Request (Growth Library)">
+        <input type="hidden" name="cta_variation" value="review_default">
+        <input type="hidden" name="lead_source" value="Growth Library">
+        <input type="hidden" name="form_location" value="inline">
+        <input type="hidden" name="article_title" value="Should Your Contractor Business Run Google Ads?">
+        <input type="hidden" name="article_url" value="https://contractorarsenal.com/resources/should-contractors-run-google-ads">
+        <input type="hidden" name="article_category" value="Google Ads">
+        <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" aria-hidden="true">
+        <div class="nl-field"><label for="rvw-i-name">Name</label><input id="rvw-i-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="nl-field"><label for="rvw-i-email">Email</label><input id="rvw-i-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></div>
+        <div class="nl-field"><label for="rvw-i-site">Website URL <span class="rvw-opt">(optional)</span></label><input id="rvw-i-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="300" placeholder="yourcompany.com"></div>
+        <p class="nl-error" role="alert" data-review-error hidden></p>
+        <button type="submit" class="btn btn-accent rvw-submit">Get My Free Website Review</button>
+        <p class="rvw-fine">We reply about your website only. This does not sign you up for emails.</p>
+      </form>
+      <div class="rvw-done" data-review-done hidden tabindex="-1">
+        <p class="eyebrow">Request received</p>
+        <p class="rvw-title">Thanks. We'll take a <em>look.</em></p>
+        <p class="rvw-desc">We will review your website and reply by email with what we would improve.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
@@ -285,6 +319,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="/main.js"></script>
 <script src="/newsletter.js" defer></script>
+<script src="/review.js" defer></script>
 <script>
 (function(){
   document.addEventListener('click',function(e){

@@ -127,5 +127,82 @@
     sync();
   })();
 
+  /* ── Topic filter buttons: keep aria-pressed in step (filtering is main.js) ── */
+  doc.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-tag-filter-btn]');
+    if(!b)return;
+    all('[data-tag-filter-btn]',b.closest('[data-tag-filter]')).forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+  });
+
+  /* ── First-touch attribution (session only, first-party, no cookies) ──
+     Stored for forms that want it (the Growth Library review form). */
+  (function(){
+    try{
+      var ss=window.sessionStorage;
+      if(ss.getItem('ca_attr'))return;
+      var q=new URLSearchParams(location.search),a={};
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'].forEach(function(k){var v=q.get(k);if(v)a[k]=v.slice(0,200);});
+      var ref=doc.referrer;
+      if(ref&&ref.indexOf(location.origin)!==0)a.referrer=ref.split('?')[0].slice(0,200);
+      a.landing_page=location.pathname;
+      ss.setItem('ca_attr',JSON.stringify(a));
+    }catch(e){}
+  })();
+
+  /* ── Conversion events (GTM dataLayer). Conventions match the existing
+     cta_click / demo_request_success / newsletter_* events. No personal
+     data: never names, emails, phone numbers or field values. ── */
+  (function(){
+    function push(o){window.dataLayer=window.dataLayer||[];window.dataLayer.push(o);}
+    var path=location.pathname;
+
+    // Demo form start (once). Success stays in demo.html's submit handler.
+    var demo=doc.getElementById('demoForm');
+    if(demo){
+      var started=false;
+      demo.addEventListener('input',function(){if(!started){started=true;push({event:'demo_form_start'});}});
+      demo.addEventListener('change',function(e){
+        var t=e.target;
+        if(t&&t.name==='interested_plan')push({event:'plan_select',plan:t.getAttribute('data-plan')||'',plan_location:'demo_form'});
+      });
+    }
+
+    // Plan selections from pricing/home plan links (/demo?plan=...).
+    doc.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href*="/demo?plan="],a[href^="demo?plan="]');
+      if(!a)return;
+      var m=/[?&]plan=([a-z-]+)/.exec(a.getAttribute('href'));
+      push({event:'plan_select',plan:m?m[1]:'',plan_location:a.getAttribute('data-cta-location')||path});
+    });
+
+    // Calculator engagement (once per page).
+    var vc=doc.querySelector('[data-vc]');
+    if(vc){
+      var engaged=false;
+      var once=function(){if(engaged)return;engaged=true;push({event:'calculator_engage',calculator_page:path});};
+      vc.addEventListener('input',once);vc.addEventListener('change',once);
+    }
+
+    // Portfolio interactions.
+    doc.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('[data-dev-btn],[data-wk],[data-pf-prev],[data-pf-next],.pf-card');
+      if(!t)return;
+      var kind=t.hasAttribute('data-dev-btn')?'device_toggle':t.hasAttribute('data-wk')?'trade_filter':t.classList.contains('pf-card')?'arc_card':'arc_nav';
+      var value=t.getAttribute('data-dev-btn')||t.getAttribute('data-wk')||'';
+      push({event:'portfolio_interaction',interaction:kind,interaction_value:value,portfolio_page:path});
+    });
+
+    // Case study visits.
+    var cs=/^\/case-studies\/([a-z0-9-]+)\/?$/.exec(path);
+    if(cs)push({event:'case_study_view',case_study:cs[1]});
+
+    // Phone and email clicks (the address/number itself is not sent).
+    doc.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+      if(!a)return;
+      push({event:a.getAttribute('href').indexOf('tel:')===0?'phone_click':'email_click',click_page:path});
+    });
+  })();
+
   root.classList.add('site-ready');
 })();

@@ -3,6 +3,53 @@ import { esc, monthYear } from '../../scripts/content/lib/util.mjs';
 import { CATEGORIES, SERVICE_PAGES } from '../../scripts/content/lib/validate.mjs';
 import { crumbs, crumbSchema, faq, faqSchema, close, inlineCta, articleCard, arrow } from '../shared/components.mjs';
 
+// Website review prompt: headline by category (owner-approved copy).
+const REVIEW = {
+  'search-visibility': ['review_seo', "Want to know why you're not showing up on Google?"],
+  websites: ['review_website', 'Could your website be bringing you more jobs?'],
+  'google-business': ['review_google_business', 'Want us to review your Google presence?'],
+  leads: ['review_leads', 'Are you losing potential customers?'],
+};
+const REVIEW_DEFAULT = ['review_default', 'Want us to take a look at your website?'];
+// Same Web3Forms intake (public form key) the demo form already uses.
+const INTAKE_KEY = '5a7b823c-06ee-4ce2-bd19-da9f4ec8ee7c';
+
+function reviewInline([variant, headline], { title, category, url }) {
+  return `<section class="rvw-inline" aria-labelledby="rvw-inline-title" data-review-inline>
+  <div class="wrap">
+    <div class="rvw-card">
+      <div class="rvw-copy">
+        <p class="eyebrow">Free website review</p>
+        <h2 class="rvw-title" id="rvw-inline-title">${esc(headline)}</h2>
+        <p class="rvw-desc">Tell us a little about your business and we'll show you what we would improve.</p>
+      </div>
+      <form class="rvw-form" data-review-form action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="${INTAKE_KEY}">
+        <input type="hidden" name="subject" value="New Website Review Request (Growth Library)">
+        <input type="hidden" name="cta_variation" value="${variant}">
+        <input type="hidden" name="lead_source" value="Growth Library">
+        <input type="hidden" name="form_location" value="inline">
+        <input type="hidden" name="article_title" value="${esc(title)}">
+        <input type="hidden" name="article_url" value="${esc(url)}">
+        <input type="hidden" name="article_category" value="${esc(category)}">
+        <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" aria-hidden="true">
+        <div class="nl-field"><label for="rvw-i-name">Name</label><input id="rvw-i-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="nl-field"><label for="rvw-i-email">Email</label><input id="rvw-i-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></div>
+        <div class="nl-field"><label for="rvw-i-site">Website URL <span class="rvw-opt">(optional)</span></label><input id="rvw-i-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="300" placeholder="yourcompany.com"></div>
+        <p class="nl-error" role="alert" data-review-error hidden></p>
+        <button type="submit" class="btn btn-accent rvw-submit">Get My Free Website Review</button>
+        <p class="rvw-fine">We reply about your website only. This does not sign you up for emails.</p>
+      </form>
+      <div class="rvw-done" data-review-done hidden tabindex="-1">
+        <p class="eyebrow">Request received</p>
+        <p class="rvw-title">Thanks. We'll take a <em>look.</em></p>
+        <p class="rvw-desc">We will review your website and reply by email with what we would improve.</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
 const CAT_SERVICE = { websites: '/services', 'search-visibility': '/seo', 'google-business': '/google-business', leads: '/lead-capture', 'google-ads': '/lead-capture', 'trade-guides': '/services' };
 
 export default function article(rec, ctx) {
@@ -14,6 +61,7 @@ export default function article(rec, ctx) {
   const services = (rec.relatedServices && rec.relatedServices.length ? rec.relatedServices : [CAT_SERVICE[rec.category]]).filter(Boolean);
   const showToc = rec.toc !== false && toc.length >= 3;
   const path = `/resources/${rec.slug}`;
+  const review = REVIEW[rec.category] || REVIEW_DEFAULT;
   const trail = [['Home', '/'], ['Growth Library', '/resources'], [cat, `/resources#${rec.category}`], [rec.title, path]];
 
   // A contextual demo prompt partway through longer guides.
@@ -26,7 +74,7 @@ export default function article(rec, ctx) {
   const tocList = toc.map((t, i) => `<li><a href="#${t.id}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(t.text)}</a></li>`).join('');
 
   const main = `
-<article class="art" data-cat="${rec.category}">
+<article class="art" data-cat="${rec.category}" data-review-article data-review-title="${esc(rec.title)}" data-review-category="${esc(cat)}" data-review-variant="${review[0]}" data-review-headline="${esc(review[1])}">
   <header class="ph ph--art">
     <div class="wrap">
       ${crumbs(trail.slice(1))}
@@ -57,6 +105,8 @@ ${body}
   </div>
 </article>
 
+${reviewInline(review, { title: rec.title, category: cat, url: ctx.abs(path) })}
+
 ${faq(rec.faq, { heading: 'Common questions.', idp: 'art-faq' })}
 
 ${related.length ? `<section class="sec sec--tint" aria-labelledby="keep-reading">
@@ -77,5 +127,5 @@ ${close({ location: 'article_final', secondary: ['Back to the Library', '/resour
     crumbSchema(trail, ctx.abs),
     faqSchema(rec.faq),
   ].filter(Boolean);
-  return { title: `${rec.seoTitle || rec.title} | Contractor Arsenal`, description: rec.description, path, main, schema, ogType: 'article', ogImage: rec.image ? ctx.abs(rec.image.src) : null };
+  return { title: `${rec.seoTitle || rec.title} | Contractor Arsenal`, description: rec.description, path, main, schema, ogType: 'article', ogImage: rec.image ? ctx.abs(rec.image.src) : null, scripts: ['/review.js'] };
 }
