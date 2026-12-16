@@ -28,7 +28,7 @@ Nothing here has been tested. GTM and GA4 configuration still has to be done in 
 | `phone_click` | A `tel:` link is clicked | `click_page` | site.js |
 | `email_click` | A `mailto:` link is clicked | `click_page` | site.js |
 
-`/learn` (DOTCOMJAY course page) CTA clicks use `cta_click` with `cta_id` = `learn_hero` or `learn_mid` (both jump to the signup form at `#signup`). Filter in GTM on `cta_id starts with learn_`. The page has no other CTAs.
+`/learn` (DOTCOMJAY course page) CTA clicks use `cta_click` with `cta_id` = `learn_hero`, `learn_program` or `learn_why` (all jump to the signup form at `#signup`). Filter in GTM on `cta_id starts with learn_`. The page has no other CTAs.
 
 Each event fires once per action. `cta_click` and `plan_select` can both fire for one plan button click; they are different events for different reports, not duplicates.
 
