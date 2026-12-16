@@ -205,6 +205,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://contractorarsenal.com/data-deletion</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://contractorarsenal.com/terms</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>yearly</changefreq>
