@@ -74,6 +74,21 @@ body.lx{background:var(--black);color:var(--ink-inv);}
 .lx-pay li{display:flex;align-items:center;padding:.55rem .75rem;border-radius:var(--r-md);background:#fff;border-left:4px solid var(--accent);}
 .lx-pay img{display:block;max-width:100%;height:auto;}
 .lx-disclaim{margin-top:.8rem;font-size:.78rem;color:rgba(255,255,255,.45);}
+/* Payment card motion. Hidden state only applies once JS adds .lx-pay--anim, so the
+   cards are always readable without JS. Phones: light fade-up. Desktop: 3D tilt-in
+   plus a pointer-follow tilt (max ~6deg). Reduced motion: none of it. */
+.lx-pay li{transition:opacity .45s var(--ease),transform .5s var(--ease),box-shadow .3s var(--ease);}
+.lx-pay--anim li{opacity:0;transform:translateY(10px);}
+.lx-pay--anim.in li{opacity:1;transform:none;}
+@media(min-width:821px) and (hover:hover) and (pointer:fine){
+  .lx-pay{perspective:900px;}
+  .lx-pay--anim li{transform:rotateX(18deg) translateY(18px);transform-origin:50% 100%;}
+  .lx-pay--anim.in li{transform:none;}
+  .lx-pay li.is-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(10px);box-shadow:0 18px 30px -16px rgba(0,0,0,.8);transition:transform .12s linear,box-shadow .3s var(--ease);}
+}
+/* Goal section: no divider above it */
+.lx-sec--flush{border-top:0;}
+.lx-goal .lx-h2{font-size:clamp(1.9rem,4.4vw,3rem);}
 
 /* 4. What you'll learn */
 .lx-learn{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;}
@@ -136,6 +151,7 @@ html.lx-modal-open{overflow:hidden;}
   .lx-btn{width:100%;}
 }
 @media(prefers-reduced-motion:reduce){
+  .lx-pay--anim li,.lx-pay li.is-tilt{opacity:1;transform:none;transition:none;}
   .lx-btn:hover .arrow{transform:none;}
   .lx-modal[open]{animation:none;}
 }
@@ -188,7 +204,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Payment screenshots: one <li> each. To add more, drop a cropped screenshot in
          /assets/learn/payments/ and copy a line (update the total line above to match).
          Show amount + status only: no client names or transaction details. -->
-    <ul class="lx-pay">
+    <ul class="lx-pay" data-pay-cards>
       <li><img src="/assets/learn/payments/payment-01.png" width="286" height="36" alt="$215.61 USD payment, succeeded" loading="lazy" decoding="async"></li>
       <li><img src="/assets/learn/payments/payment-02.png" width="293" height="36" alt="$109.29 USD payment, succeeded" loading="lazy" decoding="async"></li>
       <li><img src="/assets/learn/payments/payment-03.png" width="302" height="39" alt="$1,500.00 USD payment, succeeded" loading="lazy" decoding="async"></li>
@@ -213,6 +229,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><span>03</span><b>Deliver and grow.</b> Build with AI, offer monthly support, and learn when to bring on help.</li>
     </ol>
     <div class="lx-cta-row"><button type="button" class="btn btn-primary lx-btn" data-open-signup aria-haspopup="dialog" aria-controls="signup" data-cta="learn_program" data-cta-location="learn_program" data-cta-label="Get course details">Get course details <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 4b. THE GOAL: a target for students, kept separate from the owner's payment screenshots -->
+<section class="lx-sec lx-sec--flush lx-goal" aria-labelledby="lx-goal">
+  <div class="wrap lx-wrap">
+    <p class="lx-kicker">Your first 90 days</p>
+    <h2 class="lx-h2" id="lx-goal">The goal: <span class="lx-red">$10K</span> in website sales.</h2>
+    <p class="lx-p">In your first 90 days, we'll focus on finding clients, pitching websites, and delivering work people want to keep paying for. Start with your first sale. Then improve your pitch, your builds, and your monthly offer as you go.</p>
+    <p class="lx-disclaim">A goal to work toward, not a promise of results.</p>
   </div>
 </section>
 
@@ -370,6 +396,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=label;
       showError('Something went wrong and your info was not sent. Please try again.');
     }
+  });
+})();
+
+(function(){
+  /* Payment cards: staggered reveal when the section scrolls in, plus a subtle
+     pointer-follow 3D tilt on desktop. Nothing runs under reduced motion. */
+  var list=document.querySelector('[data-pay-cards]');
+  if(!list||!('IntersectionObserver' in window))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cards=Array.prototype.slice.call(list.children);
+  list.classList.add('lx-pay--anim');
+  var obs=new IntersectionObserver(function(entries){
+    if(!entries.some(function(e){return e.isIntersecting;}))return;
+    obs.disconnect();
+    cards.forEach(function(li,i){li.style.transitionDelay=(i*70)+'ms';});
+    list.classList.add('in');
+    /* Clear the stagger delays once the reveal is done so hover feels immediate. */
+    setTimeout(function(){cards.forEach(function(li){li.style.transitionDelay='';});},cards.length*70+600);
+  },{threshold:0.15});
+  obs.observe(list);
+
+  var desktop=window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)');
+  cards.forEach(function(li){
+    li.addEventListener('pointermove',function(e){
+      if(!desktop.matches||!list.classList.contains('in'))return;
+      var r=li.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      li.style.setProperty('--ry',(x*10).toFixed(2)+'deg');
+      li.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
+      li.classList.add('is-tilt');
+    });
+    li.addEventListener('pointerleave',function(){li.classList.remove('is-tilt');li.style.removeProperty('--rx');li.style.removeProperty('--ry');});
   });
 })();
 </script>
