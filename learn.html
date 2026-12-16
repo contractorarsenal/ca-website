@@ -10,12 +10,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn to Sell Websites | @dotcomjay</title>
-<meta name="description" content="Learn how I find local businesses on Google Maps, build a homepage demo, and pitch a website to the owner. Get the course details by email.">
+<title>Learn to Build and Sell Websites | DOTCOMJAY</title>
+<meta name="description" content="Learn how I find contractors who need a website, build a demo with AI, and pitch it to the owner. Leave your email to get the course details.">
 <link rel="icon" href="favicon.png">
 <link rel="canonical" href="https://contractorarsenal.com/learn">
-<meta property="og:title" content="Learn to Sell Websites | @dotcomjay">
-<meta property="og:description" content="Learn how I find local businesses on Google Maps, build a homepage demo, and pitch a website to the owner. Get the course details by email.">
+<meta property="og:title" content="Learn to Build and Sell Websites | DOTCOMJAY">
+<meta property="og:description" content="Learn how I find contractors who need a website, build a demo with AI, and pitch it to the owner. Leave your email to get the course details.">
 <meta property="og:url" content="https://contractorarsenal.com/learn">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://storage.googleapis.com/msgsndr/kfZT6c91jZcZU6PUztl8/media/69387c0a578cc7a588bf9199.png">
@@ -23,250 +23,378 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" href="/assets/work/refined-painting-desktop-1120.webp" as="image" type="image/webp">
+<meta name="theme-color" content="#0E0E0E">
 <!-- CA:HEAD -->
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add('js');if(!/(^|\.)contractorarsenal\.com$/.test(location.hostname)){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}</script>
 <script src="/site.js" defer></script>
 <!-- /CA:HEAD -->
 <style>
-/* /learn: course interest page with a single email signup (Web3Forms, dotcomjay form). */
-.ph--learn .ph-title{max-width:12ch;}
-.learn-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;}
-.learn-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);}
-.learn-step{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.4rem 0;border-bottom:var(--rule);}
-.learn-step-num{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:.06em;color:var(--accent);padding-top:.2rem;}
-.learn-step h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,1.85rem);line-height:1;color:var(--ink);}
-.learn-step p{margin-top:.45rem;color:var(--ink-soft);line-height:1.6;}
-.learn-card{position:sticky;top:calc(var(--nav-h) + 1.5rem);padding:clamp(1.4rem,3vw,2rem);border:1px solid var(--ink);border-left:4px solid var(--accent);border-radius:var(--r-lg);background:var(--surface);}
-.learn-card-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1;color:var(--ink);}
-.learn-card-title:focus{outline:none;}
-.learn-card .nl-desc{margin:.6rem 0 1.25rem;}
-.learn-card .nl-field input{min-height:48px;}
-.learn-card .nl-submit{width:100%;min-height:48px;}
-.learn-card .nl-error a{color:inherit;font-weight:700;border-bottom:2px solid var(--accent);}
-.learn-card .nl-fine a{color:inherit;border-bottom:1px solid currentColor;}
-.learn-done{border-left-color:var(--ink);}
-@media (max-width:860px){
-  .learn-grid{grid-template-columns:1fr;}
-  .learn-card{position:static;}
+/* /learn: standalone DOTCOMJAY course landing page. No site nav, no site footer,
+   no demo or newsletter CTAs: every button goes to the one signup form (#signup). */
+body.lx{background:var(--black);color:var(--ink-inv);}
+.lx ::selection{background:var(--accent);color:#fff;}
+.lx-red{color:var(--red-hi);}
+.lx-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-hi);}
+.lx-eyebrow::before{content:'';width:22px;height:3px;background:var(--accent);}
+.lx-h2{margin-top:.9rem;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.3rem,6vw,4.6rem);line-height:.9;letter-spacing:-.01em;color:#fff;text-wrap:balance;}
+.lx-lead{margin-top:1.1rem;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.6;color:rgba(255,255,255,.7);max-width:40rem;text-wrap:pretty;}
+.lx-sec{padding:clamp(5rem,11vw,9rem) 0;border-top:1px solid rgba(255,255,255,.1);}
+.lx .btn-primary{box-shadow:0 14px 34px -14px rgba(217,39,39,.85);}
+.lx-btn{min-height:56px;padding-left:1.9rem;padding-right:1.6rem;font-size:1rem;letter-spacing:.01em;}
+.lx-btn .arrow{transition:transform .2s var(--ease);}
+.lx-btn:hover .arrow{transform:translateX(3px);}
+.lx .btn:focus-visible,.lx a:focus-visible,.lx button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
+/* Wordmark */
+.lx-top{position:absolute;top:0;left:0;right:0;z-index:5;padding:1.1rem 0;}
+.lx-mark{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:.08em;color:#fff;text-transform:uppercase;}
+.lx-mark::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);}
+
+/* 1. Hero: one headline, one button, one big preview */
+.lx-hero{position:relative;overflow:hidden;padding:clamp(4.25rem,9vw,7.5rem) 0 clamp(4rem,9vw,7rem);text-align:center;}
+.lx-hero::before{content:'';position:absolute;left:50%;top:-20%;width:min(1100px,140vw);height:min(1100px,140vw);transform:translateX(-50%);pointer-events:none;background:radial-gradient(circle,rgba(217,39,39,.2),transparent 60%);}
+.lx-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);}
+.lx-hero > .wrap{position:relative;z-index:1;}
+.lx-title{max-width:15ch;margin:0 auto;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.5rem,7.6vw,6.6rem);line-height:.88;letter-spacing:-.015em;color:#fff;text-wrap:balance;}
+.lx-sub{max-width:38rem;margin:1.15rem auto 0;font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.55;color:rgba(255,255,255,.74);text-wrap:pretty;}
+.lx-actions{margin-top:1.6rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;}
+.lx-note{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);}
+
+/* Hero media slot. A project preview until the walkthrough video exists. */
+.lx-media{position:relative;max-width:1120px;margin:clamp(2.75rem,6vw,4.5rem) auto 0;padding-bottom:2.4rem;text-align:left;}
+.lx-browser{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;background:#161616;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6);}
+.lx-browser-bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;background:#1b1b1b;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.6);font-size:.74rem;font-weight:600;}
+.lx-browser-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);}
+.lx-browser-bar i:first-child{background:var(--accent);}
+.lx-browser-bar span{margin:0 auto;padding:.18rem .9rem;border-radius:99px;background:rgba(255,255,255,.08);}
+.lx-browser-view{position:relative;aspect-ratio:1120/700;overflow:hidden;background:#222;}
+.lx-browser-view img,.lx-browser-view video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.lx-phone{position:absolute;right:clamp(-.5rem,-2vw,-2rem);bottom:.4rem;width:23%;min-width:86px;border:5px solid #000;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.14);}
+.lx-phone img{display:block;width:100%;height:auto;aspect-ratio:400/865;object-fit:cover;object-position:top;}
+.lx-media-label{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:.55rem;max-width:72%;font-size:.78rem;font-weight:700;line-height:1.35;color:rgba(255,255,255,.75);}
+.lx-media-label::before{content:'';flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--accent);}
+html.js .lx-media .lx-browser-view img{animation:lx-pan 20s var(--ease) 1s infinite alternate;}
+html.js .lx-phone{animation:lx-float 6s ease-in-out infinite;}
+@keyframes lx-pan{from{transform:scale(1.001);}to{transform:scale(1.06) translateY(-1.5%);}}
+@keyframes lx-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+
+/* 2. What you'll learn */
+.lx-lessons{list-style:none;margin:clamp(2.5rem,5vw,4rem) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.25);}
+.lx-lesson{display:grid;grid-template-columns:5rem minmax(0,17rem) minmax(0,1fr);gap:.5rem 2.5rem;align-items:baseline;padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.12);transition:background .25s var(--ease);}
+.lx-lesson:hover{background:linear-gradient(90deg,rgba(217,39,39,.12),transparent 65%);}
+.lx-lesson-num{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;color:var(--red-hi);}
+.lx-lesson h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1;color:#fff;}
+.lx-lesson p{color:rgba(255,255,255,.72);line-height:1.6;max-width:36rem;font-size:1.02rem;}
+.lx-cta-row{margin-top:2.5rem;}
+
+/* 3. Show the work: one project per row, lots of room */
+.lx-work{display:flex;flex-direction:column;gap:clamp(4rem,9vw,7.5rem);margin-top:clamp(3rem,6vw,5rem);}
+.lx-proj{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,4.5rem);align-items:center;}
+.lx-proj:nth-child(even) .lx-proj-shot{order:2;}
+.lx-proj-shot .lx-browser-view img{transition:transform .8s var(--ease);}
+.lx-proj:hover .lx-proj-shot .lx-browser-view img{transform:scale(1.025);}
+.lx-proj-tag{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red-hi);}
+.lx-proj h3{margin-top:.4rem;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,4vw,3.1rem);line-height:.95;color:#fff;}
+.lx-proj-meta{margin-top:.45rem;font-size:.9rem;color:rgba(255,255,255,.55);}
+.lx-decision{margin-top:1.5rem;padding-left:1.1rem;border-left:3px solid var(--accent);}
+.lx-decision strong{display:block;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+.lx-decision p{margin-top:.45rem;color:rgba(255,255,255,.88);line-height:1.6;font-size:1.05rem;}
+.lx-proj-link{display:inline-block;margin-top:1.4rem;font-size:.9rem;font-weight:700;color:#fff;border-bottom:2px solid var(--red-hi);padding-bottom:1px;}
+.lx-proj-link:hover{color:var(--red-hi);}
+
+/* 4. Story */
+.lx-story{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(1.5rem,5vw,5rem);align-items:start;}
+.lx-quote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3.5vw,2.8rem);line-height:1.1;color:#fff;text-wrap:pretty;}
+.lx-quote p+p{margin-top:1rem;}
+.lx-quote mark{background:none;color:var(--red-hi);}
+.lx-sign{margin-top:1.6rem;font-size:.9rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+
+/* 5. After signup + FAQ */
+.lx-after{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:start;}
+.lx-after-box{margin-top:1.6rem;padding:1.35rem 1.45rem;border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--accent);border-radius:var(--r-lg);background:rgba(255,255,255,.04);font-size:1.05rem;line-height:1.6;color:#fff;}
+.lx-faq-title{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem;}
+.lx-faq{border-top:1px solid rgba(255,255,255,.25);}
+.lx-faq .faq-item{border-bottom-color:rgba(255,255,255,.12);}
+.lx-faq .faq-q{color:#fff;font-size:1.05rem;padding:1.4rem 0;}
+.lx-faq .faq-q::after{color:var(--red-hi);}
+.lx-faq .faq-a-inner{color:rgba(255,255,255,.7);font-size:.98rem;}
+
+/* 6. Final signup */
+.lx-final{position:relative;overflow:hidden;padding:clamp(5rem,11vw,9rem) 0;border-top:4px solid var(--accent);background:radial-gradient(ellipse at 50% 0%,rgba(217,39,39,.22),transparent 60%),var(--black);}
+.lx-final-inner{max-width:46rem;margin:0 auto;text-align:center;}
+.lx-final .lx-h2{font-size:clamp(2.6rem,7vw,5.4rem);}
+.lx-final .lx-lead{margin-left:auto;margin-right:auto;}
+.lx-form{margin:2.25rem auto 0;max-width:36rem;}
+.lx-form-row{display:flex;gap:.6rem;}
+.lx-form label{display:block;text-align:left;font-size:.82rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:.5rem;}
+.lx-form input[type="email"]{flex:1;min-width:0;min-height:56px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:var(--r-md);padding:.75rem 1rem;}
+.lx-form input[type="email"]:focus{outline:none;border-color:var(--red-hi);}
+.lx-form input[type="email"]:focus-visible{outline:2px solid var(--red-hi);outline-offset:2px;}
+.lx-form input[aria-invalid="true"]{border-color:var(--red-hi);}
+.lx-form .btn{min-height:56px;flex-shrink:0;}
+.lx-form .btn:disabled{opacity:.75;cursor:progress;}
+.lx-error{margin-top:.9rem;text-align:left;font-size:.93rem;font-weight:600;color:#fff;padding:.8rem .95rem;border-radius:var(--r-md);background:rgba(217,39,39,.22);border:1px solid var(--red-hi);}
+.lx-error:focus{outline:none;}
+.lx-fine{margin-top:1rem;font-size:.82rem;color:rgba(255,255,255,.5);}
+.lx-fine a{color:inherit;border-bottom:1px solid currentColor;}
+.lx-success{margin:2.25rem auto 0;max-width:36rem;padding:1.6rem;border:1px solid rgba(255,255,255,.22);border-left:4px solid var(--accent);border-radius:var(--r-lg);background:rgba(255,255,255,.04);text-align:left;}
+.lx-success h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2.1rem;line-height:1;color:#fff;}
+.lx-success h3:focus{outline:none;}
+.lx-success p{margin-top:.55rem;color:rgba(255,255,255,.8);line-height:1.6;}
+
+/* Footer: legal links only */
+.lx-foot{border-top:1px solid rgba(255,255,255,.1);padding:1.75rem 0 2rem;font-size:.84rem;color:rgba(255,255,255,.5);}
+.lx-foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;}
+.lx-foot nav{display:flex;gap:1.5rem;}
+.lx-foot a{color:rgba(255,255,255,.75);}
+.lx-foot a:hover{color:#fff;}
+
+@media(max-width:960px){
+  .lx-story,.lx-after,.lx-proj{grid-template-columns:1fr;}
+  .lx-proj:nth-child(even) .lx-proj-shot{order:0;}
+  .lx-lesson{grid-template-columns:3.5rem minmax(0,1fr);gap:.45rem 1.25rem;}
+  .lx-lesson p{grid-column:2;}
+}
+@media(max-width:560px){
+  .lx-top{padding:.95rem 0;}
+  .lx-hero{padding-top:3.9rem;}
+  .lx-title{font-size:clamp(2.3rem,11vw,3.2rem);}
+  .lx-sub{margin-top:.9rem;}
+  .lx-actions{margin-top:1.25rem;}
+  .lx-actions .btn,.lx-cta-row .btn{width:100%;}
+  .lx-media{padding-bottom:3rem;}
+  .lx-media-label{max-width:66%;}
+  .lx-form-row{flex-direction:column;}
+  .lx-form .btn{width:100%;}
+}
+@media(prefers-reduced-motion:reduce){
+  html.js .lx-media .lx-browser-view img,html.js .lx-phone{animation:none;}
+  .lx-proj:hover .lx-proj-shot .lx-browser-view img{transform:none;}
+  .lx-btn:hover .arrow{transform:none;}
 }
 </style>
 </head>
-<body>
+<body class="lx">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PKHXQ2R"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<!-- CA:NAV -->
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" aria-label="Contractor Arsenal homepage">
-      <span class="nav-logo-mark">
-        <img src="/assets/mark-dark.png" class="mark mark-dark" alt="" width="306" height="125">
-        <img src="/assets/mark-light.png" class="mark mark-light" alt="" width="306" height="125">
-      </span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="/work" data-nav="work">Work</a>
-      <div class="nav-drop">
-        <a href="/services" class="nav-drop-trigger" data-nav="services" aria-expanded="false" aria-haspopup="true">Services<svg class="nav-drop-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 4.5 6 8 9.5 4.5"/></svg></a>
-        <div class="nav-drop-panel">
-          <div class="nav-drop-label">Services</div>
-          <a href="/services" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Websites</span><span class="nav-drop-row-title">Contractor Websites</span><span class="nav-drop-row-desc">Custom built, hosted, and maintained for you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="/seo" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Search</span><span class="nav-drop-row-title">Search Visibility</span><span class="nav-drop-row-desc">Help Google understand what you do and where.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="/ai-search" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">AI</span><span class="nav-drop-row-title">AI Search</span><span class="nav-drop-row-desc">Clear business information AI tools can read.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="/google-business" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Local</span><span class="nav-drop-row-title">Google Business</span><span class="nav-drop-row-desc">A profile that matches and supports your site.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="/lead-capture" class="nav-drop-row"><span class="nav-drop-row-bar"></span><span class="nav-drop-row-text"><span class="nav-drop-row-eyebrow">Leads</span><span class="nav-drop-row-title">Lead Capture</span><span class="nav-drop-row-desc">Calls and estimate requests that reach you.</span></span><svg class="nav-drop-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <div class="nav-drop-foot">
-            <span class="nav-drop-foot-price">Websites start at $297/mo</span>
-            <a href="/services#all-services" class="nav-drop-foot-link">View All Services →</a>
-          </div>
-        </div>
-      </div>
-      <a href="/pricing" data-nav="pricing">Pricing</a>
-      <a href="/resources" data-nav="resources">Resources</a>
-      <a href="/about" data-nav="about">About</a>
-    </nav>
-    <div class="nav-right">
-      <a href="/demo" class="nav-cta hide-mobile" data-cta="demo" data-cta-location="nav">Get a Free Demo</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </div>
-  </div>
+<header class="lx-top">
+  <div class="wrap"><span class="lx-mark">DOTCOMJAY</span></div>
 </header>
-<div class="nav-mobile" id="navMobile">
-  <a href="/work" data-nav="work">Work</a>
-  <details class="nav-mobile-drop">
-    <summary>Services</summary>
-    <a href="/services">Contractor Websites</a>
-    <a href="/seo">Search Visibility</a>
-    <a href="/ai-search">AI Search</a>
-    <a href="/google-business">Google Business</a>
-    <a href="/lead-capture">Lead Capture</a>
-    <a href="/services#all-services">View All Services</a>
-  </details>
-  <a href="/pricing" data-nav="pricing">Pricing</a>
-  <a href="/resources" data-nav="resources">Resources</a>
-  <a href="/about" data-nav="about">About</a>
-  <a href="/demo" class="mob-cta" data-cta="demo" data-cta-location="nav_mobile">Get a Free Demo</a>
-</div>
-<!-- /CA:NAV -->
 
 <main id="main">
-<header class="ph ph--learn">
-  <div class="wrap">
-    <p class="eyebrow">From @dotcomjay</p>
-    <h1 class="ph-title">Learn to sell websites.</h1>
-    <p class="ph-sub">The same process I use to get website clients, step by step: find a local business, build them a homepage demo, and show it to the owner.</p>
-  </div>
-</header>
-<section class="sec">
-  <div class="wrap learn-grid">
-    <div>
-      <h2 class="sr-only">What I'll teach</h2>
-      <ol class="learn-steps">
-        <li class="learn-step">
-          <span class="learn-step-num" aria-hidden="true">01</span>
-          <div>
-            <h3>Find businesses on Google Maps</h3>
-            <p>Search your area for local businesses and spot the ones with an outdated website, or no website at all.</p>
-          </div>
-        </li>
-        <li class="learn-step">
-          <span class="learn-step-num" aria-hidden="true">02</span>
-          <div>
-            <h3>Build a homepage demo</h3>
-            <p>Make a homepage for that business before you reach out, so the owner sees their new website instead of imagining it.</p>
-          </div>
-        </li>
-        <li class="learn-step">
-          <span class="learn-step-num" aria-hidden="true">03</span>
-          <div>
-            <h3>Pitch it to the owner</h3>
-            <p>Show the owner the demo and walk them through what a new website could do for their business.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
 
-    <div class="learn-card" id="course-signup">
-      <div id="courseFormBody">
-        <h2 class="learn-card-title">Get the course details</h2>
-        <p class="nl-desc">Leave your email and I'll send you the course details.</p>
-        <form id="courseForm" class="nl-form" novalidate>
-          <input type="hidden" name="access_key" value="0e052862-2b2e-4ec2-8b4c-d9b14086ffa5">
-          <input type="hidden" name="subject" value="New DOTCOMJAY Course Signup">
-          <input type="hidden" name="from_name" value="DOTCOMJAY Course Page">
-          <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-          <div class="nl-field">
-            <label for="course-email">Email address</label>
-            <input id="course-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="courseError">
-          </div>
-          <p class="nl-error" id="courseError" role="alert" tabindex="-1" hidden></p>
-          <button type="submit" class="btn btn-primary nl-submit" id="courseSubmit">Get course details</button>
-          <p class="nl-fine">Your email is only used to send you course details. <a href="/privacy">Privacy policy</a></p>
-        </form>
+<!-- 1. HERO -->
+<section class="lx-hero" aria-labelledby="lx-title">
+  <div class="wrap">
+    <h1 class="lx-title" id="lx-title">Learn how to build and sell websites to <span class="lx-red">local businesses.</span></h1>
+    <p class="lx-sub">I'll show you how I find contractors who need a website, build a demo with AI, and pitch it to the owner.</p>
+    <div class="lx-actions">
+      <a href="#signup" class="btn btn-primary lx-btn" data-cta="learn_hero" data-cta-location="learn_hero" data-cta-label="Get course details">Get course details <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <span class="lx-note">Free to request. Just your email.</span>
+    </div>
+    <!-- VIDEO SLOT: when the Google Maps to finished site walkthrough is ready, replace the <img> inside
+         .lx-browser-view with <video src="/assets/media/..." poster="/assets/work/refined-painting-desktop-1120.webp" controls playsinline preload="none"></video>,
+         update the label, and drop .lx-phone if the video covers it. The signup form does not depend on this block. -->
+    <figure class="lx-media" data-video-slot>
+      <div class="lx-browser">
+        <div class="lx-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>refinedpainting.co</span></div>
+        <div class="lx-browser-view"><img src="/assets/work/refined-painting-desktop-1120.webp" srcset="/assets/work/refined-painting-desktop-640.webp 640w, /assets/work/refined-painting-desktop-1120.webp 1120w" sizes="(max-width:1180px) 92vw, 1120px" width="1120" height="700" alt="The Refined Painting homepage on desktop, a website we built" fetchpriority="high"></div>
       </div>
-      <div id="courseSuccess" hidden>
-        <h2 class="learn-card-title" id="courseSuccessTitle" tabindex="-1">You're on the list.</h2>
-        <p class="nl-desc">I'll email you the course details.</p>
+      <div class="lx-phone" aria-hidden="true"><img src="/assets/work/refined-painting-mobile.webp" width="400" height="865" alt="" decoding="async"></div>
+      <figcaption class="lx-media-label">Project preview: Refined Painting, a site we built. Walkthrough video coming soon.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. WHAT YOU'LL LEARN -->
+<section class="lx-sec" aria-labelledby="lx-learn">
+  <div class="wrap">
+    <p class="lx-eyebrow">What you'll learn</p>
+    <h2 class="lx-h2" id="lx-learn">From a Google Maps search to a launched site.</h2>
+    <ol class="lx-lessons">
+      <li class="lx-lesson reveal"><span class="lx-lesson-num" aria-hidden="true">01</span><h3>Find prospects</h3><p>Use Google Maps to find contractors with outdated or missing websites.</p></li>
+      <li class="lx-lesson reveal"><span class="lx-lesson-num" aria-hidden="true">02</span><h3>Build the demo</h3><p>Turn their services and project photos into a homepage with AI.</p></li>
+      <li class="lx-lesson reveal"><span class="lx-lesson-num" aria-hidden="true">03</span><h3>Pitch the website</h3><p>Send a short message and walk the owner through the demo.</p></li>
+      <li class="lx-lesson reveal"><span class="lx-lesson-num" aria-hidden="true">04</span><h3>Price the job</h3><p>Explain what's included and put together a quote.</p></li>
+      <li class="lx-lesson reveal"><span class="lx-lesson-num" aria-hidden="true">05</span><h3>Launch and support it</h3><p>Deliver the site, test the estimate form, and offer ongoing support.</p></li>
+    </ol>
+    <div class="lx-cta-row"><a href="#signup" class="btn btn-primary lx-btn" data-cta="learn_lessons" data-cta-location="learn_lessons" data-cta-label="Get course details">Get course details <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 3. SHOW THE WORK -->
+<section class="lx-sec" aria-labelledby="lx-work">
+  <div class="wrap">
+    <p class="lx-eyebrow">Websites we built</p>
+    <h2 class="lx-h2" id="lx-work">Real contractor sites. Real decisions.</h2>
+    <p class="lx-lead">These are live websites we built for contractors. Each one shows a choice I'll teach you to make on purpose.</p>
+    <div class="lx-work">
+      <article class="lx-proj reveal">
+        <div class="lx-proj-shot">
+          <div class="lx-browser">
+            <div class="lx-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>refinedpainting.co</span></div>
+            <div class="lx-browser-view"><img src="/assets/work/refined-painting-desktop-1120.webp" srcset="/assets/work/refined-painting-desktop-640.webp 640w, /assets/work/refined-painting-desktop-1120.webp 1120w" sizes="(max-width:960px) 92vw, 680px" width="1120" height="700" alt="The Refined Painting homepage, a website we built" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <div>
+          <p class="lx-proj-tag">Painting · Website we built</p>
+          <h3>Refined Painting</h3>
+          <p class="lx-proj-meta">Seattle and the Eastside, WA</p>
+          <div class="lx-decision">
+            <strong>The decision: show the work first</strong>
+            <p>The homepage opens on real job-site footage, optimized to play cleanly on phones. A free estimate button and a call button sit side by side right under it.</p>
+          </div>
+          <a class="lx-proj-link" href="https://refinedpainting.co/" target="_blank" rel="noopener noreferrer">See the live site<span class="sr-only"> (opens in a new tab)</span> ↗</a>
+        </div>
+      </article>
+      <article class="lx-proj reveal">
+        <div class="lx-proj-shot">
+          <div class="lx-browser">
+            <div class="lx-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>jbaroofpro.com</span></div>
+            <div class="lx-browser-view"><img src="/assets/work/jba-roofing-desktop-1120.webp" srcset="/assets/work/jba-roofing-desktop-640.webp 640w, /assets/work/jba-roofing-desktop-1120.webp 1120w" sizes="(max-width:960px) 92vw, 680px" width="1120" height="700" alt="The JBA Roofing homepage, a website we built" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <div>
+          <p class="lx-proj-tag">Roofing · Website we built</p>
+          <h3>JBA Roofing</h3>
+          <p class="lx-proj-meta">King, Snohomish and Skagit Counties, WA</p>
+          <div class="lx-decision">
+            <strong>The decision: let the visitor pick the problem</strong>
+            <p>A visitor picks replace, repair, maintain, or not sure, and the booking page opens with that need already selected.</p>
+          </div>
+          <a class="lx-proj-link" href="https://jbaroofpro.com/" target="_blank" rel="noopener noreferrer">See the live site<span class="sr-only"> (opens in a new tab)</span> ↗</a>
+        </div>
+      </article>
+      <article class="lx-proj reveal">
+        <div class="lx-proj-shot">
+          <div class="lx-browser">
+            <div class="lx-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>seattlekingroofing.com</span></div>
+            <div class="lx-browser-view"><img src="/assets/work/seattle-king-roofing-desktop-1120.webp" srcset="/assets/work/seattle-king-roofing-desktop-640.webp 640w, /assets/work/seattle-king-roofing-desktop-1120.webp 1120w" sizes="(max-width:960px) 92vw, 680px" width="1120" height="700" alt="The Seattle King Roofing homepage, a website we built" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+        <div>
+          <p class="lx-proj-tag">Roofing · Website we built</p>
+          <h3>Seattle King Roofing</h3>
+          <p class="lx-proj-meta">Everett, WA</p>
+          <div class="lx-decision">
+            <strong>The decision: put the estimate request up top</strong>
+            <p>The free roof inspection request sits in the first screen and is split into two short steps, so a visitor can start without scrolling.</p>
+          </div>
+          <a class="lx-proj-link" href="https://seattlekingroofing.com/" target="_blank" rel="noopener noreferrer">See the live site<span class="sr-only"> (opens in a new tab)</span> ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="lx-cta-row" style="margin-top:clamp(3.5rem,7vw,5rem)"><a href="#signup" class="btn btn-primary lx-btn" data-cta="learn_work" data-cta-location="learn_work" data-cta-label="Get course details">Get course details <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 4. MY STORY -->
+<section class="lx-sec" aria-labelledby="lx-story">
+  <div class="wrap lx-story">
+    <div>
+      <p class="lx-eyebrow">My story</p>
+      <h2 class="lx-h2" id="lx-story">From paint brushes to websites.</h2>
+    </div>
+    <div class="reveal">
+      <blockquote class="lx-quote">
+        <p>I used to paint houses with my dad. I knew how much work it took to finish a job and how important it was to have another one lined up.</p>
+        <p>Now I build websites for the same kinds of businesses I used to work alongside. <mark>This course is how I teach that process.</mark></p>
+      </blockquote>
+      <p class="lx-sign">@dotcomjay</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHAT HAPPENS AFTER I SIGN UP? + FAQ -->
+<section class="lx-sec" aria-labelledby="lx-after">
+  <div class="wrap lx-after">
+    <div>
+      <p class="lx-eyebrow">After you sign up</p>
+      <h2 class="lx-h2" id="lx-after">What happens after I sign up?</h2>
+      <p class="lx-after-box">Leave your email and I'll send you the course details, pricing, and how to enroll. There's no payment to request the details.</p>
+    </div>
+    <div>
+      <h3 class="lx-faq-title">Questions</h3>
+      <div class="lx-faq">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="lfaq-a1" id="lfaq-q1">Who is this course for?</button>
+          <div class="faq-a" id="lfaq-a1" role="region" aria-labelledby="lfaq-q1"><div class="faq-a-inner">Anyone who wants to build and sell websites to local businesses like contractors. It walks through the whole process, from finding a business on Google Maps to launching their site.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="lfaq-a2" id="lfaq-q2">What will I learn to sell?</button>
+          <div class="faq-a" id="lfaq-a2" role="region" aria-labelledby="lfaq-q2"><div class="faq-a-inner">Websites for local service businesses: a site built around the owner's services and project photos, with a working estimate form, plus the ongoing support you can offer after launch.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="lfaq-a3" id="lfaq-q3">What happens after I sign up?</button>
+          <div class="faq-a" id="lfaq-a3" role="region" aria-labelledby="lfaq-q3"><div class="faq-a-inner">I'll email you the course details, pricing, and how to enroll. Requesting the details is free. The course itself is paid, and you decide whether to enroll after you've read the details.</div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- 6. FINAL SIGNUP: the one form every CTA points to -->
+<section class="lx-final" id="signup" aria-labelledby="lx-final">
+  <div class="wrap lx-final-inner">
+    <p class="lx-eyebrow">Course details</p>
+    <h2 class="lx-h2" id="lx-final">Ready to learn how to sell websites?</h2>
+    <p class="lx-lead">Leave your email and I'll send you the course details.</p>
+    <div id="courseFormBody">
+      <form id="courseForm" class="lx-form" novalidate>
+        <input type="hidden" name="access_key" value="0e052862-2b2e-4ec2-8b4c-d9b14086ffa5">
+        <input type="hidden" name="subject" value="New DOTCOMJAY Course Signup">
+        <input type="hidden" name="from_name" value="DOTCOMJAY Course Page">
+        <input type="checkbox" name="botcheck" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <label for="course-email">Email address</label>
+        <div class="lx-form-row">
+          <input id="course-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="courseError">
+          <button type="submit" class="btn btn-primary" id="courseSubmit">Get course details</button>
+        </div>
+        <p class="lx-error" id="courseError" role="alert" tabindex="-1" hidden></p>
+        <p class="lx-fine">Your email is only used to send you course details. <a href="/privacy">Privacy policy</a></p>
+      </form>
+    </div>
+    <div class="lx-success" id="courseSuccess" hidden>
+      <h3 id="courseSuccessTitle" tabindex="-1">You're on the list.</h3>
+      <p>Look out for an email with the course details.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<!-- CA:FOOTER -->
-<footer class="footer">
-  <div class="footer-mark" aria-hidden="true" data-light><span>Contractor Arsenal</span></div>
-  <div class="wrap footer-main">
-    <div class="footer-news" id="newsletter" data-nl-inline-wrap>
-      <div>
-        <div class="footer-news-label">The Contractor Arsenal Report</div>
-        <p>Website fixes, SEO insights, and lessons from real contractor projects.</p>
-      </div>
-      <div>
-        <form class="footer-news-form" action="/api/newsletter/subscribe" method="post" novalidate data-nl-inline>
-          <label class="sr-only" for="footer-news-email">Email address</label>
-          <input id="footer-news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" required maxlength="254" aria-describedby="footer-news-error">
-          <input type="hidden" name="source" value="website-footer">
-          <div class="nl-hp" aria-hidden="true"><label for="footer-news-hp">Leave this empty</label><input id="footer-news-hp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
-          <button type="submit" class="btn btn-primary">Join</button>
-        </form>
-        <p class="footer-news-error" id="footer-news-error" role="alert" data-nl-error hidden></p>
-        <p class="footer-news-done" data-nl-inline-done tabindex="-1" hidden><strong>You're in.</strong>The next Contractor Arsenal Report will hit your inbox.</p>
-      </div>
-    </div>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-brand-name">Contractor Arsenal</div>
-        <p>Custom websites for contractors who want more calls, estimate requests, and booked work.</p>
-        <a class="footer-cta" href="/demo" data-cta="demo" data-cta-location="footer">Get My Free Demo →</a>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Services</h2>
-        <ul>
-          <li><a href="/services">Contractor Websites</a></li>
-          <li><a href="/seo">Search Visibility</a></li>
-          <li><a href="/ai-search">AI Search</a></li>
-          <li><a href="/google-business">Google Business</a></li>
-          <li><a href="/lead-capture">Lead Capture</a></li>
-          <li><a href="/pricing">Pricing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Company</h2>
-        <ul>
-          <li><a href="/about">About</a></li>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/industries">Industries</a></li>
-          <li><a href="/partner">Free CRM</a></li>
-          <li><a href="/arsenal">Arsenal 001</a></li>
-          <li><a href="/apply">Apply</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Resources</h2>
-        <ul>
-          <li><a href="/resources">Growth Library</a></li>
-          <li><a href="/resources#websites">Websites</a></li>
-          <li><a href="/resources#search-visibility">Search Visibility</a></li>
-          <li><a href="/resources#google-business">Google Business</a></li>
-          <li><a href="/resources#leads">Leads</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-h">Service Areas</h2>
-        <ul>
-          <li><a href="/service-areas/seattle-wa-contractor-websites">Seattle, WA</a></li>
-          <li><a href="/service-areas/bellevue-wa-contractor-websites">Bellevue, WA</a></li>
-          <li><a href="/service-areas/tacoma-wa-contractor-websites">Tacoma, WA</a></li>
-          <li><a href="/service-areas/spokane-wa-contractor-websites">Spokane, WA</a></li>
-          <li><a href="/service-areas/everett-wa-contractor-websites">Everett, WA</a></li>
-          <li><a href="/service-areas/redmond-wa-contractor-websites">Redmond, WA</a></li>
-          <li><a href="/service-areas/" class="footer-all">View All Service Areas →</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>&copy; 2026 Contractor Arsenal. All rights reserved.</span>
-    <div class="footer-bottom-links">
+<footer class="lx-foot">
+  <div class="wrap">
+    <p>© 2026 Contractor Arsenal</p>
+    <nav aria-label="Legal">
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="https://www.instagram.com/contractorarsenal/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="mailto:hello@contractorarsenal.com">Email</a>
-    </div>
+    </nav>
   </div>
 </footer>
-<!-- /CA:FOOTER -->
 
 <script src="main.js"></script>
-<script src="newsletter.js" defer></script>
 <script>
+(function(){
+  /* CTA clicks: same cta_click event as the rest of the site. Never includes form data. */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-cta]');
+    if(!a)return;
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'cta_click',cta_id:a.dataset.cta,cta_location:a.dataset.ctaLocation||'',cta_label:a.dataset.ctaLabel||(a.textContent||'').trim().slice(0,60),cta_destination:a.getAttribute('href')||''});
+    /* Every CTA jumps to the one form; put the cursor in the email field once it's there. */
+    if(a.getAttribute('href')==='#signup'){
+      var input=document.getElementById('course-email');
+      if(input&&!document.getElementById('courseFormBody').hidden){setTimeout(function(){input.focus({preventScroll:true});},450);}
+    }
+  });
+})();
 (function(){
   var form=document.getElementById('courseForm');
   if(!form)return;
@@ -274,7 +402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var email=document.getElementById('course-email');
   var err=document.getElementById('courseError');
   var label=btn.textContent;
-  function showError(msg){err.innerHTML=msg;err.hidden=false;err.focus({preventScroll:false});}
+  function showError(msg){err.textContent=msg;err.hidden=false;err.focus({preventScroll:true});}
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     if(btn.disabled)return;
@@ -282,7 +410,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var value=(email.value||'').trim();
     if(!value||!email.checkValidity()){
       email.setAttribute('aria-invalid','true');
-      showError('Enter a valid email address.');
+      showError('Enter a valid email address, like you@example.com.');
       email.focus();
       return;
     }
@@ -290,23 +418,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(bot&&bot.checked)return;
     btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Sending…';
     try{
-      var payload={
-        access_key:form.access_key.value,
-        subject:form.subject.value,
-        from_name:form.from_name.value,
-        email:value,
-        botcheck:false
-      };
+      var payload={access_key:form.access_key.value,subject:form.subject.value,from_name:form.from_name.value,email:value,botcheck:false};
       var resp=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
       var data=await resp.json();
       if(resp.ok&&data&&data.success){
         window.dataLayer=window.dataLayer||[];
         window.dataLayer.push({event:'course_signup_success',form_id:'dotcomjay_course'});
         document.getElementById('courseFormBody').hidden=true;
-        var ok=document.getElementById('courseSuccess');ok.hidden=false;
+        document.getElementById('courseSuccess').hidden=false;
         document.getElementById('courseSuccessTitle').focus({preventScroll:true});
       }else{throw new Error((data&&data.message)||'Server error');}
     }catch(ex){
+      /* The email stays in the field so the visitor can retry with one tap. */
       btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent=label;
       showError('Something went wrong and your email was not sent. Please try again.');
     }
