@@ -32,6 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <style>
 /* /learn: standalone Contractor Arsenal course page. Logo only, no navigation.
    Every "Get course details" button opens the one signup popup (dialog#signup). */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body.lx{background:var(--black);color:var(--ink-inv);}
 .lx ::selection{background:var(--accent);color:#fff;}
 .lx .btn:focus-visible,.lx a:focus-visible,.lx button:focus-visible{outline:2px solid #fff;outline-offset:3px;}
@@ -116,8 +117,11 @@ html.lx-modal-open{overflow:hidden;}
 .lx-close:hover{background:rgba(255,255,255,.08);color:#fff;}
 .lx-modal-title{padding-right:2.75rem;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.8rem;line-height:1;color:#fff;}
 .lx-form{margin-top:1.1rem;display:grid;gap:.8rem;}
+/* iOS Safari zooms into any focused field under 16px. Keep the typed text at 17px on
+   every field and every breakpoint (no mobile override may shrink it). */
+#course-name,#course-email,#course-phone{font-size:17px !important;}
 .lx-form label{display:block;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:.4rem;}
-.lx-form input:not([type="checkbox"]){width:100%;min-height:50px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:var(--r-md);padding:.65rem .9rem;}
+.lx-form input:not([type="checkbox"]){width:100%;min-height:50px;font-family:inherit;font-weight:400;line-height:1.3;font-size:17px;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:var(--r-md);padding:.65rem .9rem;}
 .lx-form input:not([type="checkbox"]):focus{outline:none;border-color:var(--red-hi);}
 .lx-form input:not([type="checkbox"]):focus-visible{outline:2px solid var(--red-hi);outline-offset:2px;}
 .lx-form input[aria-invalid="true"]{border-color:var(--red-hi);}
@@ -145,6 +149,12 @@ html.lx-modal-open{overflow:hidden;}
   .lx-photo{order:2;max-width:300px;}
 }
 @media(max-width:560px){
+  .lx-top .wrap{display:flex;justify-content:center;}
+  .lx-kicker,.lx-h2,.lx-p,.lx-quote,.lx-pay-total,.lx-disclaim,.lx-photo figcaption,.lx-cta-row{text-align:center;}
+  .lx-p,.lx-quote{margin-left:auto;margin-right:auto;padding-left:.5rem;padding-right:.5rem;}
+  .lx-photo{margin-left:auto;margin-right:auto;}
+  .lx-modal .lx-form,.lx-modal .lx-form label,.lx-modal .lx-form input{text-align:left;}
+  #course-name,#course-email,#course-phone{font-size:17px !important;}
   .lx-top{padding:.85rem 0;}
   .lx-logo{height:30px;}
   .lx-hero{padding-top:1.25rem;}
@@ -191,6 +201,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img src="/assets/learn/jobsite-paint-buckets.jpg" width="699" height="1145" alt="Carrying two buckets of paint through a house under construction" loading="lazy" decoding="async">
       <figcaption>Back when I painted houses with my dad.</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 2b. SPANISH: directly after the story, before the payments -->
+<section class="lx-sec lx-es" lang="es" aria-labelledby="lx-es">
+  <div class="wrap lx-wrap">
+    <h2 class="lx-h2" id="lx-es">Habla con tus clientes en su idioma.</h2>
+    <p class="lx-p">Si hablas español, aprovéchalo. Puedes hablar con dueños de negocios de tu comunidad y explicarles, en su idioma, cómo una página web puede ayudarles.</p>
   </div>
 </section>
 
@@ -242,13 +260,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 5. SPANISH -->
-<section class="lx-sec lx-es" lang="es" aria-labelledby="lx-es">
-  <div class="wrap lx-wrap">
-    <h2 class="lx-h2" id="lx-es">Tu español es tu ventaja.</h2>
-    <p class="lx-p">Si hablas español, ya tienes una forma de conectar con muchos clientes. Puedes explicarles lo que haces en su idioma y ganarte su confianza.</p>
-  </div>
-</section>
 
 <!-- 6. FINAL CTA -->
 <section class="lx-final" aria-labelledby="lx-final">
