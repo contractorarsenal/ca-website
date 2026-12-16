@@ -60,7 +60,7 @@ export const GENERATED_OUT = /^(resources|case-studies|service-areas|industries|
 export const MANAGED_PAGES = {
   'index.html': [], 'about.html': [], 'ai-search.html': [], 'apply.html': [], 'arsenal.html': [], 'demo.html': [],
   'google-business.html': [], 'lead-capture.html': [], 'partner.html': [], 'pricing.html': [], 'privacy.html': [],
-  'seo.html': [], 'services.html': [], 'terms.html': [],
+  'seo.html': [], 'services.html': [], 'terms.html': [], 'instagram.html': [], 'learn.html': [],
   'work.html': ['work'], 'resources.html': ['library-featured', 'library'], 'industries.html': ['industries'],
   'service-areas/index.html': ['locations'],
 };

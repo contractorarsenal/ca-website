@@ -24,8 +24,11 @@ Nothing here has been tested. GTM and GA4 configuration still has to be done in 
 | `newsletter_popup_view` / `_dismiss` | Newsletter popup on the Growth Library hub (existing) | `newsletter_page` | newsletter.js |
 | `application_success` | Apply form confirmed (existing) | none | apply.html |
 | `arsenal_application_success` | Web3Forms confirms an Arsenal 001 application | none | arsenal.html |
+| `course_signup_success` | Web3Forms confirms a `/learn` course signup (dotcomjay form). The email address is never pushed. | `form_id` (`dotcomjay_course`) | learn.html |
 | `phone_click` | A `tel:` link is clicked | `click_page` | site.js |
 | `email_click` | A `mailto:` link is clicked | `click_page` | site.js |
+
+Instagram bio clicks on `/instagram` use `cta_click` with `cta_location` = `instagram_bio` and `cta_id` = `bio_demo` (Get a free demo, to `/demo`) or `bio_learn` (See the course, to `/learn`). In GTM, filter `cta_click` on `cta_location equals instagram_bio`.
 
 Each event fires once per action. `cta_click` and `plan_select` can both fire for one plan button click; they are different events for different reports, not duplicates.
 
@@ -39,7 +42,7 @@ Each event fires once per action. `cta_click` and `plan_select` can both fire fo
 ## Still to configure outside the code (owner)
 
 1. **GTM:** create Custom Event triggers for each new event name above and GA4 Event tags that forward the listed parameters. Register the parameters as GA4 custom dimensions (`plan`, `interaction`, `case_study`, `review_variant`, `article_category`, `form_location`, `calculator_page`).
-2. **GA4 key events (conversions):** mark `demo_request_success`, `review_submit_success`, `newsletter_signup_success`, `application_success` (and optionally `phone_click`) as key events.
+2. **GA4 key events (conversions):** mark `demo_request_success`, `review_submit_success`, `newsletter_signup_success`, `application_success` (and optionally `phone_click`) as key events. Add `course_signup_success` if course signups should count as a conversion.
 3. **Ads conversions:** if Google Ads conversions are used, point them at `demo_request_success` and `review_submit_success`.
 4. **Lead routing:** if a Zap or email rule routes Web3Forms messages by subject, add a rule for "New Website Review Request (Growth Library)".
 5. Verify everything in GTM Preview mode on the preview URL before launch.
