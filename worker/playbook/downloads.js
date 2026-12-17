@@ -1,6 +1,8 @@
 /* Downloadable templates. Served only to signed-in students by router.js at
-   /learn/ai/playbook/downloads/<file>. Real n8n workflow files and video walkthroughs
+   /learn/ai/playbook/downloads/<file>. More n8n workflow files and video walkthroughs
    will be added here as the course grows. */
+
+import { INQUIRY_TRIAGE_WORKFLOW } from './workflows/inquiry-triage-starter.js';
 
 export const DOWNLOADS = [
   {
@@ -101,6 +103,14 @@ HANDOFF:
 9,"Hola, necesito pintar mi casa","Replies helpfully (in Spanish if the owner approved that)",,
 10,"What are your hours?","Answers with the hours from the instructions",,
 `,
+  },
+  {
+    file: 'inquiry-triage-starter.n8n.json',
+    title: 'n8n workflow: Inquiry triage starter',
+    blurb: 'Import into n8n and run it right away, with no accounts or API keys. Three sample messages are routed to an owner approval draft or an owner handoff alert.',
+    type: 'application/json',
+    module: 'm3',
+    body: JSON.stringify(INQUIRY_TRIAGE_WORKFLOW, null, 2) + '\n',
   },
   {
     file: 'n8n-workflow-planning-worksheet.md',

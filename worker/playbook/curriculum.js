@@ -365,7 +365,9 @@ export const MODULES = [
         ],
       },
       steps: [
-        'Fill out the planning worksheet for this workflow.',
+        'Download the Inquiry triage starter workflow below. In n8n, open a new workflow, click the three-dot menu, choose Import from File and pick the file. (You can also open the file, copy everything and paste it onto the canvas.)',
+        'Click Execute workflow. Click each node and look at its output: Dana and Luis go to the approval draft, Ray goes to the handoff alert. Nothing is sent anywhere.',
+        'Fill out the planning worksheet for your own version of this workflow.',
         'In n8n, create a new workflow and add a Form Trigger with name, email, phone and message fields.',
         'Add an AI Agent node. Attach a chat model and select your model credential.',
         'Paste your tested instructions as the system message. Set the input to the form\'s message field with an expression.',
@@ -392,7 +394,7 @@ export const MODULES = [
         'I can open Executions and show the data at every node.',
         'An error workflow or alert tells me when a run fails.',
       ],
-      downloads: ['n8n-workflow-planning-worksheet.md'],
+      downloads: ['inquiry-triage-starter.n8n.json', 'n8n-workflow-planning-worksheet.md'],
     },
   },
 
