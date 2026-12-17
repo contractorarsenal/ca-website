@@ -22,7 +22,7 @@ const ROOT_FILES = [
   /^(robots\.txt|sitemap\.xml|llms\.txt|_redirects|_headers)$/,
 ];
 // Public directories, copied recursively, filtered by extension.
-const PUBLIC_DIRS = ['assets', 'case-studies', 'resources', 'service-areas', 'industries', 'services', 'prez', 'dotcomjay'];
+const PUBLIC_DIRS = ['assets', 'case-studies', 'resources', 'service-areas', 'industries', 'services', 'prez', 'dotcomjay', 'learn'];
 const PUBLIC_EXT = /\.(html|css|js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|txt|pdf|mp4|webm|xml|webmanifest)$/i;
 // Never published, even inside a public directory.
 const DENY = /(^|\/)\.|\.(md|mjs|py|sh|env|json|jsonc|map|log)$|(^|\/)(node_modules|content|templates|scripts|docs|worker)(\/|$)/i;

@@ -411,7 +411,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <p class="lx-error" id="courseError" role="alert" tabindex="-1" hidden></p>
         <button type="submit" class="btn btn-primary" id="courseSubmit">Send me the info</button>
-        <p class="lx-under">Next, you’ll see the AI Agent Starter Kit checkout. It’s a $19.99 one-time purchase, plus applicable tax.</p>
+        <p class="lx-under">Next, you’ll see what’s inside the AI Agent Starter Kit.</p>
         <p class="lx-under">Leave your info and I'll reach out with the course details, pricing, and how to join.</p>
         <p class="lx-fine"><a href="/privacy">Privacy policy</a></p>
       </form>
@@ -419,9 +419,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="lx-success" id="courseSuccess" hidden>
       <p id="courseSuccessText" tabindex="-1">Got it. I'll reach out with the course details.</p>
       <button type="button" class="btn btn-primary" id="courseDone" data-close-signup>Done</button>
-      <div id="courseCheckout" hidden>
-        <p class="lx-success-note">Taking you to checkout. If nothing happens, use the button below.</p>
-        <a class="btn btn-primary" id="courseCheckoutLink" href="#">Continue to checkout</a>
+      <div id="courseNext" hidden>
+        <p class="lx-success-note">Taking you to the next page. If nothing happens, use the button below.</p>
+        <a class="btn btn-primary" id="courseNextLink" href="/learn/starter-kit">See the Starter Kit</a>
       </div>
     </div>
   </div>
@@ -488,19 +488,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var err=document.getElementById('courseError');
   var label=btn.textContent;
   var whopLeadSent=false;
-  /* Post-signup checkout. Set CHECKOUT_URL to the approved Whop checkout link
-     (https://whop.com/checkout/plan_...) to send people there right after a confirmed signup.
-     Empty = today's flow: thank-you message, no redirect. This page never records a Purchase;
-     Whop does that on its side after a successful payment. */
-  var CHECKOUT_URL='https://whop.com/checkout/plan_5TynnRaPmlHEc';
-  var checkoutUrl=/^https:\/\/whop\.com\/checkout\/plan_[A-Za-z0-9]+\/?(\?[^\s"'<>]*)?$/.test(CHECKOUT_URL)?CHECKOUT_URL:'';
+  /* After a confirmed signup, go to the Starter Kit offer page in the same tab. A fixed
+     path with no query string, so no personal details ever end up in the URL. Empty =
+     thank-you message only, no redirect. Checkout happens on the offer page only when the
+     visitor clicks; Whop records any Purchase after payment. */
+  var NEXT_URL='/learn/starter-kit';
+  var nextUrl=/^\/learn\/starter-kit$/.test(NEXT_URL)?NEXT_URL:'';
   var signedUp=false;
   /* Leave only after GTM has handled course_signup_success (eventCallback), or after a short
      cap if GTM is slow or blocked. The Whop pixel sends with keepalive and flushes on pagehide,
      so the lead it queued still goes out as the page unloads. */
-  function goToCheckout(gtmDone){
+  function goToNext(gtmDone){
     var left=false;
-    function go(){if(left)return;left=true;window.location.assign(checkoutUrl);}
+    function go(){if(left)return;left=true;window.location.assign(nextUrl);}
     var minWait=new Promise(function(r){setTimeout(r,400);});
     var cap=new Promise(function(r){setTimeout(r,1500);});
     Promise.race([Promise.all([gtmDone,minWait]),cap]).then(go,go);
@@ -549,15 +549,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
         trackWhopLead();
         document.getElementById('courseFormBody').hidden=true;
-        if(checkoutUrl){
-          document.getElementById('courseSuccessText').textContent='Got it. Taking you to checkout.';
+        if(nextUrl){
+          document.getElementById('courseSuccessText').textContent='Got it. You’re on the list.';
           document.getElementById('courseDone').hidden=true;
-          document.getElementById('courseCheckoutLink').href=checkoutUrl;
-          document.getElementById('courseCheckout').hidden=false;
+          document.getElementById('courseNextLink').href=nextUrl;
+          document.getElementById('courseNext').hidden=false;
         }
         document.getElementById('courseSuccess').hidden=false;
         document.getElementById('courseSuccessText').focus({preventScroll:true});
-        if(checkoutUrl)goToCheckout(gtmDone);
+        if(nextUrl)goToNext(gtmDone);
       }else{throw new Error((data&&data.message)||'Server error');}
     }catch(ex){
       /* Everything the visitor typed stays in the fields (closing the popup keeps it too). */
