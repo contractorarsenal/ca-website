@@ -180,6 +180,8 @@ html.lx-modal-open{overflow:hidden;}
 .lx-success{padding-top:1.5rem;}
 .lx-success p{padding-right:2.5rem;margin-bottom:1.2rem;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1.05;color:#fff;}
 .lx-success p:focus{outline:none;}
+.lx-success [hidden]{display:none;}
+.lx-success .lx-success-note{padding-right:0;margin-bottom:1rem;font-family:inherit;font-weight:400;text-transform:none;font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.72);}
 
 /* Footer: legal links only */
 .lx-foot{border-top:1px solid rgba(255,255,255,.1);padding:1.5rem 0 1.75rem;font-size:.82rem;color:rgba(255,255,255,.5);}
@@ -415,7 +417,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="lx-success" id="courseSuccess" hidden>
       <p id="courseSuccessText" tabindex="-1">Got it. I'll reach out with the course details.</p>
-      <button type="button" class="btn btn-primary" data-close-signup>Done</button>
+      <button type="button" class="btn btn-primary" id="courseDone" data-close-signup>Done</button>
+      <div id="courseCheckout" hidden>
+        <p class="lx-success-note">Taking you to checkout. If nothing happens, use the button below.</p>
+        <a class="btn btn-primary" id="courseCheckoutLink" href="#">Continue to checkout</a>
+      </div>
     </div>
   </div>
 </dialog>
@@ -481,6 +487,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var err=document.getElementById('courseError');
   var label=btn.textContent;
   var whopLeadSent=false;
+  /* Post-signup checkout. Set CHECKOUT_URL to the approved Whop checkout link
+     (https://whop.com/checkout/plan_...) to send people there right after a confirmed signup.
+     Empty = today's flow: thank-you message, no redirect. This page never records a Purchase;
+     Whop does that on its side after a successful payment. */
+  var CHECKOUT_URL='';
+  var checkoutUrl=/^https:\/\/whop\.com\/checkout\/plan_[A-Za-z0-9]+\/?(\?[^\s"'<>]*)?$/.test(CHECKOUT_URL)?CHECKOUT_URL:'';
+  var signedUp=false;
+  /* Leave only after GTM has handled course_signup_success (eventCallback), or after a short
+     cap if GTM is slow or blocked. The Whop pixel sends with keepalive and flushes on pagehide,
+     so the lead it queued still goes out as the page unloads. */
+  function goToCheckout(gtmDone){
+    var left=false;
+    function go(){if(left)return;left=true;window.location.assign(checkoutUrl);}
+    var minWait=new Promise(function(r){setTimeout(r,400);});
+    var cap=new Promise(function(r){setTimeout(r,1500);});
+    Promise.race([Promise.all([gtmDone,minWait]),cap]).then(go,go);
+  }
   /* One Whop "lead" per confirmed signup, with a unique event_id. No name, email or phone.
      Isolated so a blocked or broken pixel can never reach the form's error path. */
   function trackWhopLead(){
@@ -517,12 +540,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var resp=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
       var data=await resp.json();
       if(resp.ok&&data&&data.success){
-        window.dataLayer=window.dataLayer||[];
-        window.dataLayer.push({event:'course_signup_success',form_id:'dotcomjay_course'});
+        if(signedUp)return;signedUp=true;
+        var gtmDone=new Promise(function(r){
+          window.dataLayer=window.dataLayer||[];
+          window.dataLayer.push({event:'course_signup_success',form_id:'dotcomjay_course',
+            eventCallback:function(){r();},eventTimeout:1200});
+        });
         trackWhopLead();
         document.getElementById('courseFormBody').hidden=true;
+        if(checkoutUrl){
+          document.getElementById('courseSuccessText').textContent='Got it. Taking you to checkout.';
+          document.getElementById('courseDone').hidden=true;
+          document.getElementById('courseCheckoutLink').href=checkoutUrl;
+          document.getElementById('courseCheckout').hidden=false;
+        }
         document.getElementById('courseSuccess').hidden=false;
         document.getElementById('courseSuccessText').focus({preventScroll:true});
+        if(checkoutUrl)goToCheckout(gtmDone);
       }else{throw new Error((data&&data.message)||'Server error');}
     }catch(ex){
       /* Everything the visitor typed stays in the fields (closing the popup keeps it too). */
