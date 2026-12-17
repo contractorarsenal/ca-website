@@ -107,6 +107,15 @@ body.lx{background:var(--black);color:var(--ink-inv);}
 .lx-final{padding:clamp(3rem,7vw,4.75rem) 0;border-top:4px solid var(--accent);text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(217,39,39,.2),transparent 60%),var(--black);}
 .lx-final .lx-p{margin-left:auto;margin-right:auto;}
 .lx-final .lx-btn{margin-top:1.3rem;}
+/* Secondary Whop referral: small text link, never a button, so the popup CTA stays primary. */
+.lx-whop{padding:clamp(1.75rem,4vw,2.5rem) 0;border-top:1px solid rgba(255,255,255,.1);text-align:center;}
+.lx-whop-h{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.15rem;line-height:1.1;color:#fff;}
+.lx-whop-p{margin-top:.4rem;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.65);}
+.lx-whop-link{margin-top:.6rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.35rem .75rem;}
+.lx-whop-link a{font-size:.92rem;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:var(--red-hi);text-underline-offset:3px;}
+.lx-whop-link a:hover{color:var(--red-hi);}
+.lx-whop-link a:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:2px;}
+.lx-whop-note{font-size:.78rem;color:rgba(255,255,255,.5);}
 
 /* Signup popup */
 html.lx-modal-open{overflow:hidden;}
@@ -185,8 +194,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 1. HERO -->
 <section class="lx-hero" aria-labelledby="lx-title">
   <div class="wrap lx-wrap">
-    <h1 class="lx-title" id="lx-title">Choose your <span class="lx-red">own path.</span></h1>
-    <p class="lx-sub">Learn how to build and sell websites to local businesses and offer monthly support.</p>
+    <h1 class="lx-title" id="lx-title">Learn to sell <span class="lx-red">AI</span> to local businesses.</h1>
+    <p class="lx-sub">Start with a website. Then see where AI can help with the work business owners still do by hand.</p>
     <button type="button" class="btn btn-primary lx-btn" data-open-signup aria-haspopup="dialog" aria-controls="signup" data-cta="learn_hero" data-cta-location="learn_hero" data-cta-label="See what's inside">See what's inside <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
   </div>
 </section>
@@ -213,6 +222,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="lx-h2" id="lx-goal">The goal: <span class="lx-red">$10K</span> in website sales.</h2>
     <p class="lx-p">In your first 90 days, we'll focus on finding clients, pitching websites, and delivering work people want to keep paying for. Start with your first sale. Then improve your pitch, your builds, and your monthly offer as you go.</p>
     <p class="lx-disclaim">A goal to work toward, not a promise of results.</p>
+  </div>
+</section>
+
+<!-- 4c. WHERE AI COMES IN: the website first, then the hand work AI can help with -->
+<section class="lx-sec" aria-labelledby="lx-door">
+  <div class="wrap lx-wrap">
+    <h2 class="lx-h2" id="lx-door">The website gets you in the door.</h2>
+    <p class="lx-p">Once you start working with a business, you see what still gets done by hand. Maybe it's sorting new requests, tracking estimates, or following up on quotes. That's where AI can help.</p>
   </div>
 </section>
 
@@ -254,9 +271,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="lx-kicker">The course</p>
     <h2 class="lx-h2" id="lx-learn">What you'll learn</h2>
     <ol class="lx-learn">
-      <li><span>01</span><b>Get set up.</b> Learn the business, the tools, and how to start on the side.</li>
-      <li><span>02</span><b>Find work and sell it.</b> Find clients without running ads and learn how to pitch a website.</li>
-      <li><span>03</span><b>Deliver and grow.</b> Build with AI, offer monthly support, and learn when to bring on help.</li>
+      <li><span>01</span><b>Find a business.</b> Get set up, then learn how to find local businesses to work with without running ads.</li>
+      <li><span>02</span><b>Pitch and deliver the website.</b> Learn how to pitch a website, build it with AI, and offer monthly support.</li>
+      <li><span>03</span><b>Spot work AI could help with.</b> Once you're working with a business, learn to notice what still gets done by hand and where AI could take it off the owner's plate.</li>
     </ol>
     <div class="lx-cta-row"><button type="button" class="btn btn-primary lx-btn" data-open-signup aria-haspopup="dialog" aria-controls="signup" data-cta="learn_program" data-cta-location="learn_program" data-cta-label="See what's inside">See what's inside <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
   </div>
@@ -269,6 +286,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="lx-h2" id="lx-final">Ready to get started?</h2>
     <p class="lx-p">Leave your info and we'll reach out personally with the course details, pricing, and how to join.</p>
     <button type="button" class="btn btn-primary lx-btn" data-open-signup aria-haspopup="dialog" aria-controls="signup" data-cta="learn_final" data-cta-location="learn_final" data-cta-label="See what's inside">See what's inside <svg class="arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<!-- 7. SECONDARY: Whop referral link, kept small so "See what's inside" stays the primary action -->
+<section class="lx-whop" aria-labelledby="lx-whop">
+  <div class="wrap lx-wrap">
+    <h2 class="lx-whop-h" id="lx-whop">Ready to set up your business?</h2>
+    <p class="lx-whop-p">If you're ready to get set up, you can start on Whop.</p>
+    <p class="lx-whop-link"><a href="https://whop.com/start/?code=DOTCOMJAY" target="_blank" rel="sponsored noopener">Get started on Whop</a> <span class="lx-whop-note">I may earn a commission if you sign up through this link.</span></p>
   </div>
 </section>
 
