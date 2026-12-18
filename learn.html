@@ -411,7 +411,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <p class="lx-error" id="courseError" role="alert" tabindex="-1" hidden></p>
         <button type="submit" class="btn btn-primary" id="courseSubmit">Send me the info</button>
-        <p class="lx-under">Next, you’ll see what’s inside the AI Agent Starter Kit.</p>
+        <p class="lx-under" id="courseNextHint">Next, you’ll see what’s inside the AI Agent Starter Kit.</p>
         <p class="lx-under">Leave your info and I'll reach out with the course details, pricing, and how to join.</p>
         <p class="lx-fine"><a href="/privacy">Privacy policy</a></p>
       </form>
@@ -492,8 +492,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      path with no query string, so no personal details ever end up in the URL. Empty =
      thank-you message only, no redirect. Checkout happens on the offer page only when the
      visitor clicks; Whop records any Purchase after payment. */
-  var NEXT_URL='/learn/starter-kit';
+  /* Starter Kit buyers arrive from /learn/welcome with ?from=kit-buyer. They already own the
+     kit, so they get the thank-you message only, never the Starter Kit offer again. */
+  var fromKitBuyer=/(?:^|[?&])from=kit-buyer(?:&|$)/.test(location.search);
+  var NEXT_URL=fromKitBuyer?'':'/learn/starter-kit';
   var nextUrl=/^\/learn\/starter-kit$/.test(NEXT_URL)?NEXT_URL:'';
+  if(fromKitBuyer){var hint=document.getElementById('courseNextHint');if(hint)hint.hidden=true;}
   var signedUp=false;
   /* Leave only after GTM has handled course_signup_success (eventCallback), or after a short
      cap if GTM is slow or blocked. The Whop pixel sends with keepalive and flushes on pagehide,
