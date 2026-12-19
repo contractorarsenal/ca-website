@@ -1,5 +1,5 @@
 /* Styles for the Playbook pages. Dark, minimal, DOTCOMJAY: the same black, red accent,
-   Barlow Condensed display type and Inter body text as /learn. Loaded after /styles.css,
+   Barlow Condensed display type and Inter body text as the /learn pages. Loaded after /styles.css,
    which supplies the fonts, design tokens and .btn. */
 
 const BASE = `

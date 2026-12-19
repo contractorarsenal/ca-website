@@ -72,7 +72,7 @@ ${GTM_BODY}
     </form>
     <p class="pa-help">Can't find your password? Check the Whop page for your purchase.</p>
   </div>
-  <p class="pa-foot"><a href="/learn">Back to /learn</a> <span aria-hidden="true">&middot;</span> <a href="/privacy">Privacy</a></p>
+  <p class="pa-foot"><a href="/learn/course">Back to the course</a> <span aria-hidden="true">&middot;</span> <a href="/privacy">Privacy</a></p>
 </main>
 <script>(function(){var b=document.querySelector('.pa-show'),i=document.getElementById('pa-password');if(!b||!i)return;b.addEventListener('click',function(){var s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show';b.setAttribute('aria-pressed',String(s));i.focus();});})();</script>
 </body>
