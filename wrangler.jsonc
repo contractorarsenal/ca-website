@@ -10,6 +10,9 @@
  * preview upload), so internal files (CLAUDE.md, HERMES-CONTENT.md, docs/,
  * content/, templates/, scripts/, worker/, config) are never served.
  * Secret required: RESEND_API_KEY (Worker > Settings > Variables and Secrets).
+ * The AI Agent Playbook (/learn/ai) also needs PLAYBOOK_PASSWORD and
+ * PLAYBOOK_SESSION_SECRET (see worker/playbook/auth.js). Its course content lives
+ * in worker/playbook/ and is only served by the Worker after a password check.
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -26,6 +29,10 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
-  }
+    "run_worker_first": ["/api/*", "/learn/ai", "/learn/ai/*"]
+  },
+  /* Password attempts on /learn/ai: 5 per minute per visitor IP. */
+  "ratelimits": [
+    { "name": "PLAYBOOK_LOGIN_LIMITER", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }
+  ]
 }
